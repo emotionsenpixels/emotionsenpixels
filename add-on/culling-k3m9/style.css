@@ -1,347 +1,108 @@
-/* ==========================================================================
-   add-on/culling-k3m9/style.css
-   Styles spécifiques à l'outil de culling (tri des photos).
-   Réutilise les tokens CSS de assets/css/style.css.
-   ========================================================================== */
-
-/* Bandeau d'information sur les touches */
-.cu-key-hint {
-  font-size: 0.78rem;
-  color: var(--fg-faint);
-  margin-top: 0.25rem;
-  font-family: var(--font-body);
-}
-
-/* Statut sous la miniature (garder / supprimer / non traité) */
+.cu-key-hint { margin-top: 0.25rem; color: var(--fg-faint); font-size: 0.78rem; }
 .cu-thumb-status {
-  font-size: 0.65rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.15rem 0.4rem;
-  border-radius: var(--radius-pill);
   display: inline-block;
   margin-top: 0.25rem;
-}
-
-.cu-thumb-status.keep {
-  background: rgba(16, 185, 129, 0.15);
-  color: #34d399;
-  border: 1px solid rgba(16, 185, 129, 0.3);
-}
-
-.cu-thumb-status.reject {
-  background: rgba(239, 68, 68, 0.15);
-  color: #f87171;
-  border: 1px solid rgba(239, 68, 68, 0.3);
-}
-
-.cu-thumb-status.undecided {
-  background: rgba(156, 163, 175, 0.15);
-  color: var(--fg-faint);
-  border: 1px solid rgba(156, 163, 175, 0.3);
-}
-
-/* Miniature sélectionnée (photo courante) */
-.cu-thumb-item.current {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 2px var(--accent);
-  background: var(--accent-soft);
-}
-
-/* Vignette de la bande défilante */
-.cu-thumb-wrap {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--radius-md);
-  background: #000;
-}
-
-.cu-thumb-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.cu-thumb-placeholder {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--fg-faint);
-  font-size: 0.75rem;
-  background: #111;
-}
-
-/* Liste des fichiers importés */
-.cu-file-item {
-  padding: 0.5rem 0.75rem;
-  border-bottom: 1px solid var(--border-soft);
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.8rem;
-}
-
-.cu-file-item:last-child {
-  border-bottom: none;
-}
-
-.cu-file-name {
-  color: var(--fg);
-  flex: 1;
-  font-family: var(--font-body);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.cu-file-size {
-  color: var(--fg-faint);
-  font-size: 0.72rem;
-}
-
-.cu-file-format {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--accent);
-  padding: 0.1rem 0.4rem;
+  padding: 0.1rem 0.35rem;
   border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  color: var(--fg-faint);
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
-
-/* Overlay touche appuyée sur l'image principale */
+.cu-thumb-status.keep, .cu-thumb-status.reject { border-color: var(--accent); color: var(--accent-hover); }
+.cu-thumb-item.current { outline: 2px solid var(--accent); outline-offset: -2px; }
+.cu-thumb-wrap { position: relative; overflow: hidden; background: var(--surface-dark); }
+.cu-thumb-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cu-thumb-placeholder { display: grid; width: 100%; height: 100%; place-items: center; color: var(--fg-faint); font-size: 0.75rem; }
+.cu-file-item { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border-soft); font-size: 0.8rem; }
+.cu-file-name { flex: 1; overflow: hidden; color: var(--fg); text-overflow: ellipsis; white-space: nowrap; }
+.cu-file-size { color: var(--fg-faint); font-size: 0.72rem; }
+.cu-file-format { color: var(--accent-hover); font-size: 0.7rem; text-transform: uppercase; }
 .cu-key-overlay {
   position: absolute;
+  z-index: 10;
   top: 1rem;
   left: 1rem;
-  padding: 0.5rem 1rem;
-  background: rgba(0, 0, 0, 0.7);
-  border: 1px solid var(--accent);
-  border-radius: var(--radius-md);
-  color: var(--fg);
-  font-weight: 600;
-  font-family: var(--font-display);
-  font-size: 1rem;
-  z-index: 10;
-  pointer-events: none;
   display: none;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--accent);
+  background: var(--bg);
+  color: var(--accent-hover);
+  font-size: 0.9rem;
+  pointer-events: none;
 }
-
-/* Bande de défilement horizontale des vignettes */
-.cu-strip {
-  display: flex;
-  gap: 0.5rem;
-  padding: 0.5rem;
-  overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border) #111;
-}
-
-.cu-strip::-webkit-scrollbar {
-  height: 8px;
-}
-
-.cu-strip::-webkit-scrollbar-track {
-  background: #111;
-}
-
-.cu-strip::-webkit-scrollbar-thumb {
-  background: var(--border);
-  border-radius: var(--radius-pill);
-}
-
+.cu-strip { display: flex; gap: 0.5rem; padding: 0.5rem 0; overflow-x: auto; scrollbar-color: var(--accent) var(--surface-soft); }
 .cu-thumb-item {
-  flex: 0 0 auto;
+  display: flex;
   width: 140px;
   height: 95px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  cursor: pointer;
-  background: #111;
-  transition: transform 0.1s, border-color 0.2s;
-  display: flex;
+  flex: 0 0 auto;
   flex-direction: column;
   align-items: center;
-}
-
-.cu-thumb-item:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
-
-.cu-thumb-item:active {
-  transform: scale(0.96);
-}
-
-/* Section export */
-.cu-export-box {
-  margin-top: 1rem;
-  padding: 1rem;
-  background: var(--surface-soft);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  background: var(--surface);
+  cursor: pointer;
 }
-
-.cu-script-note {
-  font-family: var(--font-body);
-  font-size: 0.8rem;
-  color: var(--fg-soft);
-  margin-top: 0.5rem;
-  line-height: 1.5;
-}
-
-/* Indication de progression sous l'image */
+.cu-thumb-item:hover { border-color: var(--accent); }
+.cu-export-box { margin-top: 1rem; padding: 1rem; border: 1px solid var(--border-soft); }
+.cu-script-note { margin-top: 0.5rem; color: var(--fg-soft); font-size: 0.8rem; line-height: 1.5; }
 .cu-counter {
   position: absolute;
-  bottom: 1rem;
-  right: 1rem;
-  background: rgba(0, 0, 0, 0.6);
-  padding: 0.4rem 0.8rem;
-  border-radius: var(--radius-pill);
-  color: var(--fg);
-  font-weight: 600;
-  font-family: var(--font-display);
-  font-size: 0.9rem;
   z-index: 10;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 0.3rem 0.6rem;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 0.85rem;
 }
-
-/* Masquer les éléments par défaut de la liste de fichiers du shared */
-.addon-file-item {
-  display: none;
-}
-
-/* Overlay plein écran — l'image occupe TOUT l'écran */
-#cu-fullscreen {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: #000;
-}
-
-#cu-fs-bg {
+.addon-file-item { display: none; }
+#cu-fullscreen { position: fixed; z-index: 9999; inset: 0; background: var(--bg); }
+#cu-fs-bg { position: absolute; inset: 0; }
+#cu-fs-wrap { position: absolute; inset: 0; overflow: hidden; cursor: default; }
+#cu-fs-img, .cu-fs-img {
   position: absolute;
   inset: 0;
-  z-index: -1;
-}
-
-#cu-fs-wrap {
-  position: absolute;
-  inset: 0;
-  background: #000;
-  cursor: default;
-  overflow: hidden;
-}
-
-.cu-fs-img {
-  position: absolute;
-  inset: 0;
-  object-fit: contain;
-  object-position: center;
+  display: block;
   width: 100%;
   height: 100%;
-  background: #000;
-  transform-origin: center center;
-  transition: transform 0.2s ease;
-  display: block;
-}
-
-.cu-fs-img.fs-fit {
+  background: var(--bg);
   object-fit: contain;
+  object-position: center;
+  transform-origin: center center;
+  transition: transform 180ms ease;
 }
-
-/* Infos en bas — toujours visibles avec fond semi-transparent */
-.cu-fs-info {
+.cu-fs-img.fs-fit { object-fit: contain; }
+#cu-fs-info, .cu-fs-info {
   position: absolute;
-  bottom: 4.5rem;
-  left: 0;
-  right: 0;
-  color: var(--fg);
-  font-size: 0.9rem;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
   display: flex;
   justify-content: center;
   gap: 1rem;
-  font-family: var(--font-display);
-  padding: 0.5rem 1rem;
-  background: rgba(0, 0, 0, 0.6);
-  border-radius: var(--radius-pill) var(--radius-pill) 0 0;
-  margin: 0 2rem;
+  padding: 0.55rem 1rem;
+  background: var(--overlay);
+  color: var(--fg);
+  font-size: 0.9rem;
 }
-
-/* Contrôles en haut — header minimal au-dessus de l'image */
-.cu-fs-actions {
+#cu-fs-actions, .cu-fs-actions {
   position: absolute;
-  top: 0.4rem;
-  left: 0;
-  right: 0;
+  top: 0.75rem;
+  right: 0.75rem;
+  left: 0.75rem;
   display: flex;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
   flex-wrap: wrap;
-  padding: 0.35rem 0.6rem;
-  background: rgba(0, 0, 0, 0.55);
-  border-radius: var(--radius-sm);
-  margin: 0 1rem;
 }
-
-.cu-fs-actions .btn {
-  opacity: 0.95;
-  min-width: 100px;
-}
-
-.cu-fs-actions .btn:hover {
-  opacity: 1;
-}
-
-.cu-fs-actions .btn#cu-fs-zoom-out,
-.cu-fs-actions .btn#cu-fs-zoom-in,
-.cu-fs-actions .btn#cu-fs-zoom-fit {
-  min-width: auto;
-  padding: 0.5rem 0.9rem;
-}
-
-/* Mobile : contrôles empilés */
+#cu-fs-actions .btn { min-width: 88px; }
 @media (max-width: 768px) {
-  .cu-fs-info {
-    bottom: 5rem;
-    margin: 0 1rem;
-    font-size: 0.8rem;
-    flex-direction: column;
-    gap: 0.25rem;
-  }
-  .cu-fs-actions {
-    bottom: 1rem;
-    margin: 0 1rem;
-    gap: 0.5rem;
-  }
-  .cu-fs-actions .btn {
-    min-width: 0;
-    flex: 1;
-    padding: 0.5rem 0.75rem;
-    font-size: 0.85rem;
-  }
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .cu-thumb-item {
-    width: 110px;
-    height: 75px;
-  }
-
-  #cu-preview > div {
-    flex-direction: column;
-  }
-
-  #cu-preview > div > div:nth-child(2) {
-    flex: 0 0 auto;
-    width: 100%;
-  }
-
-  .cu-export-box {
-    padding: 0.75rem;
-  }
+  .cu-thumb-item { width: 110px; height: 75px; }
+  #cu-preview > div { flex-direction: column; }
+  #cu-preview > div > div:nth-child(2) { width: 100%; flex: 0 0 auto; }
+  .cu-export-box { padding: 0.75rem; }
+  #cu-fs-info, .cu-fs-info { bottom: 5.5rem; flex-direction: column; gap: 0.2rem; }
+  #cu-fs-actions, .cu-fs-actions { top: auto; bottom: 0.5rem; }
+  #cu-fs-actions .btn { min-width: 0; flex: 1 1 28%; padding: 0.45rem; font-size: 0.78rem; }
 }

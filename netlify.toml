@@ -1,6 +1,8 @@
 # Netlify configuration for Emotions en pixels
 # This file must be at the repository root.
 
+[build]
+  publish = "."
 
 # Form handling configuration
 [[forms]]

@@ -3,25 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="assets/js/theme.js"></script>
 <title>Emotions en pixels — Maxime Toussaint, photographe sportif & portrait</title>
 <meta name="description" content="Photographe sportif et portrait autodidacte basé en Wallonie. Emotions en pixels immortalise chaque match, chaque regard, chaque mélodie visuelle.">
 <meta property="og:title" content="Emotions en pixels — Maxime Toussaint">
 <meta property="og:description" content="Stop the time — Figer l'instant, capturer l'émotion.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
-<link rel="preload" as="image" href="assets/img/fond.webp">
-<link rel="stylesheet" href="assets/css/style.css?v=2">
-<link rel="stylesheet" href="assets/css/overrides.css">
+<link rel="stylesheet" href="assets/css/style.css?v=21">
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
-
-<div class="work-banner" id="dev-popup">
-  <div class="work-banner-content">
-    <span class="work-banner-icon" aria-hidden="true">⚠️</span>
-    <span class="work-banner-text">Site en travaux — Pour toute question : <a href="mailto:emotions.en.pixels@gmail.com" class="work-banner-link">emotions.en.pixels@gmail.com</a></span>
-  </div>
-</div>
 
 <header class="site-header">
   <div class="wrap">
@@ -181,6 +173,9 @@
            <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
            <li><a href="mentions-legales.html" data-i18n="legal_mentions">Mentions légales</a></li>
            <li><a href="confidentialite.html" data-i18n="legal_privacy">Confidentialité</a></li>
+           <li><a href="conditions-generales.html" data-i18n="legal_terms">Conditions générales</a></li>
+           <li><a href="politique-remboursement.html" data-i18n="legal_refund">Remboursement</a></li>
+           <li><a href="politique-cookies.html" data-i18n="legal_cookies">Cookies</a></li>
         </ul>
       </div>
       <div>
@@ -201,5 +196,17 @@
 
 
 <script src="assets/js/main.js"></script>
+
+<div id="cookie-banner" class="cookie-banner is-hidden" role="dialog" aria-modal="true" aria-labelledby="cookie-title">
+  <button type="button" class="cookie-close" aria-label="Fermer" data-cookie-close>✕</button>
+  <p id="cookie-title" data-i18n="cookie_title">Cookies</p>
+  <p data-i18n="cookie_desc">Ce site utilise uniquement des cookies strictement nécessaires à son fonctionnement. Aucun cookie de suivi ni publicitaire n'est déposé sans votre choix.</p>
+  <div class="cookie-actions">
+    <button type="button" class="btn btn-primary" data-cookie-accept data-i18n="cookie_accept">Accepter tout</button>
+    <button type="button" class="btn cookie-reject" data-cookie-reject data-i18n="cookie_reject">Refuser les non-essentiels</button>
+    <a href="politique-cookies.html" class="link-inline" data-i18n="cookie_settings">Personnaliser</a>
+  </div>
+</div>
+
 </body>
 </html>

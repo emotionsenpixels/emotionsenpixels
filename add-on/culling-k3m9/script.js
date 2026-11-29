@@ -133,8 +133,8 @@
     clearBtn.addEventListener('click', clearAll);
     document.addEventListener('keydown', handleKeydown);
 
-    keepBtn.addEventListener('click', function () { markAndAdvance('keep'); showKeyOverlay('GARDER', '#34d399'); });
-    rejectBtn.addEventListener('click', function () { markAndAdvance('reject'); showKeyOverlay('SUPPRIMER', '#f87171'); });
+    keepBtn.addEventListener('click', function () { markAndAdvance('keep'); showKeyOverlay('GARDER'); });
+    rejectBtn.addEventListener('click', function () { markAndAdvance('reject'); showKeyOverlay('SUPPRIMER'); });
     nextBtn.addEventListener('click', function () { navigate(currentIndex + 1); });
     prevBtn.addEventListener('click', function () { navigate(currentIndex - 1); });
 
@@ -500,7 +500,7 @@
         canvas.width = w;
         canvas.height = h;
         var ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#111';
+        ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
         ctx.fillRect(0, 0, w, h);
         ctx.drawImage(tmpImg, (w - dw) / 2, (h - dh) / 2, dw, dh);
         canvas.toBlob(function (blob) {
@@ -604,7 +604,8 @@
     }
   }
 
-  function showKeyOverlay(text, color) {
+  function showKeyOverlay(text) {
+    var color = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
     keyOverlay.textContent = text;
     keyOverlay.style.borderColor = color;
     keyOverlay.style.color = color;
@@ -699,7 +700,7 @@
       markAndAdvance('keep');
       syncFullscreenImage();
       updateFullscreenInfo();
-      showKeyOverlay('GARDER', '#34d399');
+      showKeyOverlay('GARDER');
       return;
     }
     if (e.key === settings.rejectKey || e.code === 'Numpad2') {
@@ -707,7 +708,7 @@
       markAndAdvance('reject');
       syncFullscreenImage();
       updateFullscreenInfo();
-      showKeyOverlay('SUPPRIMER', '#f87171');
+      showKeyOverlay('SUPPRIMER');
       return;
     }
     if (e.key === settings.prevKey || e.code === 'ArrowLeft' || e.code === 'Numpad4') {
@@ -760,13 +761,13 @@
     if (key === settings.keepKey || code === 'Numpad1') {
       e.preventDefault();
       markAndAdvance('keep');
-      showKeyOverlay('GARDER', '#34d399');
+      showKeyOverlay('GARDER');
       return;
     }
     if (key === settings.rejectKey || code === 'Numpad2') {
       e.preventDefault();
       markAndAdvance('reject');
-      showKeyOverlay('SUPPRIMER', '#f87171');
+      showKeyOverlay('SUPPRIMER');
       return;
     }
     if (key === settings.prevKey || code === 'ArrowLeft' || code === 'Numpad4') {
@@ -812,8 +813,8 @@
     lines.push('# Script généré par l’outil Culling — Emotions en pixels');
     lines.push('# Déplace les photos marquées « supprimer » vers le dossier de rejet.');
     lines.push('');
-    lines.push('SOURCE_DIR="' + sourceDir + '"');
-    lines.push('REJECT_DIR="' + rejectDir + '"');
+    lines.push('SOURCE_DIR=' + quoteShell(sourceDir));
+    lines.push('REJECT_DIR=' + quoteShell(rejectDir));
     lines.push('mkdir -p "$REJECT_DIR"');
     lines.push('');
     lines.push('echo "Déplacement de ' + rejected.length + ' photo(s) vers $REJECT_DIR…"');
@@ -821,9 +822,7 @@
 
     for (var i = 0; i < rejected.length; i++) {
       var name = rejected[i].file.name;
-      // Échapper les noms avec espaces / caractères spéciaux
-      var escaped = name.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
-      lines.push('mv "$SOURCE_DIR/' + escaped + '" "$REJECT_DIR/"');
+      lines.push('mv -- "$SOURCE_DIR"/' + quoteShell(name) + ' "$REJECT_DIR"/');
     }
 
     lines.push('');
@@ -871,6 +870,10 @@
 
     utils.showStatus(exportNoteEl, 'Liste exportée (' + rejected.length + ' photo(s)).', 'ok');
     exportNoteEl.classList.remove('addon-hidden');
+  }
+
+  function quoteShell(value) {
+    return "'" + value.replace(/'/g, "'\\''") + "'";
   }
 
   function showReport(count) {

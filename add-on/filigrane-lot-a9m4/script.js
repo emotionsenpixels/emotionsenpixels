@@ -99,7 +99,9 @@
 
     // Vider la liste
     clearFilesBtn.addEventListener('click', function () {
+      files.forEach(function (item) { URL.revokeObjectURL(item.url); });
       files = [];
+      selectPreviewFile(null);
       renderFileList();
       updatePreviewCardVisibility();
     });
@@ -463,17 +465,28 @@
       // Rapport
       var okCount = results.filter(function (r) { return r.ok; }).length;
       var errCount = results.length - okCount;
-      var html = '<p style="margin: 0 0 1rem 0;"><strong>' + okCount + '</strong> photo(s) traitée(s) avec succès.';
-      if (errCount) html += ' <span class="err">' + errCount + ' échec(s).</span>';
-      html += '</p>';
+      reportContent.replaceChildren();
+      var summary = document.createElement('p');
+      var successCount = document.createElement('strong');
+      successCount.textContent = okCount;
+      summary.appendChild(successCount);
+      summary.appendChild(document.createTextNode(' photo(s) traitée(s) avec succès.'));
       if (errCount) {
-        html += '<ul style="margin: 0; padding-left: 1.2rem;">';
-        results.filter(function (r) { return !r.ok; }).forEach(function (r) {
-          html += '<li>' + r.name + ' : ' + r.error + '</li>';
-        });
-        html += '</ul>';
+        var failureCount = document.createElement('span');
+        failureCount.className = 'err';
+        failureCount.textContent = ' ' + errCount + ' échec(s).';
+        summary.appendChild(failureCount);
       }
-      reportContent.innerHTML = html;
+      reportContent.appendChild(summary);
+      if (errCount) {
+        var failures = document.createElement('ul');
+        results.filter(function (r) { return !r.ok; }).forEach(function (r) {
+          var failure = document.createElement('li');
+          failure.textContent = r.name + ' : ' + r.error;
+          failures.appendChild(failure);
+        });
+        reportContent.appendChild(failures);
+      }
       reportCard.classList.remove('addon-hidden');
       downloadReportBtn.classList.remove('addon-hidden');
 
@@ -498,6 +511,7 @@
   function processOne(item, folder, signal) {
     return new Promise(function (resolve) {
       if (signal.aborted) { resolve({ name: item.name, ok: false, error: 'Annulé' }); return; }
+      var outputBuffer;
 
       utils.loadImage(item.url).then(function (img) {
         if (signal.aborted) { resolve({ name: item.name, ok: false, error: 'Annulé' }); return; }
@@ -525,7 +539,6 @@
         applyWatermarkToCanvas(ctx, cw, ch, scale);
 
         // Métadonnées copyright optionnelles (EXIF APP1)
-        var outputBuffer;
         var ext = utils.getExtension(item.name).toLowerCase();
         var isJpeg = (ext === 'jpg' || ext === 'jpeg');
 
@@ -541,6 +554,7 @@
               return utils.readArrayBuffer(b);
             }).then(function (buf) { outputBuffer = buf; });
           });
+          });
         } else {
           return canvasToBlob(canvas, isJpeg ? 'image/jpeg' : 'image/png', isJpeg ? parseFloat(qualityInput.value) / 100 : undefined).then(function (b) {
             return utils.readArrayBuffer(b);
@@ -548,7 +562,9 @@
         }
       }).then(function () {
         if (signal.aborted) { resolve({ name: item.name, ok: false, error: 'Annulé' }); return; }
-        var outName = utils.stripExtension(item.name) + suffixInput.value + '.jpg';
+        var sourceExtension = utils.getExtension(item.name).toLowerCase();
+        var outExtension = sourceExtension === 'jpg' || sourceExtension === 'jpeg' ? '.jpg' : '.png';
+        var outName = utils.stripExtension(item.name) + suffixInput.value + outExtension;
         folder.file(outName, outputBuffer);
         results.push({ name: item.name, ok: true, size: outputBuffer.byteLength });
         resolve({ name: item.name, ok: true });
@@ -559,11 +575,16 @@
     });
   }
 
+  window.addEventListener('beforeunload', function () {
+    files.forEach(function (item) { URL.revokeObjectURL(item.url); });
+  });
+
   /* Convertit un canvas en Blob puis résout avec le Blob. */
   function canvasToBlob(canvas, mime, quality) {
-    return new Promise(function (resolve) {
+    return new Promise(function (resolve, reject) {
       canvas.toBlob(function (blob) {
-        resolve(blob);
+        if (blob) resolve(blob);
+        else reject(new Error('Impossible de créer le fichier image.'));
       }, mime, quality);
     });
   }

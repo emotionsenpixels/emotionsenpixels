@@ -1,78 +1,62 @@
-// Service Worker for Emotions en pixels
-// Caches the background image and other critical assets for instant page loads
-
-const CACHE_NAME = 'eep-v1';
+// Cache the site shell and local typography for offline page loads.
+const CACHE_NAME = 'eep-v22';
 const CRITICAL_ASSETS = [
-  '/assets/img/fond.webp',
+  '/index.html',
   '/assets/img/logo.svg',
-  '/assets/css/style.css',
-  '/assets/js/main.js'
+  '/assets/img/logo-dark.svg',
+  '/assets/css/style.css?v=21',
+  '/assets/js/main.js',
+  '/assets/js/theme.js',
+  '/assets/police/general.ttf',
+  '/assets/police/titre.ttf'
 ];
 
-// Install event - cache critical assets
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => {
-        return cache.addAll(CRITICAL_ASSETS);
-      })
+      .then((cache) => cache.addAll(CRITICAL_ASSETS))
       .then(() => self.skipWaiting())
   );
 });
 
-// Activate event - clean up old caches
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((cacheNames) => {
-        return Promise.all(
-          cacheNames
-            .filter((name) => name !== CACHE_NAME)
-            .map((name) => caches.delete(name))
-        );
-      })
+      .then((cacheNames) => Promise.all(
+        cacheNames
+          .filter((name) => name.startsWith('eep-') && name !== CACHE_NAME)
+          .map((name) => caches.delete(name))
+      ))
       .then(() => self.clients.claim())
   );
 });
 
-// Fetch event - serve from cache first, then network
 self.addEventListener('fetch', (event) => {
-  // Only handle GET requests
-  if (event.request.method !== 'GET') return;
-
-  // Skip non-HTTP requests (e.g., chrome-extension://)
-  if (!event.request.url.startsWith('http')) return;
+  const request = event.request;
+  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
 
   event.respondWith(
-    caches.match(event.request)
-      .then((cachedResponse) => {
-        // Return cached response if available
-        if (cachedResponse) {
-          return cachedResponse;
-        }
+    caches.match(request).then((cachedResponse) => {
+      if (cachedResponse) return cachedResponse;
 
-        // Otherwise fetch from network
-        return fetch(event.request)
-          .then((networkResponse) => {
-            // Cache successful responses for critical assets
-            if (networkResponse.ok && isCriticalAsset(event.request.url)) {
-              const responseClone = networkResponse.clone();
-              caches.open(CACHE_NAME)
-                .then((cache) => cache.put(event.request, responseClone));
-            }
-            return networkResponse;
-          })
-          .catch(() => {
-            // Offline fallback for navigation requests
-            if (event.request.mode === 'navigate') {
-              return caches.match('/index.html');
-            }
-          });
-      })
+      return fetch(request).then(async (networkResponse) => {
+        if (networkResponse.ok && isCriticalAsset(request.url)) {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, networkResponse.clone());
+        }
+        return networkResponse;
+      }).catch(async () => {
+        if (request.mode === 'navigate') {
+          const offlinePage = await caches.match('/index.html');
+          if (offlinePage) return offlinePage;
+        }
+        return Response.error();
+      });
+    })
   );
 });
 
-// Helper to check if URL is a critical asset
 function isCriticalAsset(url) {
-  return CRITICAL_ASSETS.some((asset) => url.includes(asset));
+  const pathname = new URL(url).pathname;
+  return CRITICAL_ASSETS.some((asset) => new URL(asset, self.location.origin).pathname === pathname);
 }

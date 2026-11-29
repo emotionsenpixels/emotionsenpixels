@@ -17,75 +17,69 @@ if (document.querySelector('meta[property="og:title"]')) {
 
   document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
 
-  document.documentElement.setAttribute('data-theme', 'dark');
-
 const header = document.querySelector('.site-header');
   const onScroll = () => {
     if (!header) return;
     header.classList.toggle('is-scrolled', window.scrollY > 12);
   };
-  document.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
   const navToggle = document.querySelector('.nav-toggle');
   const navClose = document.querySelector('.nav-close');
   const mainNav = document.querySelector('.main-nav');
-  const workBanner = document.querySelector('.work-banner');
+  const navPlaceholder = mainNav ? document.createComment('main-nav') : null;
+  const mobileNavMedia = window.matchMedia('(max-width: 880px)');
 
-  const setBannerVisibility = (visible) => {
-    if (workBanner) {
-      workBanner.style.display = visible ? '' : 'none';
+  if (mainNav && navPlaceholder) mainNav.parentNode.insertBefore(navPlaceholder, mainNav);
+
+  const restoreNavPosition = () => {
+    if (mainNav && navPlaceholder?.parentNode) {
+      navPlaceholder.parentNode.insertBefore(mainNav, navPlaceholder);
     }
+  };
+
+  const closeNav = () => {
+    if (!navToggle || !mainNav) return;
+    mainNav.classList.remove('is-open');
+    navToggle.classList.remove('is-open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    document.documentElement.classList.remove('nav-open');
+    document.body.classList.remove('nav-open');
+    document.documentElement.style.overflow = '';
+    restoreNavPosition();
   };
 
   if (navToggle && mainNav) {
     navToggle.addEventListener('click', () => {
-      const open = mainNav.classList.toggle('is-open');
+      const open = !mainNav.classList.contains('is-open');
+      if (open && mobileNavMedia.matches) document.body.appendChild(mainNav);
+      mainNav.classList.toggle('is-open', open);
       navToggle.classList.toggle('is-open', open);
       navToggle.setAttribute('aria-expanded', open);
       document.documentElement.classList.toggle('nav-open', open);
       document.body.classList.toggle('nav-open', open);
       document.documentElement.style.overflow = open ? 'hidden' : '';
-      document.body.style.overflow = open ? 'hidden' : '';
-      setBannerVisibility(!open);
+      if (!open) restoreNavPosition();
     });
 
     if (navClose) {
-      navClose.addEventListener('click', () => {
-        mainNav.classList.remove('is-open');
-        navToggle.classList.remove('is-open');
-        navToggle.setAttribute('aria-expanded', 'false');
-        document.documentElement.classList.remove('nav-open');
-        document.body.classList.remove('nav-open');
-        document.documentElement.style.overflow = '';
-        document.body.style.overflow = '';
-        setBannerVisibility(true);
-      });
+      navClose.addEventListener('click', closeNav);
     }
 
-    mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      mainNav.classList.remove('is-open');
-      navToggle.classList.remove('is-open');
-      navToggle.setAttribute('aria-expanded', 'false');
-      document.body.classList.remove('nav-open');
-      document.body.style.overflow = '';
-      setBannerVisibility(true);
-    }));
+    mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeNav));
 
     document.addEventListener('click', (event) => {
       const isClickInsideNav = mainNav.contains(event.target);
       const isClickOnToggle = navToggle.contains(event.target);
 
       if (!isClickInsideNav && !isClickOnToggle && mainNav.classList.contains('is-open')) {
-        mainNav.classList.remove('is-open');
-        navToggle.classList.remove('is-open');
-        navToggle.setAttribute('aria-expanded', 'false');
-        document.documentElement.classList.remove('nav-open');
-        document.body.classList.remove('nav-open');
-        document.documentElement.style.overflow = '';
-        document.body.style.overflow = '';
-        setBannerVisibility(true);
+        closeNav();
       }
+    });
+
+    mobileNavMedia.addEventListener('change', (event) => {
+      if (!event.matches && mainNav.classList.contains('is-open')) closeNav();
     });
   }
 
@@ -98,7 +92,7 @@ const header = document.querySelector('.site-header');
        footer_contact: 'Contact', footer_rights: 'Tous droits réservés.',
       footer_tagline: "Stop the time — Figer l'instant, capturer l'émotion. Photographe sportif & portrait en Wallonie.",
       footer_tagline_short: "Stop the time — Figer l'instant, capturer l'émotion.",
-      legal_mentions: 'Mentions légales', legal_privacy: 'Confidentialité',
+      legal_mentions: 'Mentions légales', legal_privacy: 'Confidentialité', legal_terms: 'Conditions générales', legal_refund: 'Remboursement', legal_cookies: 'Cookies',
       hero_eyebrow: 'Photographe sportif & portrait · Wallonie',
       hero_title: "Figer l'instant,<br>capturer l'<em>émotion</em>.",
       hero_lead: "Chaque cliché est une mélodie visuelle — un mélange de mouvement, de lumière et de technologie. Basé en province de Liège, j'immortalise le sport et le portrait depuis deux ans et demi, en autodidacte.",
@@ -191,7 +185,7 @@ const header = document.querySelector('.site-header');
       form_type_1: 'Portrait individuel', form_type_2: 'Reportage sportif',
       form_type_3: 'Événement privé', form_type_4: 'Collaboration club / partenariat', form_type_5: 'Autre demande',
       form_date: 'Date souhaitée',
-      form_rgpd: "J'accepte que mes données soient utilisées uniquement pour traiter ma demande, conformément à la <a href=\"confidentialite.html\" class=\"link-inline\">politique de confidentialité</a>.",
+      form_rgpd: "J'accepte que mes données soient utilisées uniquement pour traiter ma demande, conformément à la <a href=\"confidentialite.html\" class=\"link-inline\">politique de confidentialité</a>, aux <a href=\"conditions-generales.html\" class=\"link-inline\">conditions générales</a> et à la <a href=\"politique-cookies.html\" class=\"link-inline\">politique de cookies</a>.",
       form_submit: 'Envoyer ma demande',
       contact_info_title: 'Coordonnées', contact_info_loc: '📍 Province de Liège, Wallonie, Belgique',
       contact_delay_title: 'Délai de réponse',
@@ -254,6 +248,17 @@ const header = document.querySelector('.site-header');
       legal_image_rights_desc: 'Les visages reconnaissables sont floutés ou masqués en l\'absence d\'une autorisation de droit à l\'image explicite et signée par la ou les personnes concernées.',
       legal_disputes: 'Litiges',
       legal_disputes_desc: 'Le présent site est soumis au droit belge. Tout litige relatif à son utilisation relève de la compétence des tribunaux belges.',
+      legal_terms_eyebrow: 'Conditions générales d\'utilisation',
+      legal_terms_title: 'Conditions générales d\'utilisation',
+      legal_refund_eyebrow: 'Remboursements',
+      legal_refund_title: 'Politique de remboursement',
+      legal_cookies_eyebrow: 'Cookies',
+      legal_cookies_title: 'Politique de cookies',
+      cookie_title: 'Cookies',
+      cookie_desc: 'Ce site utilise uniquement des cookies strictement nécessaires à son fonctionnement. Aucun cookie de suivi ni publicitaire n\'est déposé sans votre choix.',
+      cookie_accept: 'Accepter tout',
+      cookie_reject: 'Refuser les non-essentiels',
+      cookie_settings: 'Personnaliser',
     },
     en: {
       nav_home: 'Home', nav_gallery: 'Gallery', nav_about: 'About',
@@ -263,7 +268,7 @@ const header = document.querySelector('.site-header');
        footer_contact: 'Contact', footer_rights: 'All rights reserved.',
       footer_tagline: 'Stop the time — freeze the moment, capture the emotion. Sports & portrait photographer in Wallonia.',
       footer_tagline_short: 'Stop the time — freeze the moment, capture the emotion.',
-      legal_mentions: 'Legal notice', legal_privacy: 'Privacy',
+      legal_mentions: 'Legal notice', legal_privacy: 'Privacy', legal_terms: 'Terms of service', legal_refund: 'Refunds', legal_cookies: 'Cookies',
       hero_eyebrow: 'Sports & portrait photographer · Wallonia',
       hero_title: 'Freeze the moment,<br>capture the <em>emotion</em>.',
       hero_lead: 'Every shot is a visual melody — a blend of movement, light and technology. Based in the province of Liège, I have been capturing sports and portraits for two and a half years, self-taught.',
@@ -356,7 +361,7 @@ const header = document.querySelector('.site-header');
       form_type_1: 'Individual portrait', form_type_2: 'Sports report',
       form_type_3: 'Private event', form_type_4: 'Club collaboration / partnership', form_type_5: 'Other request',
       form_date: 'Preferred date',
-      form_rgpd: 'I agree that my data will only be used to process my request, in accordance with the <a href="confidentialite.html" class="link-inline">privacy policy</a>.',
+      form_rgpd: 'I agree that my data will only be used to process my request, in accordance with the <a href="confidentialite.html" class="link-inline">privacy policy</a>, the <a href="conditions-generales.html" class="link-inline">terms of service</a> and the <a href="politique-cookies.html" class="link-inline">cookie policy</a>.',
       form_submit: 'Send my request',
       contact_info_title: 'Contact details', contact_info_loc: '📍 Province of Liège, Wallonia, Belgium',
       contact_delay_title: 'Response time',
@@ -419,6 +424,17 @@ const header = document.querySelector('.site-header');
       legal_image_rights_desc: 'Recognizable faces are blurred or masked in the absence of explicit and signed image rights authorization from the person(s) concerned.',
       legal_disputes: 'Disputes',
       legal_disputes_desc: 'This website is subject to Belgian law. Any dispute relating to its use falls under the jurisdiction of the Belgian courts.',
+      legal_terms_eyebrow: 'Terms of service',
+      legal_terms_title: 'Terms of service',
+      legal_refund_eyebrow: 'Refunds',
+      legal_refund_title: 'Refund policy',
+      legal_cookies_eyebrow: 'Cookies',
+      legal_cookies_title: 'Cookie policy',
+      cookie_title: 'Cookies',
+      cookie_desc: 'This site only uses cookies strictly necessary for its operation. No tracking or advertising cookies are set without your choice.',
+      cookie_accept: 'Accept all',
+      cookie_reject: 'Reject non-essential',
+      cookie_settings: 'Customize',
     },
     nl: {
       nav_home: 'Home', nav_gallery: 'Galerij', nav_about: 'Over mij',
@@ -428,7 +444,7 @@ const header = document.querySelector('.site-header');
        footer_contact: 'Contact', footer_rights: 'Alle rechten voorbehouden.',
       footer_tagline: 'Stop the time — leg het moment vast, vang de emotie. Sport- en portretfotograaf in Wallonië.',
       footer_tagline_short: 'Stop the time — leg het moment vast, vang de emotie.',
-      legal_mentions: 'Wettelijke vermeldingen', legal_privacy: 'Privacy',
+      legal_mentions: 'Wettelijke vermeldingen', legal_privacy: 'Privacy', legal_terms: 'Algemene voorwaarden', legal_refund: 'Restitutie', legal_cookies: 'Cookies',
       hero_eyebrow: 'Sport- en portretfotograaf · Wallonië',
       hero_title: 'Leg het moment vast,<br>vang de <em>emotie</em>.',
       hero_lead: 'Elke foto is een visuele melodie — een mix van beweging, licht en technologie. Gevestigd in de provincie Luik, leg ik al twee en een half jaar sport en portretten vast, als autodidact.',
@@ -521,7 +537,7 @@ const header = document.querySelector('.site-header');
       form_type_1: 'Individueel portret', form_type_2: 'Sportreportage',
       form_type_3: 'Privé-evenement', form_type_4: 'Clubsamenwerking / partnerschap', form_type_5: 'Andere aanvraag',
       form_date: 'Gewenste datum',
-      form_rgpd: 'Ik ga ermee akkoord dat mijn gegevens uitsluitend worden gebruikt om mijn aanvraag te verwerken, conform het <a href="confidentialite.html" class="link-inline">privacybeleid</a>.',
+      form_rgpd: 'Ik ga ermee akkoord dat mijn gegevens uitsluitend worden gebruikt om mijn aanvraag te verwerken, conform het <a href="confidentialite.html" class="link-inline">privacybeleid</a>, de <a href="conditions-generales.html" class="link-inline">algemene voorwaarden</a> en het <a href="politique-cookies.html" class="link-inline">cookiebeleid</a>.',
       form_submit: 'Mijn aanvraag versturen',
       contact_info_title: 'Contactgegevens', contact_info_loc: '📍 Provincie Luik, Wallonië, België',
       contact_delay_title: 'Reactietijd',
@@ -584,6 +600,17 @@ const header = document.querySelector('.site-header');
       legal_image_rights_desc: 'Herkenbare gezichten worden vervaagd of gemaskeerd in afwezigheid van een expliciete en ondertekende portretrechmachtiging van de betrokkene(n).',
       legal_disputes: 'Geschillen',
       legal_disputes_desc: 'Deze website is onderworpen aan het Belgisch recht. Elk geschil in verband met het gebruik ervan valt onder de bevoegdheid van de Belgische rechtbanken.',
+      legal_terms_eyebrow: 'Algemene voorwaarden',
+      legal_terms_title: 'Algemene voorwaarden',
+      legal_refund_eyebrow: 'Restitutie',
+      legal_refund_title: 'Restitutiebeleid',
+      legal_cookies_eyebrow: 'Cookies',
+      legal_cookies_title: 'Cookiebeleid',
+      cookie_title: 'Cookies',
+      cookie_desc: 'Deze site gebruikt alleen cookies die strikt nodig zijn voor het functioneren. Geen tracking- of advertentiecookies worden geplaatst zonder uw keuze.',
+      cookie_accept: 'Alles accepteren',
+      cookie_reject: 'Niet-essentiële weigeren',
+      cookie_settings: 'Aanpassen',
     }
   };
 
@@ -620,6 +647,10 @@ const header = document.querySelector('.site-header');
     });
   }
 
+  window.addEventListener('eep-themechange', () => {
+    if (document.querySelector('.equip-detail')) showEquip(activeEquip);
+  });
+
   function createEquipmentImage(symbol, label) {
     const drawings = {
       camera: '<rect x="80" y="78" width="240" height="150" rx="24"/><rect x="132" y="50" width="92" height="34" rx="10"/><circle cx="200" cy="153" r="54"/><circle cx="200" cy="153" r="28"/>',
@@ -630,7 +661,11 @@ const header = document.querySelector('.site-header');
       edit: '<rect x="86" y="58" width="228" height="194" rx="18"/><path d="M126 204l34-72 34 42 26-28 48 58M126 98h148" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>',
     };
     const drawing = drawings[symbol] || drawings.camera;
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" role="img" aria-label="${label}"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6957E0"/><stop offset="1" stop-color="#170F3D"/></linearGradient></defs><rect width="400" height="320" rx="28" fill="url(#bg)"/><g fill="none" stroke="#fff" stroke-opacity=".9" stroke-linejoin="round">${drawing}</g><text x="200" y="294" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="18" font-weight="700">${label}</text></svg>`;
+    const styles = getComputedStyle(document.documentElement);
+    const bg = styles.getPropertyValue('--bg').trim();
+    const fg = styles.getPropertyValue('--fg').trim();
+    const accent = styles.getPropertyValue('--accent').trim();
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" role="img" aria-label="${label}"><rect width="400" height="320" fill="${bg}"/><g fill="none" stroke="${accent}" stroke-opacity=".9" stroke-linejoin="round">${drawing}</g><text x="200" y="294" text-anchor="middle" fill="${fg}" font-family="General,sans-serif" font-size="18" font-weight="700">${label}</text></svg>`;
     return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
   }
 
@@ -898,37 +933,10 @@ const equipmentLightbox = document.querySelector('.equipment-lightbox');
     });
   }
 
-  function showWorkBanner() {
-    const banner = document.getElementById('dev-popup');
-    if (banner) {
-      banner.classList.add('is-visible');
-      updateBannerHeight();
-    }
-  }
-
-  function updateBannerHeight() {
-    const banner = document.getElementById('dev-popup');
-    if (banner && banner.classList.contains('is-visible')) {
-      const height = banner.getBoundingClientRect().height;
-      document.documentElement.style.setProperty('--banner-height', `${height}px`);
-    } else {
-      document.documentElement.style.setProperty('--banner-height', '0px');
-    }
-  }
-
-  // Recalculate banner height on resize (breakpoint changes affect banner height)
-  let resizeTimeout;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimeout);
-    resizeTimeout = setTimeout(updateBannerHeight, 100);
-  });
-
-  showWorkBanner();
-
   // Register Service Worker for background image caching
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/assets/js/sw.js')
+      navigator.serviceWorker.register('/sw.js')
         .then((registration) => {
           console.log('Service Worker registered:', registration.scope);
         })
@@ -958,4 +966,27 @@ const equipmentLightbox = document.querySelector('.equipment-lightbox');
     g.async = true; g.src = matomoUrl + 'matomo.js';
     s.parentNode.insertBefore(g, s);
   })();
+
+  // Cookie consent banner
+  function initCookieBanner() {
+    const banner = document.getElementById('cookie-banner');
+    if (!banner) return;
+    const consent = localStorage.getItem('eep-cookies');
+    if (consent === 'accepted' || consent === 'rejected') {
+      banner.classList.add('is-hidden');
+      return;
+    }
+    banner.classList.remove('is-hidden');
+    const acceptBtn = banner.querySelector('[data-cookie-accept]');
+    const rejectBtn = banner.querySelector('[data-cookie-reject]');
+    const closeBtn = banner.querySelector('[data-cookie-close]');
+    const setConsent = (value) => {
+      localStorage.setItem('eep-cookies', value);
+      banner.classList.add('is-hidden');
+    };
+    if (acceptBtn) acceptBtn.addEventListener('click', () => setConsent('accepted'));
+    if (rejectBtn) rejectBtn.addEventListener('click', () => setConsent('rejected'));
+    if (closeBtn) closeBtn.addEventListener('click', () => setConsent('rejected'));
+  }
+  initCookieBanner();
 });

@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="../../assets/js/theme.js"></script>
 <meta name="robots" content="noindex, nofollow">
 <title>Culling — Emotions en pixels</title>
 <meta name="description" content="Triez rapidement des milliers de photos après une séance. Marquez garder / supprimer au clavier, exportez un script de déplacement. Tout se fait localement.">
 <link rel="icon" type="image/svg+xml" href="../../assets/img/logo.svg">
-<link rel="stylesheet" href="../../assets/css/style.css?v=2">
-<link rel="stylesheet" href="../../assets/css/overrides.css">
+<link rel="stylesheet" href="../../assets/css/style.css?v=21">
 <link rel="stylesheet" href="../shared/style.css">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-theme="dark">
+<body>
 <a class="skip-link" href="#main">Aller au contenu</a>
 
 <header class="site-header">
@@ -72,7 +72,7 @@
     </div>
 
     <!-- Bande de vignettes (défilement horizontal) -->
-    <div id="cu-strip-wrap" class="addon-hidden" style="margin-top: 1rem; border: 1px solid var(--border); border-radius: var(--radius-lg); background: #111; overflow: hidden;">
+    <div id="cu-strip-wrap" class="addon-hidden" style="margin-top: 1rem; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); overflow: hidden;">
       <div id="cu-strip" class="cu-strip"></div>
     </div>
 
@@ -81,7 +81,7 @@
       <div style="display: flex; gap: 1rem; align-items: flex-start;">
         <div style="flex: 1; position: relative;">
           <p class="addon-eyebrow" style="margin-top: 0;">Aperçu — <span id="cu-current-name">—</span></p>
-          <div id="cu-stage" style="width: 100%; max-height: 60vh; background: #000; border: 1px solid var(--border); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative;">
+          <div id="cu-stage" style="width: 100%; max-height: 60vh; background: var(--surface-dark); border: 1px solid var(--border); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative;">
             <img id="cu-img" style="max-width: 100%; max-height: 100%; display: block; margin: auto;">
             <div id="cu-loading" style="position: absolute; color: var(--fg-soft); font-size: 0.9rem;">Chargement…</div>
           </div>

@@ -165,6 +165,9 @@
     groupIptc.innerHTML = '';
     groupXmp.innerHTML = '';
     groupGps.innerHTML = '';
+    [groupExif, groupIptc, groupXmp, groupGps].forEach(function (group) {
+      group.parentElement.style.display = '';
+    });
     utils.hideStatus(statusEl);
     utils.hideStatus(errorEl);
   }
