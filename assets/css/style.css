@@ -70,7 +70,6 @@ html {
   scroll-behavior: smooth;
   background: var(--bg);
   font-size: 16px;
-  zoom: 1.12;
 }
 
 body {
@@ -738,9 +737,10 @@ input[type="color"] { min-height: 40px; padding: 0.2rem; border: 1px solid var(-
   .brand-logo { width: 34px; height: 34px; }
   .brand { font-size: 0.85rem; }
   .brand-text small { font-size: 0.63rem; }
-  .hero { padding-block: var(--space-4x); }
+  .hero { padding-block: var(--space-4x) 0; }
+  .hero + .melody-divider + .section { padding-top: 0; }
   .hero-grid { grid-template-columns: 1fr; gap: 1.6rem; }
-  .hero-logo { justify-content: flex-start; }
+  .hero-logo { justify-content: center; }
   .hero-logo img { width: 304px; }
   .hero-cta .btn { flex: 1 1 100%; }
   .stat-row { gap: 1rem 1.5rem; margin-top: 2rem; }
