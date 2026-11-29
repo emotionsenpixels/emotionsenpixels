@@ -4,18 +4,9 @@
 [build]
   publish = "."
 
-# Form handling configuration
-[[forms]]
-  name = "contact"
-  notification = "email"
-  email = "emotions.en.pixels@gmail.com"
+# Enable form detection in the Netlify site settings to process the HTML forms.
+# Configure form notification emails in the Netlify dashboard.
 
-[[forms]]
-  name = "guestbook"
-  notification = "email"
-  email = "emotions.en.pixels@gmail.com"
-
-# Redirects after successful form submission
 # Security headers
 [[headers]]
   for = "/*"
@@ -25,19 +16,24 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
-# Cache static assets
+# Static asset names are not all versioned, so use a short cache lifetime.
 [[headers]]
   for = "/assets/*"
   [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
-
-[[headers]]
-  for = "/assets/img/*"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+    Cache-Control = "public, max-age=3600, must-revalidate"
 
 # HTML pages - shorter cache for updates
 [[headers]]
-  for = "*.html"
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/add-on/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/add-on/*/*.html"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
