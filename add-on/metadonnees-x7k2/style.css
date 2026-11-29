@@ -1,0 +1,65 @@
+/* ==========================================================================
+   add-on/metadonnees-x7k2/style.css
+   Styles spécifiques à l'outil Lecteur de métadonnées + copyright.
+   ========================================================================== */
+
+#meta-dropzone {
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#meta-dropzone.drag-over {
+  border-style: solid;
+}
+
+#meta-preview {
+  max-height: 350px;
+}
+
+#meta-copyright {
+  margin-top: 2rem;
+}
+
+#meta-copyright .field {
+  margin-bottom: 1rem;
+}
+
+#meta-copyright .field:last-child {
+  margin-bottom: 0;
+}
+
+.addon-meta-group-header::after {
+  content: ' ▾';
+  float: right;
+}
+
+.addon-meta-group-header.open::after {
+  content: ' ▴';
+}
+
+.addon-meta-row .addon-meta-value {
+  word-break: break-word;
+  max-width: 60%;
+}
+
+#meta-remove-gps {
+  color: #d97777;
+  border-color: rgba(217, 119, 119, 0.3);
+}
+
+#meta-remove-gps:hover {
+  background: rgba(217, 119, 119, 0.1);
+  color: #d97777;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .addon-wrap {
+    padding: var(--space-2x);
+  }
+  #meta-copyright {
+    margin-top: 1.5rem;
+  }
+}

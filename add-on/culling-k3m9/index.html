@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Culling — Emotions en pixels</title>
+<meta name="description" content="Triez rapidement des milliers de photos après une séance. Marquez garder / supprimer au clavier, exportez un script de déplacement. Tout se fait localement.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo.svg">
+<link rel="stylesheet" href="../../assets/css/style.css?v=2">
+<link rel="stylesheet" href="../../assets/css/overrides.css">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="../../index.html" class="brand">
+      <img class="brand-logo" src="../../assets/img/logo.svg" alt="Logo Emotions en pixels">
+      <span class="brand-text">Emotions en pixels<small>Maxime Toussaint · Photographe</small></span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+      <button class="nav-close" aria-label="Fermer le menu">✕</button>
+      <a href="../../index.html">Accueil</a>
+      <a href="../../galerie.html">Galerie</a>
+      <a href="../../a-propos.html">À propos</a>
+      <a href="../../blog.html">Blog</a>
+      <a href="../../livre-or.html">Livre d'or</a>
+      <a href="../../contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="addon-wrap">
+    <a href="../index.html" class="btn btn-ghost" style="margin-bottom: 1.5rem;">← Retour aux outils</a>
+
+    <p class="addon-eyebrow">Outil 3 · Culling (tri des photos)</p>
+    <h1 class="addon-title">Culling — Tri rapide</h1>
+    <p class="addon-lead">
+      Parcourez des centaines (voire des milliers) de photos après une séance.
+      Marquez « garder » ou « supprimer » au clavier, puis exportez un script
+      qui déplace les rejetés dans un dossier dédié. Tout le traitement est
+      <strong>local dans votre navigateur</strong> — aucune image n’est envoyée sur un serveur.
+    </p>
+
+    <!-- Sélecteur de fichiers -->
+    <div class="field" style="margin-bottom: 1rem;">
+      <label for="cu-files">Sélectionner les photos de la séance</label>
+      <input type="file" id="cu-files" accept="image/*" multiple class="addon-file-input">
+      <p class="form-note" id="cu-file-note">NEF, JPG, PNG · glissez-déposez un dossier ou sélectionnez plusieurs fichiers à la fois</p>
+    </div>
+
+    <!-- Zone de dépôt -->
+    <div class="addon-dropzone" id="cu-dropzone">
+      <p>Déposez vos photos ici ou cliquez sur « Sélectionner les photos de la séance »</p>
+    </div>
+
+    <!-- Liste / compteur -->
+    <div id="cu-file-list" class="addon-file-list addon-hidden">
+      <div class="addon-file-list-header">
+        <strong>Photos importées</strong>
+        <span id="cu-file-count">0</span>
+      </div>
+      <div id="cu-file-items"></div>
+      <button type="button" id="cu-clear-files" class="btn btn-ghost" style="margin-top: 0.75rem;">Vider la liste</button>
+    </div>
+
+    <!-- Bande de vignettes (défilement horizontal) -->
+    <div id="cu-strip-wrap" class="addon-hidden" style="margin-top: 1rem; border: 1px solid var(--border); border-radius: var(--radius-lg); background: #111; overflow: hidden;">
+      <div id="cu-strip" class="cu-strip"></div>
+    </div>
+
+    <!-- Aperçu principal -->
+    <div id="cu-preview" class="card addon-hidden" style="margin-top: 1.5rem; position: relative;">
+      <div style="display: flex; gap: 1rem; align-items: flex-start;">
+        <div style="flex: 1; position: relative;">
+          <p class="addon-eyebrow" style="margin-top: 0;">Aperçu — <span id="cu-current-name">—</span></p>
+          <div id="cu-stage" style="width: 100%; max-height: 60vh; background: #000; border: 1px solid var(--border); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative;">
+            <img id="cu-img" style="max-width: 100%; max-height: 100%; display: block; margin: auto;">
+            <div id="cu-loading" style="position: absolute; color: var(--fg-soft); font-size: 0.9rem;">Chargement…</div>
+          </div>
+          <p id="cu-current-info" style="color: var(--fg-soft); font-size: 0.85rem; text-align: center; margin-top: 0.5rem;"></p>
+        </div>
+        <div style="flex: 0 0 280px;">
+          <p class="addon-eyebrow">Navigation clavier</p>
+          <div class="field">
+            <label>Touche « garder »</label>
+            <input type="text" id="cu-key-keep" value="1" style="width: 60px;" maxlength="1">
+            <p class="form-note">ex: 1 ou Numpad1</p>
+          </div>
+          <div class="field">
+            <label>Touche « supprimer »</label>
+            <input type="text" id="cu-key-reject" value="2" style="width: 60px;" maxlength="1">
+            <p class="form-note">ex: 2 ou Numpad2</p>
+          </div>
+          <div class="field">
+            <label>Touche « précédent »</label>
+            <input type="text" id="cu-key-prev" value="ArrowLeft" style="width: 100px;">
+          </div>
+          <div class="field">
+            <label>Touche « suivant »</label>
+            <input type="text" id="cu-key-next" value="ArrowRight" style="width: 100px;">
+          </div>
+          <p class="addon-hint" style="margin-top: 1rem;">Les flèches gauche/droite et la molette souris changent de photo.</p>
+          <p class="addon-hint" style="margin-top: 0.25rem;">Cliquez sur l'image pour l'agrandir en plein écran.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Plein écran (agrandissement de la photo) -->
+    <div id="cu-fullscreen" class="addon-hidden">
+      <div id="cu-fs-bg"></div>
+      <div id="cu-fs-wrap">
+        <img id="cu-fs-img" src="" alt="Aperçu plein écran">
+        <div id="cu-fs-info">
+          <span id="cu-fs-name">—</span>
+          <span id="cu-fs-counter" style="margin-left: 0.5rem; opacity: 0.7;">0 / 0</span>
+        </div>
+        <div id="cu-fs-actions">
+          <button type="button" id="cu-fs-keep" class="btn btn-primary">Garder</button>
+          <button type="button" id="cu-fs-reject" class="btn btn-ghost">Supprimer</button>
+          <button type="button" id="cu-fs-prev" class="btn btn-ghost">← Précédent</button>
+          <button type="button" id="cu-fs-next" class="btn btn-ghost">Suivant →</button>
+          <button type="button" id="cu-fs-zoom-out" class="btn btn-ghost">🔍-</button>
+          <button type="button" id="cu-fs-zoom-fit" class="btn btn-ghost">Ajuster</button>
+          <button type="button" id="cu-fs-zoom-in" class="btn btn-ghost">🔍+</button>
+          <button type="button" id="cu-fs-close" class="btn btn-ghost">Fermer (Échap)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progression -->
+    <div id="cu-progress" class="addon-progress addon-hidden">
+      <div class="addon-progress-bar" id="cu-progress-bar" style="width: 0%;"></div>
+    </div>
+    <div id="cu-stats" style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--fg-soft);">
+      <strong id="cu-stats-text">0 / 0 traitées · 0 garder · 0 supprimer</strong>
+    </div>
+
+    <!-- Contrôles -->
+    <div id="cu-actions" class="addon-hidden" style="margin-top: 1.5rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+      <button type="button" id="cu-keep" class="btn btn-primary" style="flex: 1 1 140px;">Garder (1)</button>
+      <button type="button" id="cu-reject" class="btn btn-ghost" style="flex: 1 1 140px;">Supprimer (2)</button>
+      <button type="button" id="cu-fullscreen-btn" class="btn btn-ghost" style="flex: 1 1 140px;">Plein écran</button>
+      <button type="button" id="cu-next" class="btn btn-ghost" style="flex: 1 1 140px;">Suivant →</button>
+      <button type="button" id="cu-prev" class="btn btn-ghost" style="flex: 1 1 140px;">← Précédent</button>
+    </div>
+
+    <!-- Export -->
+    <div id="cu-export" class="card addon-hidden" style="margin-top: 1.5rem;">
+      <p class="addon-eyebrow">Export — déplacer les rejetés</p>
+      <div class="field">
+        <label for="cu-source-dir">Dossier source des photos</label>
+        <input type="text" id="cu-source-dir" placeholder="/chemin/vers/tes/photos">
+        <p class="form-note">Chemin sur votre ordinateur où se trouvent les fichiers originaux.</p>
+      </div>
+      <div class="field">
+        <label for="cu-reject-dir">Dossier des rejetés (sera créé)</label>
+        <input type="text" id="cu-reject-dir" value="a-supprimer">
+        <p class="form-note">Les photos marquées « supprimer » seront déplacées ici.</p>
+      </div>
+      <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem; flex-wrap: wrap;">
+        <button type="button" id="cu-export-script" class="btn btn-primary">Générer le script de déplacement</button>
+        <button type="button" id="cu-export-list" class="btn btn-ghost">Exporter la liste (TXT)</button>
+      </div>
+      <div id="cu-export-note" class="addon-hint" style="margin-top: 1rem;"></div>
+    </div>
+
+    <!-- Rapport final -->
+    <div id="cu-report" class="card addon-hidden" style="margin-top: 1.5rem;">
+      <p class="addon-eyebrow">Rapport final</p>
+      <div id="cu-report-content"></div>
+    </div>
+
+    <!-- Erreurs -->
+    <div id="cu-error" class="addon-status addon-hidden" style="margin-top: 1rem;"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>© <span data-year></span> Emotions en pixels — Maxime Toussaint. Tous droits réservés.</span>
+      <span>emotionsenpixels.netlify.app</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+<script src="../vendor/exifr.min.js"></script>
+<script src="../shared/script.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

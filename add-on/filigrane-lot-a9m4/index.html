@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Filigrane en lot — Emotions en pixels</title>
+<meta name="description" content="Appliquez un filigrane (texte ou image) sur des centaines de photos à la fois. Tout se fait localement dans votre navigateur.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/logo.svg">
+<link rel="stylesheet" href="../../assets/css/style.css?v=2">
+<link rel="stylesheet" href="../../assets/css/overrides.css">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="../../index.html" class="brand">
+      <img class="brand-logo" src="../../assets/img/logo.svg" alt="Logo Emotions en pixels">
+      <span class="brand-text">Emotions en pixels<small>Maxime Toussaint · Photographe</small></span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+      <button class="nav-close" aria-label="Fermer le menu">✕</button>
+      <a href="../../index.html">Accueil</a>
+      <a href="../../galerie.html">Galerie</a>
+      <a href="../../a-propos.html">À propos</a>
+      <a href="../../blog.html">Blog</a>
+      <a href="../../livre-or.html">Livre d'or</a>
+      <a href="../../contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="addon-wrap">
+    <a href="../index.html" class="btn btn-ghost" style="margin-bottom: 1.5rem;">← Retour aux outils</a>
+
+    <p class="addon-eyebrow">Outil 2 · Filigrane en lot</p>
+    <h1 class="addon-title">Filigrane en lot</h1>
+    <p class="addon-lead">
+      Appliquez un filigrane texte ou image sur des centaines de photos à la fois.
+      Aperçu en direct, grille de 9 positions, téléchargement ZIP et rapport final.
+      Tout le traitement se fait localement dans votre navigateur.
+    </p>
+
+    <!-- Sélecteur de fichiers -->
+    <div class="field" style="margin-bottom: 1rem;">
+      <label for="wm-files">Sélectionner des photos</label>
+      <input type="file" id="wm-files" accept="image/*" multiple class="addon-file-input">
+      <p class="form-note" id="wm-file-note">JPG, PNG, WEBP · glissez-déposez aussi directement sur la zone ci-dessous</p>
+    </div>
+
+    <!-- Zone de dépôt -->
+    <div class="addon-dropzone" id="wm-dropzone">
+      <p>Déposez vos photos ici ou cliquez sur « Sélectionner des photos »</p>
+    </div>
+
+    <!-- Liste des fichiers -->
+    <div id="wm-file-list" class="addon-file-list addon-hidden">
+      <div class="addon-file-list-header">
+        <strong>Fichiers ajoutés</strong>
+        <span id="wm-file-count" style="color: var(--fg-soft);"></span>
+      </div>
+      <div id="wm-file-items"></div>
+      <button type="button" id="wm-clear-files" class="btn btn-ghost" style="margin-top: 0.75rem;">Vider la liste</button>
+    </div>
+
+    <!-- Statut / progression -->
+    <div id="wm-status" class="addon-status addon-hidden"></div>
+    <div id="wm-progress" class="addon-progress addon-hidden">
+      <div class="addon-progress-bar" id="wm-progress-bar" style="width: 0%;"></div>
+    </div>
+    <div id="wm-cancel-row" style="margin-top: 0.75rem; text-align: center;">
+      <button type="button" id="wm-cancel" class="btn btn-ghost addon-btn-cancel addon-hidden">Annuler le traitement</button>
+    </div>
+
+    <!-- Aperçu en direct -->
+    <div id="wm-preview" class="card addon-hidden" style="margin-top: 1.5rem;">
+      <div style="display: flex; gap: 1rem; align-items: flex-start;">
+        <div style="flex: 1;">
+          <p class="addon-eyebrow" style="margin-top: 0;">Aperçu</p>
+          <canvas id="wm-canvas" style="max-width: 100%; max-height: 400px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); display: block; margin: 0 auto;"></canvas>
+          <p id="wm-preview-info" style="color: var(--fg-soft); font-size: 0.85rem; text-align: center; margin-top: 0.5rem;"></p>
+        </div>
+        <div style="flex: 0 0 260px;">
+          <p class="addon-eyebrow">Réglages</p>
+          <div class="field">
+            <label>Type de filigrane</label>
+            <select id="wm-type" class="field input">
+              <option value="text">Texte</option>
+              <option value="image">Image / logo</option>
+            </select>
+          </div>
+          <div id="wm-text-fields">
+            <div class="field">
+              <label for="wm-text">Texte</label>
+              <input type="text" id="wm-text" value="© Emotions en pixels">
+            </div>
+            <div class="field">
+              <label for="wm-font">Police</label>
+              <select id="wm-font" class="field input">
+                <option value="'Outfit', sans-serif">Outfit (défaut)</option>
+                <option value="'Inter', sans-serif">Inter</option>
+                <option value="serif">Serif</option>
+                <option value="monospace">Monospace</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="wm-size">Taille (% de la photo)</label>
+              <input type="range" id="wm-size" min="1" max="25" value="8">
+            </div>
+            <div class="field">
+              <label for="wm-color">Couleur</label>
+              <input type="color" id="wm-color" value="#ffffff">
+            </div>
+            <div class="field">
+              <label for="wm-opacity">Opacité</label>
+              <input type="range" id="wm-opacity" min="0" max="100" value="70">
+            </div>
+          </div>
+          <div id="wm-image-fields" class="addon-hidden">
+            <div class="field">
+              <label for="wm-logo">Image / logo (PNG ou SVG transparent)</label>
+              <input type="file" id="wm-logo" accept="image/svg+xml, image/png, image/*">
+            </div>
+            <div class="field">
+              <label for="wm-logo-size">Taille (% de la photo)</label>
+              <input type="range" id="wm-logo-size" min="1" max="40" value="15">
+            </div>
+            <div class="field">
+              <label for="wm-logo-opacity">Opacité</label>
+              <input type="range" id="wm-logo-opacity" min="0" max="100" value="80">
+            </div>
+          </div>
+          <div class="field">
+            <label for="wm-rotation">Rotation (degrés)</label>
+            <input type="range" id="wm-rotation" min="-45" max="45" value="0">
+          </div>
+          <div class="field" style="display: flex; align-items: center; gap: 0.5rem;">
+            <input type="checkbox" id="wm-tile" checked>
+            <label for="wm-tile" style="margin: 0; cursor: pointer;">Mosaïque (répéter le filigrane)</label>
+          </div>
+          <div id="wm-position-grid" class="addon-grid-9">
+            <button type="button" class="addon-pos-btn" data-pos="nw">↖</button>
+            <button type="button" class="addon-pos-btn" data-pos="n">↑</button>
+            <button type="button" class="addon-pos-btn" data-pos="ne">↗</button>
+            <button type="button" class="addon-pos-btn" data-pos="w">←</button>
+            <button type="button" class="addon-pos-btn active" data-pos="c">•</button>
+            <button type="button" class="addon-pos-btn" data-pos="e">→</button>
+            <button type="button" class="addon-pos-btn" data-pos="sw">↙</button>
+            <button type="button" class="addon-pos-btn" data-pos="s">↓</button>
+            <button type="button" class="addon-pos-btn" data-pos="se">↘</button>
+          </div>
+          <div class="field" style="margin-top: 0.75rem;">
+            <label for="wm-margin">Marge (px)</label>
+            <input type="number" id="wm-margin" min="0" max="200" value="20">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Métadonnées copyright (optionnel) -->
+    <div id="wm-metadata-opt" class="card addon-hidden" style="margin-top: 1rem;">
+      <p class="addon-eyebrow">Métadonnées (optionnel)</p>
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <input type="checkbox" id="wm-write-meta">
+        <label for="wm-write-meta" style="margin: 0; cursor: pointer;">Écrire aussi le copyright dans les métadonnées EXIF des JPEG exportés</label>
+      </div>
+      <div class="field" style="margin-top: 0.5rem;">
+        <label for="wm-meta-author">Auteur</label>
+        <input type="text" id="wm-meta-author" value="Emotions en pixels">
+      </div>
+      <div class="field">
+        <label for="wm-meta-rights">Mention de copyright</label>
+        <input type="text" id="wm-meta-rights" value="© 2026 Emotions en pixels — Tous droits réservés">
+      </div>
+    </div>
+
+    <!-- Options export -->
+    <div id="wm-export-opt" class="card addon-hidden" style="margin-top: 1rem;">
+      <p class="addon-eyebrow">Export</p>
+      <div class="field" style="display: flex; align-items: center; gap: 0.5rem;">
+        <input type="checkbox" id="wm-resize" checked>
+        <label for="wm-resize" style="margin: 0; cursor: pointer;">Redimensionner si plus grand que :</label>
+        <input type="number" id="wm-max-width" min="500" max="5000" value="2000" style="width: 90px;"> px
+      </div>
+      <div class="field" style="margin-top: 0.5rem;">
+        <label for="wm-quality">Qualité JPEG</label>
+        <input type="range" id="wm-quality" min="60" max="100" value="90">
+        <span id="wm-quality-val" style="color: var(--fg-soft); margin-left: 0.5rem;">90%</span>
+      </div>
+      <div class="field" style="margin-top: 0.5rem;">
+        <label for="wm-suffix">Suffixe de nom de fichier</label>
+        <input type="text" id="wm-suffix" value="-filigrane">
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem; flex-wrap: wrap;">
+      <button type="button" id="wm-process" class="btn btn-primary" disabled>Traiter et télécharger ZIP</button>
+      <button type="button" id="wm-download-report" class="btn btn-ghost addon-hidden">Télécharger le rapport</button>
+    </div>
+
+    <!-- Rapport final -->
+    <div id="wm-report" class="card addon-hidden" style="margin-top: 1.5rem;">
+      <p class="addon-eyebrow">Rapport final</p>
+      <div id="wm-report-content"></div>
+    </div>
+
+    <!-- Erreurs -->
+    <div id="wm-error" class="addon-status addon-hidden" style="margin-top: 1rem;"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>© <span data-year></span> Emotions en pixels — Maxime Toussaint. Tous droits réservés.</span>
+      <span>emotionsenpixels.netlify.app</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+<script src="../vendor/jszip.min.js"></script>
+<script src="../shared/script.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

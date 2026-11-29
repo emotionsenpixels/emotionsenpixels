@@ -1,0 +1,203 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact & réservation — Emotions en pixels</title>
+<meta name="description" content="Contactez Maxime Toussaint pour une séance photo, un reportage sportif ou un événement.">
+<meta property="og:title" content="Contact & réservation — Emotions en pixels">
+<meta property="og:description" content="Contactez Maxime Toussaint pour une séance photo, un reportage sportif ou un événement.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+<link rel="preload" as="image" href="assets/img/fond.webp">
+<link rel="stylesheet" href="assets/css/style.css?v=2">
+<link rel="stylesheet" href="assets/css/overrides.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<div class="work-banner" id="dev-popup">
+  <div class="work-banner-content">
+    <span class="work-banner-icon" aria-hidden="true">⚠️</span>
+    <span class="work-banner-text">Site en travaux — Pour toute question : <a href="mailto:emotions.en.pixels@gmail.com" class="work-banner-link">emotions.en.pixels@gmail.com</a></span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <img class="brand-logo" src="assets/img/logo.svg" alt="Logo Emotions en pixels">
+      <span class="brand-text">Emotions en pixels<small>Maxime Toussaint · Photographe</small></span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+      <button class="nav-close" aria-label="Fermer le menu">✕</button>
+      <a href="index.html" data-i18n="nav_home">Accueil</a>
+      <a href="galerie.html" data-i18n="nav_gallery">Galerie</a>
+      <a href="a-propos.html" data-i18n="nav_about">À propos</a>
+      <a href="blog.html" data-i18n="nav_blog">Blog</a>
+      <a href="livre-or.html" data-i18n="nav_guestbook">Livre d'or</a>
+      <a href="contact.html" aria-current="page" data-i18n="nav_contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-switch">
+        <button type="button" data-lang-trigger aria-haspopup="true"><span class="lang-label" data-lang-label>FR</span></button>
+        <ul role="menu">
+          <li role="menuitem"><button type="button" data-lang-choice="fr">Français</button></li>
+          <li role="menuitem"><button type="button" data-lang-choice="en">English</button></li>
+          <li role="menuitem"><button type="button" data-lang-choice="nl">Nederlands</button></li>
+        </ul>
+      </div>
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section--tight section section--head-only">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="contact_eyebrow">Réservation & contact</p>
+      <h1 class="page-title" data-i18n="contact_title">Parlons de votre projet</h1>
+      <p class="intro-text" data-i18n="contact_intro">Séance portrait, couverture d'un match, événement privé ou autre demande : décrivez votre besoin, je reviens vers vous sous 48h.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid grid-2 grid--contact">
+
+      <div class="card reveal contact-card">
+        <p class="eyebrow" data-i18n="contact_info_eyebrow">Me joindre directement</p>
+        <h2 data-i18n="contact_direct_title">Parlons de votre projet</h2>
+        <p class="contact-direct-intro" data-i18n="contact_direct_intro">Pour une séance portrait, un reportage sportif ou un événement, contacte-moi directement avec les coordonnées ci-dessous.</p>
+        <div class="contact-methods">
+          <p class="contact-method"><span aria-hidden="true">✉️</span><span><b data-i18n="contact_email_label">Email</b><a href="mailto:emotions.en.pixels@gmail.com">emotions.en.pixels@gmail.com</a></span></p>
+          <p class="contact-method"><span aria-hidden="true">💬</span><span><b data-i18n="contact_whatsapp_label">WhatsApp</b><a href="https://wa.me/32493389255" target="_blank" rel="noopener">+32 493 38 92 55</a></span></p>
+          <p class="contact-method"><span><b>Instagram</b><a href="https://instagram.com/emotions_en_pixels.nef" target="_blank" rel="noopener">@emotions_en_pixels.nef</a></span></p>
+          <p class="contact-method"><span aria-hidden="true">📍</span><span><b data-i18n="contact_location_label">Zone</b><span data-i18n="contact_info_loc">Province de Liège, Wallonie, Belgique</span></span></p>
+        </div>
+        <div class="form-actions">
+          <a class="btn btn-primary" href="mailto:emotions.en.pixels@gmail.com" data-i18n="contact_email_cta">Écrire par email</a>
+          <a class="btn btn-ghost" href="https://wa.me/32493389255" target="_blank" rel="noopener" data-i18n="contact_whatsapp_cta">Écrire sur WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="reveal contact-sidebar">
+         <div class="card">
+           <h2 class="card-title" data-i18n="contact_form_title">Envoyez-moi un message</h2>
+           <form name="contact" method="POST" data-netlify="true" netlify-honeypot="website" action="/contact.html">
+             <input type="hidden" name="form-name" value="contact">
+             <div class="field field--mb">
+               <label for="contact-name" data-i18n="form_name">Nom complet</label>
+               <input id="contact-name" name="name" type="text" autocomplete="name" required>
+             </div>
+             <div class="field field--mb">
+               <label for="contact-email" data-i18n="form_email">Email</label>
+               <input id="contact-email" name="email" type="email" autocomplete="email" required>
+             </div>
+             <div class="field field--mb">
+               <label for="contact-subject" data-i18n="form_subject">Sujet</label>
+               <input id="contact-subject" name="subject" type="text" required data-i18n-placeholder="form_subject_ph" placeholder="Ex. Séance portrait en extérieur">
+             </div>
+             <div class="field field--mb">
+               <label for="contact-type" data-i18n="form_type">Type de prestation</label>
+               <select id="contact-type" name="serviceType" required>
+                 <option value="" data-i18n="form_type_placeholder">Choisissez une prestation</option>
+                 <option value="portrait" data-i18n="form_type_1">Portrait individuel</option>
+                 <option value="sport" data-i18n="form_type_2">Reportage sportif</option>
+                 <option value="event" data-i18n="form_type_3">Événement privé</option>
+                 <option value="collaboration" data-i18n="form_type_4">Collaboration club / partenariat</option>
+                 <option value="other" data-i18n="form_type_5">Autre demande</option>
+               </select>
+             </div>
+             <div class="field field--mb">
+               <label for="contact-date" data-i18n="form_date">Date souhaitée</label>
+               <input id="contact-date" name="date" type="date">
+             </div>
+             <div class="field field--mb">
+               <label for="contact-message" data-i18n="form_message">Message</label>
+               <textarea id="contact-message" name="message" required data-i18n-placeholder="form_message_ph" placeholder="Décrivez votre projet, le lieu, le nombre de personnes..."></textarea>
+             </div>
+             <div class="field-honeypot" aria-hidden="true">
+               <label for="contact-website">Website</label>
+               <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
+             </div>
+             <label class="field-check field--mb">
+               <input type="checkbox" name="privacyConsent" value="accepted" required>
+               <span data-i18n-html="form_rgpd">J'accepte que mes données soient utilisées uniquement pour traiter ma demande, conformément à la <a href="confidentialite.html" class="link-inline">politique de confidentialité</a>.</span>
+             </label>
+             <button class="btn btn-primary btn--full" type="submit" data-i18n="form_submit">Envoyer ma demande</button>
+             <p class="form-status" data-form-status aria-live="polite"></p>
+           </form>
+         </div>
+        <div class="card">
+          <h3 class="card-title" data-i18n="contact_info_title">Coordonnées</h3>
+          <p class="text-tight" data-i18n="contact_info_loc">Province de Liège, Wallonie, Belgique</p>
+          <p class="text-tight">✉️ emotions.en.pixels@gmail.com</p>
+          <p class="text-none"><a href="https://instagram.com/emotions_en_pixels.nef" target="_blank" rel="noopener" class="link-accent">@emotions_en_pixels.nef</a></p>
+        </div>
+        <div class="card">
+          <h3 class="card-title" data-i18n="contact_delay_title">Délai de réponse</h3>
+          <p class="text-none" data-i18n="contact_delay_text">Je réponds généralement sous 48h. Pour les réservations de dernière minute (match le week-end), n'hésitez pas à le préciser dans votre message.</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title" data-i18n="contact_delivery_title">Livraison des fichiers</h3>
+          <p class="text-none" data-i18n="contact_delivery_text">Les photos RAW retouchées sont livrées via un lien de transfert sécurisé, adapté aux fichiers volumineux.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <img class="brand-logo" src="assets/img/logo.svg" alt="Logo Emotions en pixels">
+          <span class="brand-text">Emotions en pixels</span>
+        </a>
+        <p data-i18n="footer_tagline">Stop the time — Figer l'instant, capturer l'émotion. Photographe sportif & portrait en Wallonie.</p>
+        <div class="footer-social">
+          <a href="https://instagram.com/emotions_en_pixels.nef" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="https://www.facebook.com/emotions_en_pixels.nef" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 8h-2a2 2 0 0 0-2 2v10M9 13h6"/><circle cx="12" cy="12" r="9.5"/></svg></a>
+          <a href="https://www.tiktok.com/@emotions_en_pixels.nef" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.2-3.49"/><path d="M14 4c.6 2.3 2.3 4 4.6 4.3"/></svg></a>
+          <a href="https://wa.me/32493389255" target="_blank" rel="noopener" aria-label="WhatsApp Pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.3-4A8 8 0 1 1 8.6 19L4 20Z"/><path d="M8.5 9.5c.4 2.6 2.4 4.6 5 5"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4 data-i18n="footer_nav">Navigation</h4>
+        <ul>
+           <li><a href="galerie.html" data-i18n="nav_gallery">Galerie</a></li>
+           <li><a href="a-propos.html" data-i18n="nav_about">À propos</a></li>
+           <li><a href="blog.html" data-i18n="nav_blog">Blog</a></li>
+           <li><a href="contact.html" aria-current="page" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer_legal">Informations</h4>
+        <ul>
+           <li><a href="contact.html" aria-current="page" data-i18n="nav_contact">Contact</a></li>
+           <li><a href="mentions-legales.html" data-i18n="legal_mentions">Mentions légales</a></li>
+           <li><a href="confidentialite.html" data-i18n="legal_privacy">Confidentialité</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer_contact">Contact</h4>
+        <ul>
+          <li><a href="mailto:emotions.en.pixels@gmail.com">emotions.en.pixels@gmail.com</a></li>
+          <li><a href="https://wa.me/32493389255" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="contact.html" data-i18n="cta_contact">Prendre contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year></span> Emotions en pixels — Maxime Toussaint. <span data-i18n="footer_rights">Tous droits réservés.</span></span>
+      <span>emotionsenpixels.netlify.app</span>
+    </div>
+  </div>
+</footer>
+
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

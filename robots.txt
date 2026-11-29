@@ -1,0 +1,6 @@
+# Emotions en pixels - robots.txt
+User-agent: *
+Allow: /
+Disallow: /add-on/
+
+Sitemap: https://emotionsenpixels.netlify.app/sitemap.xml

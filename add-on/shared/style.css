@@ -1,0 +1,284 @@
+/* ==========================================================================
+   add-on/shared/style.css
+   Composants partagés entre les outils add-ons.
+   Réutilise les tokens CSS de assets/css/style.css.
+   ========================================================================== */
+
+/* Zone de dépôt (drag & drop) */
+.addon-dropzone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-lg);
+  padding: 3rem 1rem;
+  text-align: center;
+  background: var(--surface-soft);
+  transition: border-color 0.2s, background 0.2s;
+  cursor: pointer;
+}
+
+.addon-dropzone.drag-over {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.addon-dropzone p {
+  color: var(--fg-soft);
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* Aperçu image */
+.addon-preview {
+  max-width: 100%;
+  max-height: 400px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  display: none;
+  margin: 0 auto;
+}
+
+.addon-preview.is-visible {
+  display: block;
+}
+
+/* Barre de progression */
+.addon-progress {
+  width: 100%;
+  height: 8px;
+  background: var(--surface-soft);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  margin: 1rem 0;
+}
+
+.addon-progress-bar {
+  height: 100%;
+  background: var(--accent);
+  width: 0%;
+  transition: width 0.2s ease;
+}
+
+/* Grille 9 positions pour le filigrane */
+.addon-grid-9 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.addon-pos-btn {
+  aspect-ratio: 1;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--fg-faint);
+  transition: all 0.2s;
+}
+
+.addon-pos-btn:hover {
+  border-color: var(--accent);
+  color: var(--fg);
+}
+
+.addon-pos-btn.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--fg);
+}
+
+/* Groupes de métadonnées repliables */
+.addon-meta-group {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin: 1rem 0;
+  overflow: hidden;
+}
+
+.addon-meta-group-header {
+  padding: 0.75rem 1rem;
+  background: var(--surface-soft);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: var(--fg-soft);
+  user-select: none;
+}
+
+.addon-meta-group-header:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.addon-meta-group-body {
+  padding: 1rem;
+  display: none;
+}
+
+.addon-meta-group-body.is-open {
+  display: block;
+}
+
+.addon-meta-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem 0;
+  font-size: 0.85rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.addon-meta-row:last-child {
+  border-bottom: none;
+}
+
+.addon-meta-key {
+  color: var(--fg-faint);
+}
+
+.addon-meta-value {
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+}
+
+/* Bouton annuler */
+.addon-btn-cancel {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--fg);
+  padding: 0.6em 1.2em;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.addon-btn-cancel:hover {
+  background: var(--surface-soft);
+}
+
+/* Aide / notes */
+.addon-hint {
+  font-size: 0.78rem;
+  color: var(--fg-faint);
+  margin-top: 0.5rem;
+}
+
+.addon-note {
+  font-size: 0.8rem;
+  color: var(--fg-faint);
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+/* Statut / rapport */
+.addon-status {
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+.addon-status.ok {
+  color: var(--accent);
+  border-color: var(--accent-soft);
+}
+
+.addon-status.err {
+  color: #d97777;
+  border-color: rgba(217, 119, 119, 0.3);
+}
+
+/* Utilitaires */
+.addon-hidden {
+  display: none !important;
+}
+
+.addon-wrap {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: var(--space-3x);
+}
+
+.addon-eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.addon-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 600;
+  color: var(--fg);
+  margin: 0 0 1rem 0;
+}
+
+.addon-lead {
+  color: var(--fg-soft);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+/* Liste de files (filigrane) */
+.addon-file-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+  max-height: 300px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-soft);
+}
+
+.addon-file-item {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.addon-file-item:last-child {
+  border-bottom: none;
+}
+
+.addon-file-name {
+  color: var(--fg);
+  flex: 1;
+  font-family: var(--font-body);
+}
+
+.addon-file-size {
+  color: var(--fg-faint);
+  font-size: 0.78rem;
+}
+
+.addon-file-status {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.addon-file-status.ok { color: var(--accent); }
+.addon-file-status.err { color: #d97777; }
+.addon-file-status.pending { color: var(--fg-faint); }
+
+/* Select de répertoire */
+.addon-file-input {
+  margin: 0.5rem 0;
+}

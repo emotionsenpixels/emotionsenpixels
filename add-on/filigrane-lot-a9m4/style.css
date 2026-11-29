@@ -1,0 +1,78 @@
+/* ==========================================================================
+   add-on/filigrane-lot-a9m4/style.css
+   Styles spécifiques à l'outil Filigrane en lot.
+   ========================================================================== */
+
+#wm-dropzone {
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#wm-dropzone.drag-over {
+  border-style: solid;
+}
+
+#wm-canvas {
+  max-height: 400px;
+}
+
+.addon-grid-9 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+.addon-pos-btn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  line-height: 1;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--fg-soft);
+  cursor: pointer;
+}
+
+.addon-pos-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.addon-pos-btn.active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+#wm-progress {
+  margin: 1rem 0;
+}
+
+#wm-report-content {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+#wm-report-content .ok { color: var(--accent); }
+#wm-report-content .err { color: #d97777; }
+
+/* Responsive */
+@media (max-width: 640px) {
+  .addon-wrap {
+    padding: var(--space-2x);
+  }
+  #wm-preview > div {
+    flex-direction: column;
+  }
+  #wm-preview > div > div:nth-child(2) {
+    flex: 1;
+    max-width: 100%;
+  }
+}
