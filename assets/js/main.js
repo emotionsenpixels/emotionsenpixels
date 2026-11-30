@@ -117,27 +117,28 @@ const header = document.querySelector('.site-header');
       ap_p1: "J'ai découvert la photographie il y a deux ans et demi, presque par curiosité. J'ai commencé avec un Nikon D90. « Emotions en pixels » est le nom que j'ai choisi pour signer mes images, pas une marque. La musique reste une autre source d'inspiration : j'écoute notamment Einaudi, Orelsan, Lushe et Wallace Cleaver.",
       ap_p2: "J'ai commencé la photo sportive à la fin de ma première année, avec L'Étoile de Faimes. J'ai ensuite photographié quelques rencontres du RFCL Rugby Liège, de façon ponctuelle et sans contrat. En portrait, je préfère laisser aux personnes le temps de trouver leur place devant l'objectif.",
       ap_photo_label: 'Maxime en séance, bord de terrain',
-      ap_timeline_eyebrow: 'Parcours', ap_timeline_title: "Deux ans et demi d'apprentissage sur le terrain",
-      tl_1_year: 'Début', tl_1_title: 'Premiers déclics',
-      tl_1_text: "Découverte de la photographie en autodidacte avec un Nikon D90, premiers essais et adoption immédiate de l'identité « Emotions en pixels », qui m'accompagne depuis ce tout premier cliché.",
-      tl_2_year: "Fin d'année 1", tl_2_title: 'Spécialisation sport',
-      tl_2_text: "Premier accès terrain avec L'Étoile de Faimes, avec un contrat de courte durée (deux mois environ) qui n'a pas été reconduit : apprentissage du cadrage en mouvement, de la vitesse d'obturation et de l'anticipation du jeu.",
-      tl_3_year: 'Année 2', tl_3_title: 'Portrait & style personnel',
-      tl_3_text: "Développement d'un style personnel pour le portrait et quelques prises de vue pour le RFCL Rugby Liège, toujours de manière informelle et sans contrat.",
-      tl_4_year: "Aujourd'hui", tl_4_title: 'Vers une carrière professionnelle',
-      tl_4_text: "Construction d'un portfolio solide, lancement du site emotionsenpixels.netlify.app et premières prestations pour particuliers.",
+      ap_timeline_eyebrow: 'Parcours', ap_timeline_title: 'De mes débuts à mes premières prestations',
+      tl_1_year: 'Début', tl_1_title: 'Un Nikon D90',
+      tl_1_text: "Je découvre la photo en autodidacte et choisis « Emotions en pixels » pour signer mes images.",
+      tl_2_year: 'Année 1', tl_2_title: 'La photo sportive',
+      tl_2_text: "À L'Étoile de Faimes, un contrat d'environ deux mois me fait découvrir la photo au bord du terrain et le suivi de l'action. Il n'est pas renouvelé.",
+      tl_3_year: 'Année 2', tl_3_title: 'Portraits et rugby',
+      tl_3_text: "Je développe mon style en portrait et photographie ponctuellement le RFCL Rugby Liège, sans contrat.",
+      tl_4_year: "Aujourd'hui", tl_4_title: 'Premières prestations',
+      tl_4_text: "Je développe mon portfolio, lance ce site et réalise mes premières prestations pour des particuliers.",
       ap_gear_eyebrow: 'Matériel', ap_gear_title: 'Mon équipement',
-      ap_gear_text: 'Un setup compact mais pensé pour la polyvalence entre terrain de sport et studio portrait.',
+      ap_gear_text: 'Un équipement polyvalent pour le sport et le portrait.',
+      gear_picker_label: 'Choisir un équipement',
       gear_body: 'Boîtier', gear_lens1: 'Objectif standard', gear_lens2: 'Téléobjectif',
       gear_stab: 'Stabilisation', gear_stab_val: 'Trépied & monopode',
-      gear_filters: 'Filtres', gear_filters_val: 'ND & Polarisant',
-      gear_edit: 'Retouche', gear_edit_val: 'Suite logicielle RAW',
-      gear_body_desc: 'Mon Nikon Z50 II est mon compagnon quotidien : compact, réactif et parfait pour enchaîner terrain et portrait. C\'est lui qui traduit mes intuitions en pixels.',
-      gear_lens1_desc: 'Le 16-50mm couvre l\'essentiel de mes séances portrait et mes plans d\'ambiance en reportage. Léger, net, toujours prêt.',
-      gear_lens2_desc: 'Le 50-250mm me permet de rester loin du jeu tout en remplissant le cadre. Il est particulièrement utile pour le sport et les détails.',
-      gear_stab_desc: 'Trépied pour les portraits posés et le studio, monopode pour suivre l\'action sans fatiguer les bras sur la durée.',
-      gear_filters_desc: 'Filtres ND et polarisant : maîtriser la lumière en plein jour et faire ressortir le ciel ou réduire les reflets sur le terrain.',
-      gear_edit_desc: 'Je développe les fichiers RAW en ajustant l’exposition et les couleurs, tout en gardant un rendu naturel.',
+      gear_filters: 'Filtres', gear_filters_val: 'ND & polarisant',
+      gear_edit: 'Retouche', gear_edit_val: 'Développement RAW',
+      gear_body_desc: 'Mon boîtier principal pour photographier le sport et réaliser des portraits.',
+      gear_lens1_desc: 'Un objectif léger pour les portraits et les plans d’ambiance.',
+      gear_lens2_desc: 'Pour photographier l’action et les détails à distance.',
+      gear_stab_desc: 'Trépied pour les portraits posés, monopode pour suivre le jeu.',
+      gear_filters_desc: 'Filtres ND et polarisant pour maîtriser la lumière et limiter les reflets.',
+      gear_edit_desc: 'Je développe mes fichiers RAW et ajuste la lumière et les couleurs.',
       ap_clubs_eyebrow: 'Clubs photographiés',
       ap_clubs_title: 'Des images de clubs, sans partenariat en cours',
       ap_clubs_text: "Il ne s'agit pas d'un partenariat en cours : j'ai eu un contrat de courte durée avec L'Étoile de Faimes (environ deux mois, non reconduit), et j'ai photographié le RFCL Rugby Liège de façon ponctuelle et sans contrat. Je ne collabore plus avec ces clubs actuellement.",
@@ -282,27 +283,28 @@ const header = document.querySelector('.site-header');
       ap_p1: 'I discovered photography two and a half years ago, almost by chance, and started out with a Nikon D90. “Emotions en pixels” is the name I chose for my photographs, not a brand. Music is another source of inspiration; I often listen to Einaudi, Orelsan, Lushe and Wallace Cleaver.',
       ap_p2: "I started sports photography towards the end of my first year, with L'Étoile de Faimes. I later photographed a few RFCL Rugby Liège matches on an occasional, informal basis. For portraits, I give people time to settle in front of the camera.",
       ap_photo_label: 'Maxime on assignment, pitch side',
-      ap_timeline_eyebrow: 'Journey', ap_timeline_title: 'Two and a half years learning on the field',
-      tl_1_year: 'Start', tl_1_title: 'First sparks',
-      tl_1_text: 'Discovering photography as a self-taught hobbyist with a Nikon D90, first attempts, and immediately adopting the "Emotions en pixels" identity, which has stayed with me since that very first shot.',
-      tl_2_year: 'End of year 1', tl_2_title: 'Focus on sport',
-      tl_2_text: "First pitch-side access with L'Étoile de Faimes, with a short-term contract (about two months) that wasn't renewed: learning to frame movement, shutter speed and anticipating the play.",
-      tl_3_year: 'Year 2', tl_3_title: 'Portraits & personal style',
-      tl_3_text: 'Developing a personal portrait style and a few shoots for RFCL Rugby Liège, always informally and without a contract.',
-      tl_4_year: 'Today', tl_4_title: 'Toward a professional career',
-      tl_4_text: 'Building a solid portfolio, launching emotionsenpixels.netlify.app, and first bookings for private clients.',
+      ap_timeline_eyebrow: 'Journey', ap_timeline_title: 'From first shots to first commissions',
+      tl_1_year: 'Start', tl_1_title: 'A Nikon D90',
+      tl_1_text: 'I taught myself photography and chose “Emotions en pixels” as the name for my work.',
+      tl_2_year: 'Year 1', tl_2_title: 'Sports photography',
+      tl_2_text: "A roughly two-month contract with L'Étoile de Faimes introduced me to pitch-side photography and following the action. It was not renewed.",
+      tl_3_year: 'Year 2', tl_3_title: 'Portraits and rugby',
+      tl_3_text: 'I developed my portrait style and occasionally photographed RFCL Rugby Liège, without a contract.',
+      tl_4_year: 'Today', tl_4_title: 'First commissions',
+      tl_4_text: 'I am building my portfolio, have launched this website and am taking my first commissions from private clients.',
       ap_gear_eyebrow: 'Gear', ap_gear_title: 'My equipment',
-      ap_gear_text: 'A compact setup built for versatility between the sports field and the portrait studio.',
+      ap_gear_text: 'A versatile kit for sports and portrait photography.',
+      gear_picker_label: 'Choose a piece of equipment',
       gear_body: 'Camera body', gear_lens1: 'Standard lens', gear_lens2: 'Telephoto lens',
       gear_stab: 'Stabilisation', gear_stab_val: 'Tripod & monopod',
       gear_filters: 'Filters', gear_filters_val: 'ND & polarising',
-      gear_edit: 'Editing', gear_edit_val: 'RAW editing suite',
-      gear_body_desc: 'My Nikon Z50 II is my daily companion: compact, responsive and perfect for switching between pitch and portrait. It turns my instincts into pixels.',
-      gear_lens1_desc: 'The 16-50mm covers most of my portrait sessions and atmosphere shots in reportage. Light, sharp, always ready.',
-      gear_lens2_desc: 'The 50-250mm lets me stay back from the action while filling the frame. It is especially useful for sport and distant details.',
-      gear_stab_desc: 'Tripod for posed portraits and studio work, monopod to follow the action without tiring my arms over long matches.',
-      gear_filters_desc: 'ND and polarising filters: taming daylight and making skies pop or cutting reflections on the pitch.',
-      gear_edit_desc: 'I develop RAW files by adjusting exposure and colour while keeping the result natural.',
+      gear_edit: 'Editing', gear_edit_val: 'RAW development',
+      gear_body_desc: 'My main camera for sports photography and portraits.',
+      gear_lens1_desc: 'A lightweight lens for portraits and reportage.',
+      gear_lens2_desc: 'For capturing action and details from a distance.',
+      gear_stab_desc: 'A tripod for posed portraits and a monopod for following the game.',
+      gear_filters_desc: 'ND and polarising filters to manage light and reduce reflections.',
+      gear_edit_desc: 'I develop RAW files and adjust light and colour.',
       ap_clubs_eyebrow: 'Clubs photographed',
       ap_clubs_title: 'Club photography, with no current partnership',
       ap_clubs_text: "This is not an ongoing partnership: I had a short-term contract with L'Étoile de Faimes (about two months, not renewed), and I photographed RFCL Rugby Liège occasionally, without a contract. I am not currently collaborating with either club.",
@@ -447,27 +449,28 @@ const header = document.querySelector('.site-header');
       ap_p1: 'Ik ontdekte fotografie twee en een half jaar geleden, bijna per toeval, en begon met een Nikon D90. “Emotions en pixels” is de naam die ik voor mijn foto’s koos, geen merk. Ook muziek inspireert me; ik luister vaak naar Einaudi, Orelsan, Lushe en Wallace Cleaver.',
       ap_p2: 'Ik begon met sportfotografie aan het einde van mijn eerste jaar bij L’Étoile de Faimes. Later fotografeerde ik af en toe wedstrijden van RFCL Rugby Liège, zonder contract. Bij portretten geef ik mensen de tijd om zich voor de camera op hun gemak te voelen.',
       ap_photo_label: 'Maxime aan het werk, langs het veld',
-      ap_timeline_eyebrow: 'Traject', ap_timeline_title: 'Twee en een half jaar leren op het veld',
-      tl_1_year: 'Start', tl_1_title: 'Eerste vonken',
-      tl_1_text: 'Ontdekking van fotografie als autodidact met een Nikon D90, eerste pogingen en meteen de identiteit "Emotions en pixels" aangenomen, die me sinds die allereerste foto vergezelt.',
-      tl_2_year: 'Einde jaar 1', tl_2_title: 'Specialisatie in sport',
-      tl_2_text: 'Eerste toegang tot het veld bij L\'Étoile de Faimes, met een kortlopend contract (ongeveer twee maanden) dat niet werd verlengd: leren kadreren in beweging, sluitertijd en het spel anticiperen.',
-      tl_3_year: 'Jaar 2', tl_3_title: 'Portret & persoonlijke stijl',
-      tl_3_text: 'Ontwikkeling van een persoonlijke portretstijl en enkele opnames voor RFCL Rugby Liège, steeds informeel en zonder contract.',
-      tl_4_year: 'Vandaag', tl_4_title: 'Op weg naar een professionele carrière',
-      tl_4_text: 'Opbouw van een sterk portfolio, lancering van emotionsenpixels.netlify.app en eerste opdrachten voor particulieren.',
+      ap_timeline_eyebrow: 'Traject', ap_timeline_title: 'Van eerste foto’s tot eerste opdrachten',
+      tl_1_year: 'Start', tl_1_title: 'Een Nikon D90',
+      tl_1_text: 'Ik leerde mezelf fotograferen en koos “Emotions en pixels” als naam voor mijn beelden.',
+      tl_2_year: 'Jaar 1', tl_2_title: 'Sportfotografie',
+      tl_2_text: 'Een contract van ongeveer twee maanden bij L’Étoile de Faimes liet me kennismaken met fotografie langs het veld. Het werd niet verlengd.',
+      tl_3_year: 'Jaar 2', tl_3_title: 'Portretten en rugby',
+      tl_3_text: 'Ik ontwikkelde mijn portretstijl en fotografeerde af en toe RFCL Rugby Liège, zonder contract.',
+      tl_4_year: 'Vandaag', tl_4_title: 'Eerste opdrachten',
+      tl_4_text: 'Ik bouw mijn portfolio uit, heb deze site gelanceerd en maak mijn eerste opdrachten voor particulieren.',
       ap_gear_eyebrow: 'Materiaal', ap_gear_title: 'Mijn uitrusting',
-      ap_gear_text: 'Een compacte opstelling, ontworpen voor veelzijdigheid tussen sportveld en portretstudio.',
+      ap_gear_text: 'Veelzijdige uitrusting voor sport- en portretfotografie.',
+      gear_picker_label: 'Kies een uitrusting',
       gear_body: 'Camerabody', gear_lens1: 'Standaardlens', gear_lens2: 'Telelens',
       gear_stab: 'Stabilisatie', gear_stab_val: 'Statief & monopod',
       gear_filters: 'Filters', gear_filters_val: 'ND & polarisatie',
-      gear_edit: 'Bewerking', gear_edit_val: 'RAW-bewerkingssoftware',
-      gear_body_desc: 'Mijn Nikon Z50 II is mijn dagelijkse metgezel: compact, snel en perfect om te wisselen tussen veld en portret. Hij vertaalt mijn intuïties in pixels.',
-      gear_lens1_desc: 'De 16-50mm dekt het merendeel van mijn portretsessies en sfeerbeelden in reportage. Licht, scherp, altijd klaar.',
-      gear_lens2_desc: 'Met de 50-250mm blijf ik op afstand van het spel en vul ik toch het kader. Handig bij sport en verre details.',
-      gear_stab_desc: 'Statief voor geposeerde portretten en studio, monopod om de actie te volgen zonder mijn armen te vermoeien tijdens lange wedstrijden.',
-      gear_filters_desc: 'ND- en polarisatiefilters: daglicht beheersen, de lucht laten opvallen of reflecties op het veld verminderen.',
-      gear_edit_desc: 'Ik ontwikkel RAW-bestanden door belichting en kleur aan te passen, met behoud van een natuurlijke uitstraling.',
+      gear_edit: 'Bewerking', gear_edit_val: 'RAW-ontwikkeling',
+      gear_body_desc: 'Mijn belangrijkste camera voor sportfoto’s en portretten.',
+      gear_lens1_desc: 'Een lichte lens voor portretten en sfeerbeelden.',
+      gear_lens2_desc: 'Om actie en details vanop afstand vast te leggen.',
+      gear_stab_desc: 'Een statief voor geposeerde portretten en een monopod om het spel te volgen.',
+      gear_filters_desc: 'ND- en polarisatiefilters om het licht te regelen en reflecties te verminderen.',
+      gear_edit_desc: 'Ik ontwikkel RAW-bestanden en pas licht en kleuren aan.',
       ap_clubs_eyebrow: 'Gefotografeerde clubs',
       ap_clubs_title: 'Clubfotografie, zonder lopend partnerschap',
       ap_clubs_text: 'Dit is geen lopend partnerschap: ik had een kortlopend contract met L\'Étoile de Faimes (ongeveer twee maanden, niet verlengd), en ik heb RFCL Rugby Liège af en toe gefotografeerd, zonder contract. Ik werk momenteel niet meer met deze clubs samen.',
@@ -598,19 +601,26 @@ const header = document.querySelector('.site-header');
     if (!panel || !meta) return;
     activeEquip = id;
     const imageEl = panel.querySelector('[data-equip-image]');
+    const categoryEl = panel.querySelector('[data-equip-label]');
+    const titleEl = panel.querySelector('[data-equip-title]');
     const textEl = panel.querySelector('[data-equip-text]');
     const currentLang = lang || localStorage.getItem('eep-lang') || 'fr';
     const selectedItem = document.querySelector(`[data-equip="${id}"]`);
-    const label = selectedItem?.querySelector('b')?.textContent?.trim() ?? id;
+    const category = selectedItem?.querySelector('.equip-item-name')?.textContent?.trim() ?? id;
+    const label = selectedItem?.querySelector('.equip-item-value')?.textContent?.trim() ?? category;
     if (imageEl) {
       imageEl.src = createEquipmentImage(meta.symbol, label);
       imageEl.alt = label;
     }
+    if (categoryEl) categoryEl.textContent = category;
+    if (titleEl) titleEl.textContent = label;
     if (textEl && dict[currentLang]?.[meta.descKey]) {
       textEl.textContent = dict[currentLang][meta.descKey];
     }
     document.querySelectorAll('.equip-item').forEach(item => {
-      item.classList.toggle('is-active', item.getAttribute('data-equip') === id);
+      const isActive = item.getAttribute('data-equip') === id;
+      item.classList.toggle('is-active', isActive);
+      item.setAttribute('aria-pressed', String(isActive));
     });
   }
 
@@ -632,7 +642,14 @@ const header = document.querySelector('.site-header');
     const bg = styles.getPropertyValue('--bg').trim();
     const fg = styles.getPropertyValue('--fg').trim();
     const accent = styles.getPropertyValue('--accent').trim();
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" role="img" aria-label="${label}"><rect width="400" height="320" fill="${bg}"/><g fill="none" stroke="${accent}" stroke-opacity=".9" stroke-linejoin="round">${drawing}</g><text x="200" y="294" text-anchor="middle" fill="${fg}" font-family="General,sans-serif" font-size="18" font-weight="700">${label}</text></svg>`;
+    const safeLabel = label.replace(/[&<>"']/g, char => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&apos;',
+    })[char]);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" role="img" aria-label="${safeLabel}"><rect width="400" height="320" fill="${bg}"/><g fill="none" stroke="${accent}" stroke-opacity=".9" stroke-linejoin="round">${drawing}</g><text x="200" y="294" text-anchor="middle" fill="${fg}" font-family="General,sans-serif" font-size="18" font-weight="700">${safeLabel}</text></svg>`;
     return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
   }
 
@@ -656,9 +673,14 @@ const header = document.querySelector('.site-header');
       const key = el.getAttribute('data-i18n-placeholder');
       if (dict[lang] && dict[lang][key] !== undefined) el.setAttribute('placeholder', dict[lang][key]);
     });
+    document.querySelectorAll('[data-i18n-aria-label]').forEach(el => {
+      const key = el.getAttribute('data-i18n-aria-label');
+      if (dict[lang] && dict[lang][key] !== undefined) el.setAttribute('aria-label', dict[lang][key]);
+    });
     document.querySelectorAll('.lang-switch [data-lang-label]').forEach(el => el.textContent = lang.toUpperCase());
     localStorage.setItem('eep-lang', lang);
     document.documentElement.setAttribute('lang', lang);
+    if (document.querySelector('.equip-detail')) showEquip(activeEquip, lang);
   }
 
   const savedLang = localStorage.getItem('eep-lang') || 'fr';
@@ -684,73 +706,11 @@ const header = document.querySelector('.site-header');
   });
 
 
-const equipmentLightbox = document.querySelector('.equipment-lightbox');
-  const equipmentLightboxClose = document.querySelector('.equipment-lightbox-close');
-  const equipmentLightboxVisual = document.querySelector('.equipment-lightbox-visual .photo-placeholder-category');
-  const equipmentLightboxTitle = document.querySelector('.equipment-lightbox-title');
-  const equipmentLightboxDesc = document.querySelector('.equipment-lightbox-desc');
-
-  function openEquipmentLightbox(id) {
-    const meta = equipMeta[id];
-    if (!meta) return;
-
-    const currentLang = localStorage.getItem('eep-lang') || 'fr';
-    const selectedItem = document.querySelector(`[data-equip="${id}"]`);
-    const label = selectedItem?.querySelector('b')?.textContent?.trim() ?? id;
-
-    equipmentLightboxVisual.innerHTML = createEquipmentImage(meta.symbol, label);
-
-    equipmentLightboxTitle.textContent = label;
-
-    if (dict[currentLang]?.[meta.descKey]) {
-      equipmentLightboxDesc.textContent = dict[currentLang][meta.descKey];
-    }
-
-    equipmentLightbox.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
-
-    activeEquip = id;
-
-    document.querySelectorAll('.equip-item').forEach(item => {
-      item.classList.toggle('is-active', item.getAttribute('data-equip') === id);
-    });
-  }
-
-  function closeEquipmentLightbox() {
-    equipmentLightbox.classList.remove('is-open');
-    document.body.style.overflow = '';
-  }
-
   document.querySelectorAll('.equip-item').forEach(item => {
-    const activate = () => {
+    item.addEventListener('click', () => {
       const id = item.getAttribute('data-equip');
-      if (!id || id === activeEquip) return;
-      openEquipmentLightbox(id);
-    };
-    item.addEventListener('click', activate);
-    item.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
+      if (id) showEquip(id);
     });
-  });
-
-  if (equipmentLightboxClose) {
-    equipmentLightboxClose.addEventListener('click', closeEquipmentLightbox);
-  }
-
-  if (equipmentLightbox) {
-    equipmentLightbox.addEventListener('click', (e) => {
-      if (e.target === equipmentLightbox) {
-        closeEquipmentLightbox();
-      }
-    });
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if (equipmentLightbox && equipmentLightbox.classList.contains('is-open')) {
-      if (e.key === 'Escape') {
-        closeEquipmentLightbox();
-      }
-    }
   });
 
   const filterBtns = document.querySelectorAll('.gallery-filters button');

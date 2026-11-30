@@ -10,7 +10,7 @@
 <meta property="og:description" content="Parcours, équipement et clubs photographiés par Maxime Toussaint, photographe sportif et portrait.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
-<link rel="stylesheet" href="assets/css/style.css?v=31">
+<link rel="stylesheet" href="assets/css/style.css?v=32">
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
@@ -96,30 +96,57 @@
     </div>
   </section>
 
+    <section class="section section--surface equipment-section">
+      <div class="wrap">
+        <div class="equipment-heading reveal">
+          <p class="eyebrow" data-i18n="ap_gear_eyebrow">Matériel</p>
+          <h2 data-i18n="ap_gear_title">Mon équipement</h2>
+          <p data-i18n="ap_gear_text">Un équipement polyvalent pour le sport et le portrait.</p>
+        </div>
+        <div class="equipment-showcase reveal">
+          <div class="equip-list" role="group" aria-label="Choisir un équipement" data-i18n-aria-label="gear_picker_label">
+            <button type="button" class="equip-item is-active" data-equip="body" aria-pressed="true">
+              <span class="equip-item-name" data-i18n="gear_body">Boîtier</span>
+              <span class="equip-item-value">Nikon Z50 II</span>
+            </button>
+            <button type="button" class="equip-item" data-equip="lens1" aria-pressed="false">
+              <span class="equip-item-name" data-i18n="gear_lens1">Objectif standard</span>
+              <span class="equip-item-value">16-50mm</span>
+            </button>
+            <button type="button" class="equip-item" data-equip="lens2" aria-pressed="false">
+              <span class="equip-item-name" data-i18n="gear_lens2">Téléobjectif</span>
+              <span class="equip-item-value">50-250mm</span>
+            </button>
+            <button type="button" class="equip-item" data-equip="stab" aria-pressed="false">
+              <span class="equip-item-name" data-i18n="gear_stab">Stabilisation</span>
+              <span class="equip-item-value" data-i18n="gear_stab_val">Trépied & monopode</span>
+            </button>
+            <button type="button" class="equip-item" data-equip="filters" aria-pressed="false">
+              <span class="equip-item-name" data-i18n="gear_filters">Filtres</span>
+              <span class="equip-item-value" data-i18n="gear_filters_val">ND & polarisant</span>
+            </button>
+            <button type="button" class="equip-item" data-equip="edit" aria-pressed="false">
+              <span class="equip-item-name" data-i18n="gear_edit">Retouche</span>
+              <span class="equip-item-value" data-i18n="gear_edit_val">Développement RAW</span>
+            </button>
+          </div>
+          <article class="equip-detail" aria-live="polite" aria-atomic="true">
+            <div class="equip-detail-visual">
+              <img class="equip-detail-image" data-equip-image alt="Nikon Z50 II" loading="lazy">
+            </div>
+            <div class="equip-detail-copy">
+              <p class="eyebrow" data-equip-label>Boîtier</p>
+              <h3 data-equip-title>Nikon Z50 II</h3>
+              <p class="equip-detail-text" data-equip-text data-i18n="gear_body_desc">Mon boîtier principal pour photographier le sport et réaliser des portraits.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section">
     <div class="wrap">
       <div class="grid grid-2 grid--gap-lg">
-        <div class="reveal">
-          <p class="eyebrow" data-i18n="ap_gear_eyebrow">Matériel</p>
-          <h2 data-i18n="ap_gear_title">Mon équipement</h2>
-          <p data-i18n="ap_gear_text">Un setup compact mais pensé pour la polyvalence entre terrain de sport et studio portrait.</p>
-          <div class="equip-panel">
-            <ul class="equip-list equip-list--interactive">
-              <li class="equip-item is-active" data-equip="body" role="button" tabindex="0"><b data-i18n="gear_body">Boîtier</b><span>Nikon Z50 II</span></li>
-              <li class="equip-item" data-equip="lens1" role="button" tabindex="0"><b data-i18n="gear_lens1">Objectif standard</b><span>16-50mm</span></li>
-              <li class="equip-item" data-equip="lens2" role="button" tabindex="0"><b data-i18n="gear_lens2">Téléobjectif</b><span>50-250mm</span></li>
-              <li class="equip-item" data-equip="stab" role="button" tabindex="0"><b data-i18n="gear_stab">Stabilisation</b><span data-i18n="gear_stab_val">Trépied & monopode</span></li>
-              <li class="equip-item" data-equip="filters" role="button" tabindex="0"><b data-i18n="gear_filters">Filtres</b><span data-i18n="gear_filters_val">ND & Polarisant</span></li>
-              <li class="equip-item" data-equip="edit" role="button" tabindex="0"><b data-i18n="gear_edit">Retouche</b><span data-i18n="gear_edit_val">Suite logicielle RAW</span></li>
-            </ul>
-            <div class="equip-detail" aria-live="polite">
-              <div class="equip-detail-visual photo-placeholder aspect-ratio--4-3">
-                <img class="equip-detail-image" data-equip-image src="" alt="Équipement sélectionné" loading="lazy">
-              </div>
-              <p class="equip-detail-text" data-equip-text></p>
-            </div>
-          </div>
-        </div>
         <div class="reveal">
           <p class="eyebrow" data-i18n="ap_clubs_eyebrow">Clubs photographiés</p>
           <h2 data-i18n="ap_clubs_title">Des images de clubs, sans partenariat en cours</h2>
@@ -190,20 +217,6 @@
     </div>
   </div>
 </footer>
-
-<div class="equipment-lightbox">
-  <button class="equipment-lightbox-close" aria-label="Fermer">✕</button>
-  <div class="equipment-lightbox-content">
-    <div class="equipment-lightbox-visual photo-placeholder">
-      <div class="photo-placeholder-category"></div>
-    </div>
-    <div class="equipment-lightbox-info">
-      <h3 class="equipment-lightbox-title"></h3>
-      <p class="equipment-lightbox-desc"></p>
-    </div>
-  </div>
-</div>
-
 
 <script src="assets/js/main.js"></script>
 </body>
