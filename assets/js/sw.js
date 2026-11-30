@@ -1,10 +1,10 @@
 // Cache the site shell and local typography for offline page loads.
-const CACHE_NAME = 'eep-v43';
+const CACHE_NAME = 'eep-v44';
 const CRITICAL_ASSETS = [
   '/index.html',
   '/assets/img/logo.svg',
   '/assets/img/logo-dark.svg',
-  '/assets/css/style.css?v=42',
+  '/assets/css/style.css?v=43',
   '/assets/js/main.js?v=2',
   '/assets/js/theme.js?v=8',
   '/assets/police/general.ttf',

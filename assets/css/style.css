@@ -700,7 +700,7 @@ input[type="color"] { min-height: 40px; padding: 0.2rem; border: 1px solid var(-
 }
 .footer-grid {
   display: grid;
-  grid-template-columns: minmax(240px, 1.6fr) repeat(3, minmax(120px, 1fr));
+  grid-template-columns: minmax(240px, 1.6fr) repeat(2, minmax(120px, 1fr)) minmax(max-content, 1fr);
   gap: clamp(1.5rem, 4vw, 3rem);
   padding-bottom: 2rem;
 }
@@ -709,6 +709,7 @@ input[type="color"] { min-height: 40px; padding: 0.2rem; border: 1px solid var(-
 .footer-grid h4 { margin-bottom: 0.8rem; color: var(--fg); font-size: 0.86rem; font-weight: 600; }
 .footer-grid ul { display: grid; gap: 0.4rem; }
 .footer-grid li, .footer-grid li a { color: var(--fg-faint); font-size: 0.82rem; overflow-wrap: anywhere; }
+.footer-grid a[href^="mailto:"] { display: inline-block; font-size: min(0.82rem, calc((100vw - 2 * var(--space-2x)) / 22)); overflow-wrap: normal; white-space: nowrap; }
 .footer-grid li a:hover { color: var(--accent-hover); }
 .footer-social { display: flex; gap: 0.5rem; }
 .footer-social a { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--border); border-radius: 50%; color: var(--fg-soft); }
@@ -806,6 +807,7 @@ input[type="color"] { min-height: 40px; padding: 0.2rem; border: 1px solid var(-
   .hero { min-height: 0; }
   .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(130px, 0.45fr); }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-grid > div:last-child { grid-column: 1 / -1; }
 }
 
 @media (max-width: 640px) {

@@ -39,3 +39,5 @@ for (const file of [
 ]) {
   copyFile(file);
 }
+
+fs.cpSync(path.join(root, 'add-on'), path.join(output, 'add-on'), { recursive: true });
