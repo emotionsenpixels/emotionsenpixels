@@ -62,7 +62,6 @@
 }
 .addon-meta-group {
   margin-block: 0.75rem;
-  border-bottom: 1px solid var(--border);
 }
 .addon-meta-group-header {
   padding: 0.9rem 0;
@@ -80,10 +79,8 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0.5rem 0;
-  border-bottom: 1px solid var(--border-soft);
   font-size: 0.85rem;
 }
-.addon-meta-row:last-child { border-bottom: 0; }
 .addon-meta-key { color: var(--fg-faint); }
 .addon-meta-value {
   max-width: 60%;
@@ -107,7 +104,6 @@
 .addon-status {
   margin-top: 0.75rem;
   padding: 0.65rem 0;
-  border-bottom: 1px solid var(--border);
   color: var(--fg-soft);
   font-size: 0.86rem;
 }
@@ -126,7 +122,6 @@
   max-height: 300px;
   margin: 1rem 0;
   overflow-y: auto;
-  border-block: 1px solid var(--border);
 }
 .addon-file-list-header {
   display: flex;
@@ -140,7 +135,6 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.65rem 0;
-  border-top: 1px solid var(--border-soft);
   font-size: 0.85rem;
   cursor: var(--cursor-link);
 }

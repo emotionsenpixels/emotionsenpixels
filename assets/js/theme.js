@@ -6,6 +6,7 @@
   const systemPreference = window.matchMedia('(prefers-color-scheme: dark)');
   let savedTheme = null;
   let theme = systemPreference.matches ? 'dark' : 'light';
+  let isChangingTheme = false;
 
   try {
     const storedTheme = localStorage.getItem(storageKey);
@@ -34,6 +35,74 @@
     if (notify) window.dispatchEvent(new CustomEvent('eep-themechange', { detail: { theme } }));
   };
 
+  const saveTheme = (nextTheme) => {
+    try {
+      localStorage.setItem(storageKey, nextTheme);
+    } catch (error) {
+      console.warn('Impossible d’enregistrer la préférence de thème :', error);
+    }
+  };
+
+  const prepareLiquidTransition = (toggle) => {
+    const { innerWidth: width, innerHeight: height } = window;
+    const rect = toggle.getBoundingClientRect();
+    const originX = rect.left + rect.width / 2;
+    const originY = rect.top + rect.height / 2;
+    const diagonal = Math.hypot(width, height);
+    const origin = `${(originX / width) * 100}% ${(originY / height) * 100}%`;
+    const pointCount = 128;
+    const startingShape = Array.from({ length: pointCount }, () => origin).join(', ');
+    const endingShape = Array.from({ length: pointCount }, (_, index) => {
+      const angle = (index / pointCount) * Math.PI * 2;
+      const radius = diagonal * (
+        1.52
+        + 0.055 * Math.sin(angle * 3 + 0.7)
+        + 0.035 * Math.sin(angle * 5 - 1.1)
+        + 0.022 * Math.cos(angle * 9 + 0.4)
+      );
+      const x = ((originX + Math.cos(angle) * radius) / width) * 100;
+      const y = ((originY + Math.sin(angle) * radius) / height) * 100;
+      return `${x}% ${y}%`;
+    }).join(', ');
+
+    root.style.setProperty('--theme-liquid-origin', startingShape);
+    root.style.setProperty('--theme-liquid-edge', endingShape);
+  };
+
+  const changeThemeWithTransition = (nextTheme, toggle) => {
+    prepareLiquidTransition(toggle);
+    const transition = document.startViewTransition(() => {
+      applyTheme(nextTheme, true);
+      saveTheme(nextTheme);
+    });
+    const cleanupTransition = () => {
+      root.style.removeProperty('--theme-liquid-origin');
+      root.style.removeProperty('--theme-liquid-edge');
+    };
+    const unlockThemeToggle = () => {
+      toggle.disabled = false;
+      isChangingTheme = false;
+    };
+
+    transition.finished.then(cleanupTransition);
+    transition.ready.then(() => {
+      const revealAnimation = document.getAnimations()
+        .find((animation) => animation.animationName === 'theme-liquid-reveal');
+      if (!revealAnimation) return transition.finished.then(unlockThemeToggle);
+
+      const animationDuration = Number(revealAnimation.effect?.getTiming().duration);
+      const unlockWhenRevealEnds = () => {
+        if (revealAnimation.playState === 'finished'
+          || Number(revealAnimation.currentTime) >= animationDuration) {
+          unlockThemeToggle();
+          return;
+        }
+        requestAnimationFrame(unlockWhenRevealEnds);
+      };
+      requestAnimationFrame(unlockWhenRevealEnds);
+    });
+  };
+
   applyTheme(theme);
   const handleSystemPreferenceChange = (event) => {
     if (!savedTheme) applyTheme(event.matches ? 'dark' : 'light');
@@ -58,13 +127,24 @@
     toggle.type = 'button';
     toggle.className = 'theme-toggle';
     toggle.addEventListener('click', () => {
+      if (isChangingTheme) return;
       const nextTheme = theme === 'dark' ? 'light' : 'dark';
       savedTheme = nextTheme;
-      applyTheme(nextTheme, true);
-      try {
-        localStorage.setItem(storageKey, nextTheme);
-      } catch (error) {
-        console.warn('Impossible d’enregistrer la préférence de thème :', error);
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        applyTheme(nextTheme, true);
+        saveTheme(nextTheme);
+        return;
+      }
+
+      isChangingTheme = true;
+      toggle.disabled = true;
+      if (document.startViewTransition) {
+        changeThemeWithTransition(nextTheme, toggle);
+      } else {
+        applyTheme(nextTheme, true);
+        saveTheme(nextTheme);
+        toggle.disabled = false;
+        isChangingTheme = false;
       }
     });
 

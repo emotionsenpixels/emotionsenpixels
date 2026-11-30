@@ -13,7 +13,7 @@
 .culling-thumbnail-image-wrap { position: relative; overflow: hidden; background: var(--surface-dark); }
 .culling-thumbnail-image { display: block; width: 100%; height: 100%; object-fit: cover; }
 .culling-thumbnail-placeholder { display: grid; width: 100%; height: 100%; place-items: center; color: var(--fg-faint); font-size: 0.75rem; }
-.culling-file-item { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border-soft); font-size: 0.8rem; }
+.culling-file-item { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0; font-size: 0.8rem; }
 .culling-file-name { flex: 1; overflow: hidden; color: var(--fg); text-overflow: ellipsis; white-space: nowrap; }
 .culling-file-size { color: var(--fg-faint); font-size: 0.72rem; }
 .culling-file-format { color: var(--accent-hover); font-size: 0.7rem; text-transform: uppercase; }
