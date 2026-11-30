@@ -87,6 +87,11 @@ const header = document.querySelector('.site-header');
     fr: {
       nav_home: 'Accueil', nav_gallery: 'Galerie', nav_about: 'À propos',
       nav_blog: 'Blog', nav_guestbook: "Livre d'or", nav_contact: 'Contact',
+      nav_aria_label: 'Navigation principale',
+      nav_open_label: 'Ouvrir le menu', nav_close_label: 'Fermer le menu',
+      lang_switch_label: 'Choisir la langue',
+      theme_activate_light: 'Activer le thème clair',
+      theme_activate_dark: 'Activer le thème sombre',
       cta_contact: 'Prendre contact', cta_gallery: 'Découvrir la galerie',
       home_gallery_cta: 'Parcourir les images', home_contact_eyebrow: 'Un projet photo ?',
       home_contact_title: 'Parlons-en.',
@@ -253,6 +258,11 @@ const header = document.querySelector('.site-header');
     en: {
       nav_home: 'Home', nav_gallery: 'Gallery', nav_about: 'About',
       nav_blog: 'Blog', nav_guestbook: 'Guestbook', nav_contact: 'Contact',
+      nav_aria_label: 'Main navigation',
+      nav_open_label: 'Open menu', nav_close_label: 'Close menu',
+      lang_switch_label: 'Choose language',
+      theme_activate_light: 'Switch to light theme',
+      theme_activate_dark: 'Switch to dark theme',
       cta_contact: 'Get in touch', cta_gallery: 'Explore the gallery',
       home_gallery_cta: 'Browse the photographs', home_contact_eyebrow: 'A photography project?',
       home_contact_title: 'Let’s talk.',
@@ -419,6 +429,11 @@ const header = document.querySelector('.site-header');
     nl: {
       nav_home: 'Home', nav_gallery: 'Galerij', nav_about: 'Over mij',
       nav_blog: 'Blog', nav_guestbook: 'Gastenboek', nav_contact: 'Contact',
+      nav_aria_label: 'Hoofdnavigatie',
+      nav_open_label: 'Menu openen', nav_close_label: 'Menu sluiten',
+      lang_switch_label: 'Taal kiezen',
+      theme_activate_light: 'Licht thema inschakelen',
+      theme_activate_dark: 'Donker thema inschakelen',
       cta_contact: 'Neem contact op', cta_gallery: 'Ontdek de galerij',
       home_gallery_cta: 'Bekijk de foto’s', home_contact_eyebrow: 'Een fotografieproject?',
       home_contact_title: 'Laten we praten.',
@@ -661,27 +676,42 @@ const header = document.querySelector('.site-header');
   }
 
   function applyLang(lang) {
+    const language = dict[lang] ? lang : 'fr';
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.getAttribute('data-i18n');
-      if (dict[lang] && dict[lang][key] !== undefined) el.textContent = dict[lang][key];
+      if (dict[language][key] !== undefined) el.textContent = dict[language][key];
     });
     document.querySelectorAll('[data-i18n-html]').forEach(el => {
       const key = el.getAttribute('data-i18n-html');
-      if (dict[lang] && dict[lang][key] !== undefined) el.innerHTML = dict[lang][key];
+      if (dict[language][key] !== undefined) el.innerHTML = dict[language][key];
     });
     document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
       const key = el.getAttribute('data-i18n-placeholder');
-      if (dict[lang] && dict[lang][key] !== undefined) el.setAttribute('placeholder', dict[lang][key]);
+      if (dict[language][key] !== undefined) el.setAttribute('placeholder', dict[language][key]);
     });
     document.querySelectorAll('[data-i18n-aria-label]').forEach(el => {
       const key = el.getAttribute('data-i18n-aria-label');
-      if (dict[lang] && dict[lang][key] !== undefined) el.setAttribute('aria-label', dict[lang][key]);
+      if (dict[language][key] !== undefined) el.setAttribute('aria-label', dict[language][key]);
     });
-    document.querySelectorAll('.lang-switch [data-lang-label]').forEach(el => el.textContent = lang.toUpperCase());
-    localStorage.setItem('eep-lang', lang);
-    document.documentElement.setAttribute('lang', lang);
-    if (document.querySelector('.equip-detail')) showEquip(activeEquip, lang);
+    document.querySelectorAll('.lang-switch [data-lang-label]').forEach(el => el.textContent = language.toUpperCase());
+    document.querySelectorAll('.main-nav').forEach(el => el.setAttribute('aria-label', dict[language].nav_aria_label));
+    document.querySelectorAll('.nav-toggle').forEach(el => el.setAttribute('aria-label', dict[language].nav_open_label));
+    document.querySelectorAll('.nav-close').forEach(el => el.setAttribute('aria-label', dict[language].nav_close_label));
+    document.querySelectorAll('.lang-switch').forEach(el => el.setAttribute('aria-label', dict[language].lang_switch_label));
+    const themeToggle = document.querySelector('.theme-toggle');
+    if (themeToggle) {
+      const themeLabel = themeToggle.getAttribute('aria-pressed') === 'true'
+        ? dict[language].theme_activate_light
+        : dict[language].theme_activate_dark;
+      themeToggle.setAttribute('aria-label', themeLabel);
+      themeToggle.title = themeLabel;
+    }
+    localStorage.setItem('eep-lang', language);
+    document.documentElement.setAttribute('lang', language);
+    if (document.querySelector('.equip-detail')) showEquip(activeEquip, language);
   }
+
+  window.addEventListener('eep-themechange', () => applyLang(localStorage.getItem('eep-lang') || 'fr'));
 
   const savedLang = localStorage.getItem('eep-lang') || 'fr';
   applyLang(savedLang);

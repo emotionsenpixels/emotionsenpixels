@@ -188,7 +188,7 @@ h4 { font-size: 1rem; }
   flex: none;
   object-fit: contain;
 }
-.brand-text { display: block; }
+.brand-text { display: block; min-width: 0; }
 .brand-text small {
   display: block;
   margin-top: 0.15rem;
@@ -514,7 +514,7 @@ h4 { font-size: 1rem; }
 .gallery-caption span { display: block; }
 .lightbox {
   position: fixed;
-  z-index: 2000;
+  z-index: 2200;
   inset: 0;
   display: flex;
   align-items: center;
@@ -637,6 +637,8 @@ h4 { font-size: 1rem; }
 .blog-card .btn { margin-top: auto; }
 
 .grid--contact { align-items: start; }
+.grid--contact > * { min-width: 0; }
+.contact-sidebar > * { min-width: 0; }
 .contact-card { align-self: start; }
 .contact-direct-intro { max-width: 580px; }
 .contact-methods { display: grid; gap: 0.2rem; margin: 1.5rem 0; }
@@ -650,6 +652,8 @@ h4 { font-size: 1rem; }
 .field label { color: var(--fg); font-size: 0.88rem; font-weight: 500; }
 .field input, .field select, .field textarea,
 input[type="text"], input[type="email"], input[type="url"], input[type="date"], input[type="number"], input[type="file"], select, textarea {
+  width: 100%;
+  min-width: 0;
   max-width: 100%;
   min-height: 44px;
   padding: 0.65rem 0.75rem;
@@ -806,8 +810,10 @@ input[type="color"] { min-height: 40px; padding: 0.2rem; border: 1px solid var(-
 
 @media (max-width: 640px) {
   .site-header { padding-block: 0.55rem; }
-  .brand-logo { width: 34px; height: 34px; }
-  .brand { font-size: 0.85rem; }
+  .brand-logo { width: 30px; height: 30px; }
+  .brand { gap: 0.45rem; font-size: 0.78rem; }
+  .brand-text { overflow-wrap: anywhere; }
+  .brand-text small { display: none; }
   .brand-text small { font-size: 0.63rem; }
   .hero { padding-block: var(--space-4x) 0; }
   .hero-grid { grid-template-columns: 1fr; gap: 1.6rem; }
@@ -819,7 +825,11 @@ input[type="color"] { min-height: 40px; padding: 0.2rem; border: 1px solid var(-
   .stat { grid-template-columns: 1fr; gap: 0.1rem; }
   .stat b { font-size: 1.05rem; }
   .stat span { font-size: 0.72rem; line-height: 1.35; }
-  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
+  .page-title { font-size: clamp(1.7rem, 8vw, 2.4rem); }
+  h2 { font-size: clamp(1.4rem, 7vw, 2rem); }
+  h3 { font-size: clamp(1.15rem, 5.5vw, 1.5rem); }
+  .intro-text { font-size: 0.98rem; }
   .grid--contact { gap: 1rem; }
   .section-head { align-items: flex-start; flex-direction: column; }
   .home-contact { grid-template-columns: 1fr; align-items: start; gap: 1.1rem; }
