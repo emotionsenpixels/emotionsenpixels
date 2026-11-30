@@ -1,10 +1,10 @@
 #wm-dropzone { min-height: 180px; }
-#wm-dropzone.drag-over { border-style: solid; }
+#wm-dropzone.is-drag-over { border-style: solid; }
 #wm-canvas { max-height: 400px; }
 #wm-position-grid { grid-template-columns: repeat(3, 44px); }
 #wm-report-content { font-size: 0.9rem; line-height: 1.6; }
-#wm-report-content .ok { color: var(--accent-hover); }
-#wm-report-content .err { color: var(--fg); }
+#wm-report-content .is-success { color: var(--accent-hover); }
+#wm-report-content .is-error { color: var(--fg); }
 @media (max-width: 640px) {
   #wm-preview > div { flex-direction: column; }
   #wm-preview > div > div:nth-child(2) { max-width: 100%; flex: 1; }

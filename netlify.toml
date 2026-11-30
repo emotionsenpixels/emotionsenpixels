@@ -2,7 +2,20 @@
 # This file must be at the repository root.
 
 [build]
-  publish = "."
+  command = "node scripts/build-site.js"
+  publish = "dist"
+
+[[redirects]]
+  from = "/assets"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/assets/"
+  to = "/404.html"
+  status = 404
+  force = true
 
 # Enable form detection in the Netlify site settings to process the HTML forms.
 # Configure form notification emails in the Netlify dashboard.
@@ -21,19 +34,10 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=3600, must-revalidate"
+    X-Robots-Tag = "noindex"
 
 # HTML pages - shorter cache for updates
 [[headers]]
   for = "/*.html"
-  [headers.values]
-    Cache-Control = "public, max-age=0, must-revalidate"
-
-[[headers]]
-  for = "/add-on/*.html"
-  [headers.values]
-    Cache-Control = "public, max-age=0, must-revalidate"
-
-[[headers]]
-  for = "/add-on/*/*.html"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"

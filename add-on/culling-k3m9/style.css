@@ -1,5 +1,4 @@
-.cu-key-hint { margin-top: 0.25rem; color: var(--fg-faint); font-size: 0.78rem; }
-.cu-thumb-status {
+.culling-thumbnail-status {
   display: inline-block;
   margin-top: 0.25rem;
   padding: 0.1rem 0.35rem;
@@ -9,16 +8,16 @@
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
-.cu-thumb-status.keep, .cu-thumb-status.reject { border-color: var(--accent); color: var(--accent-hover); }
-.cu-thumb-item.current { outline: 2px solid var(--accent); outline-offset: -2px; }
-.cu-thumb-wrap { position: relative; overflow: hidden; background: var(--surface-dark); }
-.cu-thumb-img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.cu-thumb-placeholder { display: grid; width: 100%; height: 100%; place-items: center; color: var(--fg-faint); font-size: 0.75rem; }
-.cu-file-item { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border-soft); font-size: 0.8rem; }
-.cu-file-name { flex: 1; overflow: hidden; color: var(--fg); text-overflow: ellipsis; white-space: nowrap; }
-.cu-file-size { color: var(--fg-faint); font-size: 0.72rem; }
-.cu-file-format { color: var(--accent-hover); font-size: 0.7rem; text-transform: uppercase; }
-.cu-key-overlay {
+.culling-thumbnail-status.is-kept, .culling-thumbnail-status.is-rejected { border-color: var(--accent); color: var(--accent-hover); }
+.culling-thumbnail.is-current { outline: 2px solid var(--accent); outline-offset: -2px; }
+.culling-thumbnail-image-wrap { position: relative; overflow: hidden; background: var(--surface-dark); }
+.culling-thumbnail-image { display: block; width: 100%; height: 100%; object-fit: cover; }
+.culling-thumbnail-placeholder { display: grid; width: 100%; height: 100%; place-items: center; color: var(--fg-faint); font-size: 0.75rem; }
+.culling-file-item { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border-soft); font-size: 0.8rem; }
+.culling-file-name { flex: 1; overflow: hidden; color: var(--fg); text-overflow: ellipsis; white-space: nowrap; }
+.culling-file-size { color: var(--fg-faint); font-size: 0.72rem; }
+.culling-file-format { color: var(--accent-hover); font-size: 0.7rem; text-transform: uppercase; }
+.culling-key-overlay {
   position: absolute;
   z-index: 10;
   top: 1rem;
@@ -31,8 +30,8 @@
   font-size: 0.9rem;
   pointer-events: none;
 }
-.cu-strip { display: flex; gap: 0.5rem; padding: 0.5rem 0; overflow-x: auto; scrollbar-color: var(--accent) var(--surface-soft); }
-.cu-thumb-item {
+.culling-thumbnail-strip { display: flex; gap: 0.5rem; padding: 0.5rem 0; overflow-x: auto; scrollbar-color: var(--accent) var(--surface-soft); }
+.culling-thumbnail {
   display: flex;
   width: 140px;
   height: 95px;
@@ -41,12 +40,10 @@
   align-items: center;
   border: 1px solid var(--border);
   background: var(--surface);
-  cursor: pointer;
+  cursor: var(--cursor-link);
 }
-.cu-thumb-item:hover { border-color: var(--accent); }
-.cu-export-box { margin-top: 1rem; padding: 1rem; border: 1px solid var(--border-soft); }
-.cu-script-note { margin-top: 0.5rem; color: var(--fg-soft); font-size: 0.8rem; line-height: 1.5; }
-.cu-counter {
+.culling-thumbnail:hover { border-color: var(--accent); }
+.culling-image-counter {
   position: absolute;
   z-index: 10;
   right: 1rem;
@@ -56,11 +53,10 @@
   color: var(--fg);
   font-size: 0.85rem;
 }
-.addon-file-item { display: none; }
 #cu-fullscreen { position: fixed; z-index: 9999; inset: 0; background: var(--bg); }
 #cu-fs-bg { position: absolute; inset: 0; }
-#cu-fs-wrap { position: absolute; inset: 0; overflow: hidden; cursor: default; }
-#cu-fs-img, .cu-fs-img {
+#cu-fs-wrap { position: absolute; inset: 0; overflow: hidden; cursor: var(--cursor-default); }
+#cu-fs-img {
   position: absolute;
   inset: 0;
   display: block;
@@ -72,8 +68,8 @@
   transform-origin: center center;
   transition: transform 180ms ease;
 }
-.cu-fs-img.fs-fit { object-fit: contain; }
-#cu-fs-info, .cu-fs-info {
+#cu-fs-img.is-fit-to-view { object-fit: contain; }
+#cu-fs-info {
   position: absolute;
   right: 1rem;
   bottom: 1rem;
@@ -86,7 +82,7 @@
   color: var(--fg);
   font-size: 0.9rem;
 }
-#cu-fs-actions, .cu-fs-actions {
+#cu-fs-actions {
   position: absolute;
   top: 0.75rem;
   right: 0.75rem;
@@ -98,11 +94,10 @@
 }
 #cu-fs-actions .btn { min-width: 88px; }
 @media (max-width: 768px) {
-  .cu-thumb-item { width: 110px; height: 75px; }
+  .culling-thumbnail { width: 110px; height: 75px; }
   #cu-preview > div { flex-direction: column; }
   #cu-preview > div > div:nth-child(2) { width: 100%; flex: 0 0 auto; }
-  .cu-export-box { padding: 0.75rem; }
-  #cu-fs-info, .cu-fs-info { bottom: 5.5rem; flex-direction: column; gap: 0.2rem; }
-  #cu-fs-actions, .cu-fs-actions { top: auto; bottom: 0.5rem; }
+  #cu-fs-info { bottom: 5.5rem; flex-direction: column; gap: 0.2rem; }
+  #cu-fs-actions { top: auto; bottom: 0.5rem; }
   #cu-fs-actions .btn { min-width: 0; flex: 1 1 28%; padding: 0.45rem; font-size: 0.78rem; }
 }

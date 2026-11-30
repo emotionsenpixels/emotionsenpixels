@@ -5,6 +5,14 @@
 /node_modules/
 /.vscode/
 
+# Keep only the cursor files used by the site.
+/assets/cursor/*
+!/assets/cursor/ALEXalesha Gradient Light Link.cur
+!/assets/cursor/ALEXalesha Gradient Light Pointer.cur
+!/assets/cursor/ALEXalesha Gradient Light Precision.cur
+!/assets/cursor/ALEXalesha Gradient Light Text.cur
+!/assets/cursor/ALEXalesha Gradient Light Unavailable.cur
+
 # Environment files and credentials
 .env
 .env.*

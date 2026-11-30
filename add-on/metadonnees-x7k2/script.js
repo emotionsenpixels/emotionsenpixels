@@ -33,7 +33,6 @@
 
   var removeGpsBtn = document.getElementById('meta-remove-gps');
   var exportBtn = document.getElementById('meta-export');
-  var localstorageNote = document.getElementById('meta-localstorage-note');
 
   // ── État ──────────────────────────────────────────────────────────────
   var currentFile = null;
@@ -59,14 +58,14 @@
     // Drag & drop
     dropzone.addEventListener('dragover', function (e) {
       e.preventDefault();
-      dropzone.classList.add('drag-over');
+      dropzone.classList.add('is-drag-over');
     });
     dropzone.addEventListener('dragleave', function () {
-      dropzone.classList.remove('drag-over');
+      dropzone.classList.remove('is-drag-over');
     });
     dropzone.addEventListener('drop', function (e) {
       e.preventDefault();
-      dropzone.classList.remove('drag-over');
+      dropzone.classList.remove('is-drag-over');
       var files = e.dataTransfer.files;
       if (files.length) handleFile(files[0]);
     });
@@ -276,9 +275,8 @@
   // ── Basculement des groupes ───────────────────────────────────────────
   window.metaToggleGroup = function (header) {
     var body = header.nextElementSibling;
-    var isOpen = body.classList.contains('is-open');
     body.classList.toggle('is-open');
-    header.classList.toggle('open');
+    header.classList.toggle('is-open');
   };
 
   // ── Suppression GPS ───────────────────────────────────────────────────

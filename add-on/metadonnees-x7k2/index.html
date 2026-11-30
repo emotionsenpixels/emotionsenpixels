@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/theme.js?v=3"></script>
 <meta name="robots" content="noindex, nofollow">
-<title>Métadonnées + copyright — Emotions en pixels</title>
+<title>Métadonnées + copyright | Emotions en pixels</title>
 <meta name="description" content="Lecteur de métadonnées EXIF/IPTC/XMP avec gestion copyright et export JPEG sans recompression.">
 <link rel="icon" type="image/svg+xml" href="../../assets/img/logo.svg">
-<link rel="stylesheet" href="../../assets/css/style.css?v=21">
+<link rel="stylesheet" href="../../assets/css/style.css?v=31">
 <link rel="stylesheet" href="../shared/style.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -48,28 +48,23 @@
       un JPEG <strong>sans recompression</strong>. Tout se fait localement dans votre navigateur.
     </p>
 
-    <!-- Sélecteur de fichier -->
     <div class="field" style="margin-bottom: 1rem;">
       <label for="meta-file">Sélectionner une photo</label>
       <input type="file" id="meta-file" accept="image/*" class="addon-file-input">
-      <p class="form-note" id="meta-file-note">JPG, PNG, WEBP, TIFF, HEIC, RAW (NEF — aperçu intégré uniquement)</p>
+      <p class="form-note" id="meta-file-note">JPG, PNG, WEBP, TIFF, HEIC, RAW (NEF, aperçu intégré uniquement)</p>
     </div>
 
-    <!-- Zone de dépôt -->
     <div class="addon-dropzone" id="meta-dropzone">
       <p>Déposez une photo ici ou cliquez sur « Sélectionner une photo »</p>
     </div>
 
-    <!-- Aperçu -->
     <div id="meta-preview-wrapper" class="addon-hidden" style="text-align: center; margin: 1.5rem 0;">
       <img id="meta-preview" class="addon-preview" alt="Aperçu de la photo">
       <p id="meta-caption" style="color: var(--fg-soft); font-size: 0.85rem; margin-top: 0.5rem;"></p>
     </div>
 
-    <!-- Statut -->
     <div id="meta-status" class="addon-status addon-hidden"></div>
 
-    <!-- Métadonnées -->
     <div id="meta-metadata" class="addon-hidden">
       <div class="addon-meta-group">
         <div class="addon-meta-group-header" onclick="metaToggleGroup(this)">EXIF ▾</div>
@@ -89,7 +84,6 @@
       </div>
     </div>
 
-    <!-- Formulaire copyright -->
     <div id="meta-copyright" class="card addon-hidden">
       <p class="addon-eyebrow">Copyright</p>
       <h2 style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; color: var(--fg); margin: 0 0 1rem 0;">Écrire le copyright dans l’image</h2>
@@ -99,7 +93,7 @@
       </div>
       <div class="field">
         <label for="meta-rights">Mention de copyright</label>
-        <input type="text" id="meta-rights" placeholder="© 2026 Emotions en pixels — Tous droits réservés">
+        <input type="text" id="meta-rights" placeholder="© 2026 Emotions en pixels | Tous droits réservés">
       </div>
       <div class="field">
         <label for="meta-url">URL (site web)</label>
@@ -117,7 +111,6 @@
       </div>
     </div>
 
-    <!-- Rapport d'erreur -->
     <div id="meta-error" class="addon-status addon-hidden" style="margin-top: 1rem;"></div>
   </div>
 </main>
@@ -125,8 +118,9 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-bottom">
-      <span>© <span data-year></span> Emotions en pixels — Maxime Toussaint. Tous droits réservés.</span>
+      <span>© <span data-year></span> Emotions en pixels | Maxime Toussaint. Tous droits réservés.</span>
       <span>emotionsenpixels.netlify.app</span>
+      <a href="https://www.rw-designer.com/cursor-set/alexalesha-gradient-light" target="_blank" rel="noopener">ALEXalesha, CC BY 4.0</a>
     </div>
   </div>
 </footer>

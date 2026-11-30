@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/theme.js?v=3"></script>
 <meta name="robots" content="noindex, nofollow">
-<title>Filigrane en lot — Emotions en pixels</title>
+<title>Filigrane en lot | Emotions en pixels</title>
 <meta name="description" content="Appliquez un filigrane (texte ou image) sur des centaines de photos à la fois. Tout se fait localement dans votre navigateur.">
 <link rel="icon" type="image/svg+xml" href="../../assets/img/logo.svg">
-<link rel="stylesheet" href="../../assets/css/style.css?v=21">
+<link rel="stylesheet" href="../../assets/css/style.css?v=31">
 <link rel="stylesheet" href="../shared/style.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -48,19 +48,16 @@
       Tout le traitement se fait localement dans votre navigateur.
     </p>
 
-    <!-- Sélecteur de fichiers -->
     <div class="field" style="margin-bottom: 1rem;">
       <label for="wm-files">Sélectionner des photos</label>
       <input type="file" id="wm-files" accept="image/*" multiple class="addon-file-input">
       <p class="form-note" id="wm-file-note">JPG, PNG, WEBP · glissez-déposez aussi directement sur la zone ci-dessous</p>
     </div>
 
-    <!-- Zone de dépôt -->
     <div class="addon-dropzone" id="wm-dropzone">
       <p>Déposez vos photos ici ou cliquez sur « Sélectionner des photos »</p>
     </div>
 
-    <!-- Liste des fichiers -->
     <div id="wm-file-list" class="addon-file-list addon-hidden">
       <div class="addon-file-list-header">
         <strong>Fichiers ajoutés</strong>
@@ -70,7 +67,6 @@
       <button type="button" id="wm-clear-files" class="btn btn-ghost" style="margin-top: 0.75rem;">Vider la liste</button>
     </div>
 
-    <!-- Statut / progression -->
     <div id="wm-status" class="addon-status addon-hidden"></div>
     <div id="wm-progress" class="addon-progress addon-hidden">
       <div class="addon-progress-bar" id="wm-progress-bar" style="width: 0%;"></div>
@@ -79,7 +75,6 @@
       <button type="button" id="wm-cancel" class="btn btn-ghost addon-btn-cancel addon-hidden">Annuler le traitement</button>
     </div>
 
-    <!-- Aperçu en direct -->
     <div id="wm-preview" class="card addon-hidden" style="margin-top: 1.5rem;">
       <div style="display: flex; gap: 1rem; align-items: flex-start;">
         <div style="flex: 1;">
@@ -143,14 +138,14 @@
           </div>
           <div class="field" style="display: flex; align-items: center; gap: 0.5rem;">
             <input type="checkbox" id="wm-tile" checked>
-            <label for="wm-tile" style="margin: 0; cursor: pointer;">Mosaïque (répéter le filigrane)</label>
+            <label for="wm-tile" style="margin: 0;">Mosaïque (répéter le filigrane)</label>
           </div>
           <div id="wm-position-grid" class="addon-grid-9">
             <button type="button" class="addon-pos-btn" data-pos="nw">↖</button>
             <button type="button" class="addon-pos-btn" data-pos="n">↑</button>
             <button type="button" class="addon-pos-btn" data-pos="ne">↗</button>
             <button type="button" class="addon-pos-btn" data-pos="w">←</button>
-            <button type="button" class="addon-pos-btn active" data-pos="c">•</button>
+            <button type="button" class="addon-pos-btn is-active" data-pos="c">•</button>
             <button type="button" class="addon-pos-btn" data-pos="e">→</button>
             <button type="button" class="addon-pos-btn" data-pos="sw">↙</button>
             <button type="button" class="addon-pos-btn" data-pos="s">↓</button>
@@ -164,12 +159,11 @@
       </div>
     </div>
 
-    <!-- Métadonnées copyright (optionnel) -->
     <div id="wm-metadata-opt" class="card addon-hidden" style="margin-top: 1rem;">
       <p class="addon-eyebrow">Métadonnées (optionnel)</p>
       <div style="display: flex; align-items: center; gap: 0.5rem;">
         <input type="checkbox" id="wm-write-meta">
-        <label for="wm-write-meta" style="margin: 0; cursor: pointer;">Écrire aussi le copyright dans les métadonnées EXIF des JPEG exportés</label>
+        <label for="wm-write-meta" style="margin: 0;">Écrire aussi le copyright dans les métadonnées EXIF des JPEG exportés</label>
       </div>
       <div class="field" style="margin-top: 0.5rem;">
         <label for="wm-meta-author">Auteur</label>
@@ -177,16 +171,15 @@
       </div>
       <div class="field">
         <label for="wm-meta-rights">Mention de copyright</label>
-        <input type="text" id="wm-meta-rights" value="© 2026 Emotions en pixels — Tous droits réservés">
+        <input type="text" id="wm-meta-rights" value="© 2026 Emotions en pixels | Tous droits réservés">
       </div>
     </div>
 
-    <!-- Options export -->
     <div id="wm-export-opt" class="card addon-hidden" style="margin-top: 1rem;">
       <p class="addon-eyebrow">Export</p>
       <div class="field" style="display: flex; align-items: center; gap: 0.5rem;">
         <input type="checkbox" id="wm-resize" checked>
-        <label for="wm-resize" style="margin: 0; cursor: pointer;">Redimensionner si plus grand que :</label>
+        <label for="wm-resize" style="margin: 0;">Redimensionner si plus grand que :</label>
         <input type="number" id="wm-max-width" min="500" max="5000" value="2000" style="width: 90px;"> px
       </div>
       <div class="field" style="margin-top: 0.5rem;">
@@ -200,19 +193,16 @@
       </div>
     </div>
 
-    <!-- Actions -->
     <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem; flex-wrap: wrap;">
       <button type="button" id="wm-process" class="btn btn-primary" disabled>Traiter et télécharger ZIP</button>
       <button type="button" id="wm-download-report" class="btn btn-ghost addon-hidden">Télécharger le rapport</button>
     </div>
 
-    <!-- Rapport final -->
     <div id="wm-report" class="card addon-hidden" style="margin-top: 1.5rem;">
       <p class="addon-eyebrow">Rapport final</p>
       <div id="wm-report-content"></div>
     </div>
 
-    <!-- Erreurs -->
     <div id="wm-error" class="addon-status addon-hidden" style="margin-top: 1rem;"></div>
   </div>
 </main>
@@ -220,8 +210,9 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-bottom">
-      <span>© <span data-year></span> Emotions en pixels — Maxime Toussaint. Tous droits réservés.</span>
+      <span>© <span data-year></span> Emotions en pixels | Maxime Toussaint. Tous droits réservés.</span>
       <span>emotionsenpixels.netlify.app</span>
+      <a href="https://www.rw-designer.com/cursor-set/alexalesha-gradient-light" target="_blank" rel="noopener">ALEXalesha, CC BY 4.0</a>
     </div>
   </div>
 </footer>

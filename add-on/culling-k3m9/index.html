@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/theme.js?v=3"></script>
 <meta name="robots" content="noindex, nofollow">
-<title>Culling — Emotions en pixels</title>
+<title>Culling | Emotions en pixels</title>
 <meta name="description" content="Triez rapidement des milliers de photos après une séance. Marquez garder / supprimer au clavier, exportez un script de déplacement. Tout se fait localement.">
 <link rel="icon" type="image/svg+xml" href="../../assets/img/logo.svg">
-<link rel="stylesheet" href="../../assets/css/style.css?v=21">
+<link rel="stylesheet" href="../../assets/css/style.css?v=31">
 <link rel="stylesheet" href="../shared/style.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -41,27 +41,24 @@
     <a href="../index.html" class="btn btn-ghost" style="margin-bottom: 1.5rem;">← Retour aux outils</a>
 
     <p class="addon-eyebrow">Outil 3 · Culling (tri des photos)</p>
-    <h1 class="addon-title">Culling — Tri rapide</h1>
+    <h1 class="addon-title">Culling, tri rapide</h1>
     <p class="addon-lead">
       Parcourez des centaines (voire des milliers) de photos après une séance.
       Marquez « garder » ou « supprimer » au clavier, puis exportez un script
       qui déplace les rejetés dans un dossier dédié. Tout le traitement est
-      <strong>local dans votre navigateur</strong> — aucune image n’est envoyée sur un serveur.
+      <strong>local dans votre navigateur</strong>. Aucune image n’est envoyée sur un serveur.
     </p>
 
-    <!-- Sélecteur de fichiers -->
     <div class="field" style="margin-bottom: 1rem;">
       <label for="cu-files">Sélectionner les photos de la séance</label>
       <input type="file" id="cu-files" accept="image/*" multiple class="addon-file-input">
       <p class="form-note" id="cu-file-note">NEF, JPG, PNG · glissez-déposez un dossier ou sélectionnez plusieurs fichiers à la fois</p>
     </div>
 
-    <!-- Zone de dépôt -->
     <div class="addon-dropzone" id="cu-dropzone">
       <p>Déposez vos photos ici ou cliquez sur « Sélectionner les photos de la séance »</p>
     </div>
 
-    <!-- Liste / compteur -->
     <div id="cu-file-list" class="addon-file-list addon-hidden">
       <div class="addon-file-list-header">
         <strong>Photos importées</strong>
@@ -71,16 +68,14 @@
       <button type="button" id="cu-clear-files" class="btn btn-ghost" style="margin-top: 0.75rem;">Vider la liste</button>
     </div>
 
-    <!-- Bande de vignettes (défilement horizontal) -->
     <div id="cu-strip-wrap" class="addon-hidden" style="margin-top: 1rem; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); overflow: hidden;">
-      <div id="cu-strip" class="cu-strip"></div>
+      <div id="cu-strip" class="culling-thumbnail-strip"></div>
     </div>
 
-    <!-- Aperçu principal -->
     <div id="cu-preview" class="card addon-hidden" style="margin-top: 1.5rem; position: relative;">
       <div style="display: flex; gap: 1rem; align-items: flex-start;">
         <div style="flex: 1; position: relative;">
-          <p class="addon-eyebrow" style="margin-top: 0;">Aperçu — <span id="cu-current-name">—</span></p>
+          <p class="addon-eyebrow" style="margin-top: 0;">Aperçu : <span id="cu-current-name">Aucun fichier</span></p>
           <div id="cu-stage" style="width: 100%; max-height: 60vh; background: var(--surface-dark); border: 1px solid var(--border); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative;">
             <img id="cu-img" style="max-width: 100%; max-height: 100%; display: block; margin: auto;">
             <div id="cu-loading" style="position: absolute; color: var(--fg-soft); font-size: 0.9rem;">Chargement…</div>
@@ -113,13 +108,12 @@
       </div>
     </div>
 
-    <!-- Plein écran (agrandissement de la photo) -->
     <div id="cu-fullscreen" class="addon-hidden">
       <div id="cu-fs-bg"></div>
       <div id="cu-fs-wrap">
         <img id="cu-fs-img" src="" alt="Aperçu plein écran">
         <div id="cu-fs-info">
-          <span id="cu-fs-name">—</span>
+          <span id="cu-fs-name">Aucun fichier</span>
           <span id="cu-fs-counter" style="margin-left: 0.5rem; opacity: 0.7;">0 / 0</span>
         </div>
         <div id="cu-fs-actions">
@@ -135,7 +129,6 @@
       </div>
     </div>
 
-    <!-- Progression -->
     <div id="cu-progress" class="addon-progress addon-hidden">
       <div class="addon-progress-bar" id="cu-progress-bar" style="width: 0%;"></div>
     </div>
@@ -143,7 +136,6 @@
       <strong id="cu-stats-text">0 / 0 traitées · 0 garder · 0 supprimer</strong>
     </div>
 
-    <!-- Contrôles -->
     <div id="cu-actions" class="addon-hidden" style="margin-top: 1.5rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
       <button type="button" id="cu-keep" class="btn btn-primary" style="flex: 1 1 140px;">Garder (1)</button>
       <button type="button" id="cu-reject" class="btn btn-ghost" style="flex: 1 1 140px;">Supprimer (2)</button>
@@ -152,9 +144,8 @@
       <button type="button" id="cu-prev" class="btn btn-ghost" style="flex: 1 1 140px;">← Précédent</button>
     </div>
 
-    <!-- Export -->
     <div id="cu-export" class="card addon-hidden" style="margin-top: 1.5rem;">
-      <p class="addon-eyebrow">Export — déplacer les rejetés</p>
+      <p class="addon-eyebrow">Export, déplacer les rejetés</p>
       <div class="field">
         <label for="cu-source-dir">Dossier source des photos</label>
         <input type="text" id="cu-source-dir" placeholder="/chemin/vers/tes/photos">
@@ -172,13 +163,11 @@
       <div id="cu-export-note" class="addon-hint" style="margin-top: 1rem;"></div>
     </div>
 
-    <!-- Rapport final -->
     <div id="cu-report" class="card addon-hidden" style="margin-top: 1.5rem;">
       <p class="addon-eyebrow">Rapport final</p>
       <div id="cu-report-content"></div>
     </div>
 
-    <!-- Erreurs -->
     <div id="cu-error" class="addon-status addon-hidden" style="margin-top: 1rem;"></div>
   </div>
 </main>
@@ -186,8 +175,9 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-bottom">
-      <span>© <span data-year></span> Emotions en pixels — Maxime Toussaint. Tous droits réservés.</span>
+      <span>© <span data-year></span> Emotions en pixels | Maxime Toussaint. Tous droits réservés.</span>
       <span>emotionsenpixels.netlify.app</span>
+      <a href="https://www.rw-designer.com/cursor-set/alexalesha-gradient-light" target="_blank" rel="noopener">ALEXalesha, CC BY 4.0</a>
     </div>
   </div>
 </footer>

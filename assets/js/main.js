@@ -87,40 +87,35 @@ const header = document.querySelector('.site-header');
     fr: {
       nav_home: 'Accueil', nav_gallery: 'Galerie', nav_about: 'À propos',
       nav_blog: 'Blog', nav_guestbook: "Livre d'or", nav_contact: 'Contact',
-      cta_contact: 'Prendre contact', cta_gallery: 'Découvrir la galerie', cta_instagram: 'Suivre sur Instagram',
-       footer_nav: 'Navigation', footer_legal: 'Informations', footer_follow: 'Me suivre',
+      cta_contact: 'Prendre contact', cta_gallery: 'Découvrir la galerie',
+      home_gallery_cta: 'Parcourir les images', home_contact_eyebrow: 'Un projet photo ?',
+      home_contact_title: 'Parlons-en.',
+      home_contact_text: 'Un match, un portrait ou une autre idée ?',
+      home_contact_cta: 'Me contacter',
+       footer_nav: 'Navigation', footer_legal: 'Informations',
        footer_contact: 'Contact', footer_rights: 'Tous droits réservés.',
-      footer_tagline: "Stop the time — Figer l'instant, capturer l'émotion. Photographe sportif & portrait en Wallonie.",
-      footer_tagline_short: "Stop the time — Figer l'instant, capturer l'émotion.",
+      footer_tagline: 'Photographie sportive et portrait en Wallonie, par Maxime Toussaint.',
       legal_mentions: 'Mentions légales', legal_privacy: 'Confidentialité', legal_terms: 'Conditions générales', legal_refund: 'Remboursement', legal_cookies: 'Cookies',
-      hero_eyebrow: 'Photographe sportif & portrait · Wallonie',
-      hero_title: "Figer l'instant,<br>capturer l'<em>émotion</em>.",
-      hero_lead: "Chaque cliché est une mélodie visuelle — un mélange de mouvement, de lumière et de technologie. Basé en province de Liège, j'immortalise le sport et le portrait depuis deux ans et demi, en autodidacte.",
-      hero_scroll: 'Défiler',
-      stat_years_val: '2,5 ans', stat_years_label: 'de pratique',
-      stat_photos_val: '80+', stat_photos_label: 'clichés sélectionnés',
-      stat_clubs_val: '2', stat_clubs_label: 'clubs photographiés',
-      about_eyebrow: 'À propos, en bref',
-      about_title: "Un regard tape-à-l'œil, esthétique et diversifié.",
-      about_text: "Je m'appelle Maxime, j'ai 15 ans, et la photographie occupe une place essentielle dans mon quotidien depuis deux ans et demi. Passionné de sport — j'ai notamment photographié des matchs de L'Étoile de Faimes et du RFCL Rugby Liège, de façon ponctuelle et sans contrat — et de portrait, je cherche à traduire une émotion à travers chaque pixel, inspiré autant par Ludovico Einaudi que par Orelsan.",
+      hero_eyebrow: 'Photographie sportive et portrait, en Wallonie',
+      hero_title: 'Du terrain aux portraits,<br>je garde l’œil ouvert.',
+      hero_lead: "Basé en province de Liège, je photographie le sport et le portrait depuis deux ans et demi. Je me suis formé en autodidacte, appareil en main.",
+      stat_years_val: '2,5 ans', stat_years_label: 'à photographier',
+      stat_photos_val: '80+', stat_photos_label: 'photos retenues',
+      stat_clubs_val: '2', stat_clubs_label: 'clubs visités',
+      about_title: 'J’apprends encore à chaque sortie.',
+      about_text: "Je m'appelle Maxime, j'ai 15 ans et je photographie depuis deux ans et demi. Autodidacte, j'ai eu l'occasion de couvrir des matchs de L'Étoile de Faimes et du RFCL Rugby Liège, puis de réaliser des portraits. La musique d'Einaudi et d'Orelsan m'accompagne aussi dans mon travail.",
       about_cta: 'En savoir plus sur mon parcours',
-      home_photo_label: 'Portrait — séance studio, 2026',
-      portfolio_eyebrow: 'Portfolio', portfolio_title: 'Derniers projets mis en avant',
-      preview_photo1: "L'Étoile de Faimes — Journée 12",
-      preview_photo2: 'RFCL Rugby Liège — Mêlée',
-      preview_photo3: 'Portrait — série « Mélodie »',
-      insta_eyebrow: 'Réseaux sociaux', insta_on: 'sur Instagram',
-      insta_desc: "Le flux ci-dessous se connecte à l'API Instagram Basic Display et affiche automatiquement les 6 à 9 dernières publications.",
-      insta_post: 'Post',
-      insta_note: "⚙️ Widget à connecter : voir le fichier README.md pour brancher l'API Instagram Graph (nécessite un compte Instagram Business relié à une page Facebook).",
-      cta_card_title: 'Un projet, un match à couvrir, une séance portrait ?',
-      cta_card_text: 'Discutons-en — je réponds généralement sous 48h.',
+      home_photo_label: 'Portrait en studio, 2026',
+      portfolio_eyebrow: 'Dans l’album', portfolio_title: 'Photos récentes',
+      preview_photo1: "L'Étoile de Faimes, journée 12",
+      preview_photo2: 'RFCL Rugby Liège, mêlée',
+      preview_photo3: 'Portrait, série « Mélodie »',
       gallery_eyebrow: 'Portfolio complet', gallery_title: 'La galerie',
-      gallery_intro: "Une sélection de clichés sport, portrait et événementiel — chacun pensé comme une note dans une mélodie visuelle. Cliquez sur une photo pour l'agrandir.",
+      gallery_intro: "Une sélection de photos sportives, de portraits et d'événements. Ouvrez une image pour la voir en grand.",
       filter_all: 'Tout', filter_sport: 'Sport', filter_portrait: 'Portrait', filter_event: 'Événement',
       ap_eyebrow: "Portrait de l'artiste", ap_title: 'Maxime Toussaint, 15 ans, autodidacte.',
-      ap_p1: "La photographie est entrée dans ma vie il y a deux ans et demi, presque par curiosité, et ne l'a plus quittée. J'ai commencé avec un Nikon D90, et le nom « Emotions en pixels » — qui n'est pas une marque, simplement mon identité de photographe — m'accompagne depuis mes tout premiers clichés. Ce qui me passionne, c'est le lien entre l'image et la musique : comme une mélodie, une photo a un rythme, des silences, des accents. Einaudi, Orelsan, Lushe, Wallace Cleaver — chacun m'inspire une manière différente de composer un cadre.",
-      ap_p2: "J'ai commencé la photographie sportive à la fin de ma première année de pratique, avec L'Étoile de Faimes. Aujourd'hui, je me spécialise dans deux univers : le sport, où j'ai eu l'occasion de couvrir des rencontres de L'Étoile de Faimes et du RFCL Rugby Liège, et le portrait, où je cherche à capter une émotion vraie plutôt qu'une pose.",
+      ap_p1: "J'ai découvert la photographie il y a deux ans et demi, presque par curiosité. J'ai commencé avec un Nikon D90. « Emotions en pixels » est le nom que j'ai choisi pour signer mes images, pas une marque. La musique reste une autre source d'inspiration : j'écoute notamment Einaudi, Orelsan, Lushe et Wallace Cleaver.",
+      ap_p2: "J'ai commencé la photo sportive à la fin de ma première année, avec L'Étoile de Faimes. J'ai ensuite photographié quelques rencontres du RFCL Rugby Liège, de façon ponctuelle et sans contrat. En portrait, je préfère laisser aux personnes le temps de trouver leur place devant l'objectif.",
       ap_photo_label: 'Maxime en séance, bord de terrain',
       ap_timeline_eyebrow: 'Parcours', ap_timeline_title: "Deux ans et demi d'apprentissage sur le terrain",
       tl_1_year: 'Début', tl_1_title: 'Premiers déclics',
@@ -139,18 +134,18 @@ const header = document.querySelector('.site-header');
       gear_edit: 'Retouche', gear_edit_val: 'Suite logicielle RAW',
       gear_body_desc: 'Mon Nikon Z50 II est mon compagnon quotidien : compact, réactif et parfait pour enchaîner terrain et portrait. C\'est lui qui traduit mes intuitions en pixels.',
       gear_lens1_desc: 'Le 16-50mm couvre l\'essentiel de mes séances portrait et mes plans d\'ambiance en reportage. Léger, net, toujours prêt.',
-      gear_lens2_desc: 'Le 50-250mm me permet de rester loin du jeu tout en remplissant le cadre — indispensable pour le sport et les détails compressés.',
+      gear_lens2_desc: 'Le 50-250mm me permet de rester loin du jeu tout en remplissant le cadre. Il est particulièrement utile pour le sport et les détails.',
       gear_stab_desc: 'Trépied pour les portraits posés et le studio, monopode pour suivre l\'action sans fatiguer les bras sur la durée.',
       gear_filters_desc: 'Filtres ND et polarisant : maîtriser la lumière en plein jour et faire ressortir le ciel ou réduire les reflets sur le terrain.',
-      gear_edit_desc: 'La retouche RAW est la dernière étape de ma « mélodie visuelle » — ajuster l\'exposition, la couleur et le grain pour rester fidèle à l\'instant.',
+      gear_edit_desc: 'Je développe les fichiers RAW en ajustant l’exposition et les couleurs, tout en gardant un rendu naturel.',
       ap_clubs_eyebrow: 'Clubs photographiés',
-      ap_clubs_title: 'Aucun partenariat officiel — juste des matchs couverts avec plaisir',
+      ap_clubs_title: 'Des images de clubs, sans partenariat en cours',
       ap_clubs_text: "Il ne s'agit pas d'un partenariat en cours : j'ai eu un contrat de courte durée avec L'Étoile de Faimes (environ deux mois, non reconduit), et j'ai photographié le RFCL Rugby Liège de façon ponctuelle et sans contrat. Je ne collabore plus avec ces clubs actuellement.",
-      club_1: "L'Étoile de Faimes — Football (ancien contrat de 2 mois, non reconduit)",
+      club_1: "L'Étoile de Faimes, football (contrat de deux mois, non reconduit)",
       club_2: 'RFCL Rugby Liège (matchs photographiés, hors contrat)',
       ap_clubs_cta_text: '📸 <b>Vous représentez un club ou une organisation ?</b> Je suis ouvert à discuter d\'une nouvelle collaboration sportive ou événementielle en Wallonie.',
       gb_eyebrow: 'Témoignages', gb_title: "Livre d'or",
-      gb_intro: "Un mot après une séance ou un reportage ? Laissez une trace ici — chaque message est relu avant publication.",
+      gb_intro: "Un mot après une séance ou un reportage ? Vous pouvez le laisser ici. Chaque message est relu avant publication.",
        gb_form_title: 'Laisser un témoignage',
       gb_email: 'Email (non publié, requis pour valider votre témoignage)',
        gb_service: 'Type de prestation',
@@ -158,7 +153,7 @@ const header = document.querySelector('.site-header');
       gb_message_ph: 'Racontez votre expérience...',
       gb_submit: 'Envoyer mon témoignage',
       gb_note: "Les messages sont modérés et validés manuellement par Maxime avant publication. Une adresse email valide est nécessaire pour que votre témoignage soit publié.",
-      gb_empty: "Aucun témoignage pour l'instant — soyez le premier à en laisser un !",
+      gb_empty: "Aucun témoignage pour l'instant. Vous pouvez être le premier à en laisser un.",
        gb_sending: 'Envoi du témoignage...',
        gb_success: 'Merci ! Votre témoignage a bien été envoyé et sera relu avant publication.',
        gb_error: "L'envoi n'a pas pu aboutir. Réessayez dans quelques instants ou écrivez directement à emotions.en.pixels@gmail.com.",
@@ -192,12 +187,6 @@ const header = document.querySelector('.site-header');
       contact_delay_text: 'Je réponds généralement sous 48h. Pour les réservations de dernière minute (match le week-end), n\'hésitez pas à le préciser dans votre message.',
       contact_delivery_title: 'Livraison des fichiers',
       contact_delivery_text: 'Les photos RAW retouchées sont livrées via un lien de transfert sécurisé, adapté aux fichiers volumineux.',
-      thankyou_title: 'Merci !',
-      thankyou_message_contact: 'Votre demande a bien été envoyée. Je vous répondrai sous 48h.',
-      thankyou_message_guestbook: 'Votre témoignage a bien été envoyé et sera relu avant publication.',
-      thankyou_back_home: 'Retour à l\'accueil',
-      thankyou_another_contact: 'Autre demande',
-      thankyou_note: 'Si vous avez une urgence (match ce week-end), n\'hésitez pas à m\'écrire directement : <a href="mailto:emotions.en.pixels@gmail.com">emotions.en.pixels@gmail.com</a> ou <a href="https://wa.me/32493389255" target="_blank" rel="noopener">WhatsApp</a>.',
       error_404_title: 'Page introuvable',
       error_404_message: 'La page que vous cherchez n\'existe pas ou a été déplacée.',
       error_404_home: 'Retour à l\'accueil',
@@ -263,40 +252,35 @@ const header = document.querySelector('.site-header');
     en: {
       nav_home: 'Home', nav_gallery: 'Gallery', nav_about: 'About',
       nav_blog: 'Blog', nav_guestbook: 'Guestbook', nav_contact: 'Contact',
-      cta_contact: 'Get in touch', cta_gallery: 'Explore the gallery', cta_instagram: 'Follow on Instagram',
-       footer_nav: 'Navigation', footer_legal: 'Information', footer_follow: 'Follow',
+      cta_contact: 'Get in touch', cta_gallery: 'Explore the gallery',
+      home_gallery_cta: 'Browse the photographs', home_contact_eyebrow: 'A photography project?',
+      home_contact_title: 'Let’s talk.',
+      home_contact_text: 'A match, a portrait, or another idea? Send me a message. I’ll reply within 48 hours.',
+      home_contact_cta: 'Get in touch',
+       footer_nav: 'Navigation', footer_legal: 'Information',
        footer_contact: 'Contact', footer_rights: 'All rights reserved.',
-      footer_tagline: 'Stop the time — freeze the moment, capture the emotion. Sports & portrait photographer in Wallonia.',
-      footer_tagline_short: 'Stop the time — freeze the moment, capture the emotion.',
+      footer_tagline: 'Sports and portrait photography in Wallonia by Maxime Toussaint.',
       legal_mentions: 'Legal notice', legal_privacy: 'Privacy', legal_terms: 'Terms of service', legal_refund: 'Refunds', legal_cookies: 'Cookies',
-      hero_eyebrow: 'Sports & portrait photographer · Wallonia',
-      hero_title: 'Freeze the moment,<br>capture the <em>emotion</em>.',
-      hero_lead: 'Every shot is a visual melody — a blend of movement, light and technology. Based in the province of Liège, I have been capturing sports and portraits for two and a half years, self-taught.',
-      hero_scroll: 'Scroll',
-      stat_years_val: '2.5 years', stat_years_label: 'of practice',
+      hero_eyebrow: 'Sports and portrait photography in Wallonia',
+      hero_title: 'From the sidelines to portraits,<br>I keep my eyes open.',
+      hero_lead: 'Based in the province of Liège, I have been photographing sport and portraits for two and a half years. I am self-taught and learned by doing.',
+      stat_years_val: '2.5 years', stat_years_label: 'behind the camera',
       stat_photos_val: '80+', stat_photos_label: 'selected photos',
       stat_clubs_val: '2', stat_clubs_label: 'clubs photographed',
-      about_eyebrow: 'About, in short',
-      about_title: 'A striking, aesthetic and versatile eye.',
-      about_text: "My name is Maxime, I'm 15, and photography has been an essential part of my life for two and a half years. Passionate about sport — I've photographed matches for L'Étoile de Faimes and RFCL Rugby Liège on an occasional, informal basis, without any contract — and about portraits, I try to translate an emotion through every pixel, inspired as much by Ludovico Einaudi as by Orelsan.",
+      about_title: 'I learn something on every shoot.',
+      about_text: "I’m Maxime. I’m 15 and have been taking photographs for two and a half years. Self-taught, I have covered matches for L'Étoile de Faimes and RFCL Rugby Liège, as well as portrait sessions. The music of Einaudi and Orelsan is another part of my day-to-day inspiration.",
       about_cta: 'More about my journey',
-      home_photo_label: 'Portrait — studio session, 2026',
-      portfolio_eyebrow: 'Portfolio', portfolio_title: 'Latest featured projects',
-      preview_photo1: "L'Étoile de Faimes — Matchday 12",
-      preview_photo2: 'RFCL Rugby Liège — Scrum',
-      preview_photo3: 'Portrait — "Melody" series',
-      insta_eyebrow: 'Social media', insta_on: 'on Instagram',
-      insta_desc: 'The feed below connects to the Instagram Basic Display API and automatically shows the last 6 to 9 posts.',
-      insta_post: 'Post',
-      insta_note: '⚙️ Widget to connect: see the README.md file to plug in the Instagram Graph API (requires an Instagram Business account linked to a Facebook page).',
-      cta_card_title: 'A project, a match to cover, a portrait session?',
-      cta_card_text: "Let's talk — I usually reply within 48h.",
+      home_photo_label: 'Studio portrait, 2026',
+      portfolio_eyebrow: 'From the archive', portfolio_title: 'Recent photographs',
+      preview_photo1: "L'Étoile de Faimes, matchday 12",
+      preview_photo2: 'RFCL Rugby Liège, scrum',
+      preview_photo3: 'Portrait, “Melody” series',
       gallery_eyebrow: 'Full portfolio', gallery_title: 'Gallery',
-      gallery_intro: 'A selection of sport, portrait and event shots — each conceived as a note in a visual melody. Click a photo to enlarge it.',
+      gallery_intro: 'A selection of sports photographs, portraits and events. Open an image to see it full size.',
       filter_all: 'All', filter_sport: 'Sport', filter_portrait: 'Portrait', filter_event: 'Event',
       ap_eyebrow: "Portrait of the artist", ap_title: 'Maxime Toussaint, 15, self-taught.',
-      ap_p1: "Photography came into my life two and a half years ago, almost out of curiosity, and never left. I started with a Nikon D90, and the name \"Emotions en pixels\" — which isn't a brand, just my photographer identity — has been with me since my very first shots. What I love is the link between image and music: like a melody, a photo has a rhythm, silences, accents. Einaudi, Orelsan, Lushe, Wallace Cleaver — each inspires me to compose a frame differently.",
-      ap_p2: "I started sports photography at the end of my first year of practice, with L'Étoile de Faimes. Today I focus on two areas: sport, where I've had the chance to cover matches for L'Étoile de Faimes and RFCL Rugby Liège, and portraits, where I try to capture a genuine emotion rather than a pose.",
+      ap_p1: 'I discovered photography two and a half years ago, almost by chance, and started out with a Nikon D90. “Emotions en pixels” is the name I chose for my photographs, not a brand. Music is another source of inspiration; I often listen to Einaudi, Orelsan, Lushe and Wallace Cleaver.',
+      ap_p2: "I started sports photography towards the end of my first year, with L'Étoile de Faimes. I later photographed a few RFCL Rugby Liège matches on an occasional, informal basis. For portraits, I give people time to settle in front of the camera.",
       ap_photo_label: 'Maxime on assignment, pitch side',
       ap_timeline_eyebrow: 'Journey', ap_timeline_title: 'Two and a half years learning on the field',
       tl_1_year: 'Start', tl_1_title: 'First sparks',
@@ -315,18 +299,18 @@ const header = document.querySelector('.site-header');
       gear_edit: 'Editing', gear_edit_val: 'RAW editing suite',
       gear_body_desc: 'My Nikon Z50 II is my daily companion: compact, responsive and perfect for switching between pitch and portrait. It turns my instincts into pixels.',
       gear_lens1_desc: 'The 16-50mm covers most of my portrait sessions and atmosphere shots in reportage. Light, sharp, always ready.',
-      gear_lens2_desc: 'The 50-250mm lets me stay far from the action while filling the frame — essential for sport and compressed detail shots.',
+      gear_lens2_desc: 'The 50-250mm lets me stay back from the action while filling the frame. It is especially useful for sport and distant details.',
       gear_stab_desc: 'Tripod for posed portraits and studio work, monopod to follow the action without tiring my arms over long matches.',
       gear_filters_desc: 'ND and polarising filters: taming daylight and making skies pop or cutting reflections on the pitch.',
-      gear_edit_desc: 'RAW editing is the last step of my "visual melody" — adjusting exposure, colour and grain to stay true to the moment.',
+      gear_edit_desc: 'I develop RAW files by adjusting exposure and colour while keeping the result natural.',
       ap_clubs_eyebrow: 'Clubs photographed',
-      ap_clubs_title: 'No official partnership — just matches covered for the fun of it',
+      ap_clubs_title: 'Club photography, with no current partnership',
       ap_clubs_text: "This is not an ongoing partnership: I had a short-term contract with L'Étoile de Faimes (about two months, not renewed), and I photographed RFCL Rugby Liège occasionally, without a contract. I am not currently collaborating with either club.",
-      club_1: "L'Étoile de Faimes — Football (former 2-month contract, not renewed)",
+      club_1: "L'Étoile de Faimes, football (two-month contract, not renewed)",
       club_2: 'RFCL Rugby Liège (matches photographed, no contract)',
       ap_clubs_cta_text: '📸 <b>Do you represent a club or organisation?</b> I\'m open to discussing a new sports or event collaboration in Wallonia.',
       gb_eyebrow: 'Testimonials', gb_title: 'Guestbook',
-      gb_intro: 'A word after a session or a match report? Leave a trace here — every message is reviewed before publication.',
+      gb_intro: 'A note after a session or match? You can leave it here. Every message is reviewed before publication.',
        gb_form_title: 'Leave a testimonial',
       gb_email: 'Email (not published, required to validate your testimonial)',
        gb_service: 'Type of service',
@@ -334,7 +318,7 @@ const header = document.querySelector('.site-header');
       gb_message_ph: 'Tell us about your experience...',
       gb_submit: 'Send my testimonial',
       gb_note: 'Messages are moderated and manually validated by Maxime before publication. A valid email address is required for your testimonial to be published.',
-      gb_empty: 'No testimonials yet — be the first to leave one!',
+      gb_empty: 'No testimonials yet. You can be the first to leave one.',
        gb_sending: 'Sending your testimonial...',
        gb_success: 'Thank you! Your testimonial was sent and will be reviewed before publication.',
        gb_error: 'The message could not be sent. Please try again or email emotions.en.pixels@gmail.com directly.',
@@ -368,12 +352,6 @@ const header = document.querySelector('.site-header');
       contact_delay_text: "I usually reply within 48h. For last-minute bookings (a weekend match), feel free to mention it in your message.",
       contact_delivery_title: 'File delivery',
       contact_delivery_text: 'Edited RAW photos are delivered via a secure transfer link, suited to large files.',
-      thankyou_title: 'Thank you!',
-      thankyou_message_contact: 'Your request was sent. I will reply within 48h.',
-      thankyou_message_guestbook: 'Your testimonial was sent and will be reviewed before publication.',
-      thankyou_back_home: 'Back to home',
-      thankyou_another_contact: 'Another request',
-      thankyou_note: 'If you have an urgent request (match this weekend), feel free to contact me directly: <a href="mailto:emotions.en.pixels@gmail.com">emotions.en.pixels@gmail.com</a> or <a href="https://wa.me/32493389255" target="_blank" rel="noopener">WhatsApp</a>.',
       error_404_title: 'Page not found',
       error_404_message: 'The page you are looking for does not exist or has been moved.',
       error_404_home: 'Back to home',
@@ -439,40 +417,35 @@ const header = document.querySelector('.site-header');
     nl: {
       nav_home: 'Home', nav_gallery: 'Galerij', nav_about: 'Over mij',
       nav_blog: 'Blog', nav_guestbook: 'Gastenboek', nav_contact: 'Contact',
-      cta_contact: 'Neem contact op', cta_gallery: 'Ontdek de galerij', cta_instagram: 'Volg op Instagram',
-       footer_nav: 'Navigatie', footer_legal: 'Informatie', footer_follow: 'Volg mij',
+      cta_contact: 'Neem contact op', cta_gallery: 'Ontdek de galerij',
+      home_gallery_cta: 'Bekijk de foto’s', home_contact_eyebrow: 'Een fotografieproject?',
+      home_contact_title: 'Laten we praten.',
+      home_contact_text: 'Een wedstrijd, portret of ander idee? Stuur me een bericht. Ik antwoord binnen 48 uur.',
+      home_contact_cta: 'Neem contact op',
+       footer_nav: 'Navigatie', footer_legal: 'Informatie',
        footer_contact: 'Contact', footer_rights: 'Alle rechten voorbehouden.',
-      footer_tagline: 'Stop the time — leg het moment vast, vang de emotie. Sport- en portretfotograaf in Wallonië.',
-      footer_tagline_short: 'Stop the time — leg het moment vast, vang de emotie.',
+      footer_tagline: 'Sport- en portretfotografie in Wallonië door Maxime Toussaint.',
       legal_mentions: 'Wettelijke vermeldingen', legal_privacy: 'Privacy', legal_terms: 'Algemene voorwaarden', legal_refund: 'Restitutie', legal_cookies: 'Cookies',
-      hero_eyebrow: 'Sport- en portretfotograaf · Wallonië',
-      hero_title: 'Leg het moment vast,<br>vang de <em>emotie</em>.',
-      hero_lead: 'Elke foto is een visuele melodie — een mix van beweging, licht en technologie. Gevestigd in de provincie Luik, leg ik al twee en een half jaar sport en portretten vast, als autodidact.',
-      hero_scroll: 'Scroll',
-      stat_years_val: '2,5 jaar', stat_years_label: 'ervaring',
-      stat_photos_val: '80+', stat_photos_label: 'geselecteerde foto\'s',
+      hero_eyebrow: 'Sport- en portretfotografie in Wallonië',
+      hero_title: 'Langs het veld en bij portretten,<br>houd ik mijn ogen open.',
+      hero_lead: 'Ik woon in de provincie Luik en fotografeer al twee en een half jaar sport en portretten. Ik ben autodidact en heb het vak vooral in de praktijk geleerd.',
+      stat_years_val: '2,5 jaar', stat_years_label: 'achter de camera',
+      stat_photos_val: '80+', stat_photos_label: 'geselecteerde foto’s',
       stat_clubs_val: '2', stat_clubs_label: 'gefotografeerde clubs',
-      about_eyebrow: 'Kort over mij',
-      about_title: 'Een opvallende, esthetische en veelzijdige blik.',
-      about_text: "Ik heet Maxime, ben 15 jaar, en fotografie speelt al twee en een half jaar een essentiële rol in mijn leven. Gepassioneerd door sport — ik heb wedstrijden van L'Étoile de Faimes en RFCL Rugby Liège gefotografeerd, af en toe en zonder contract — en door portretten, probeer ik met elke pixel een echte emotie over te brengen, geïnspireerd door zowel Ludovico Einaudi als Orelsan.",
+      about_title: 'Bij elke shoot leer ik iets nieuws.',
+      about_text: "Ik ben Maxime, 15 jaar, en fotografeer nu twee en een half jaar. Als autodidact heb ik wedstrijden van L'Étoile de Faimes en RFCL Rugby Liège gefotografeerd, en ook portretten gemaakt. De muziek van Einaudi en Orelsan is een andere bron van inspiratie.",
       about_cta: 'Meer over mijn traject',
-      home_photo_label: 'Portret — studiosessie, 2026',
-      portfolio_eyebrow: 'Portfolio', portfolio_title: 'Recente uitgelichte projecten',
-      preview_photo1: "L'Étoile de Faimes — Speeldag 12",
-      preview_photo2: 'RFCL Rugby Liège — Scrum',
-      preview_photo3: 'Portret — reeks "Melodie"',
-      insta_eyebrow: 'Sociale media', insta_on: 'op Instagram',
-      insta_desc: 'De onderstaande feed verbindt met de Instagram Basic Display API en toont automatisch de laatste 6 tot 9 berichten.',
-      insta_post: 'Bericht',
-      insta_note: '⚙️ Widget nog te koppelen: zie het bestand README.md om de Instagram Graph API te koppelen (vereist een Instagram Business-account gekoppeld aan een Facebook-pagina).',
-      cta_card_title: 'Een project, een wedstrijd om te dekken, een portretsessie?',
-      cta_card_text: 'Laten we erover praten — ik antwoord meestal binnen 48u.',
+      home_photo_label: 'Studioportret, 2026',
+      portfolio_eyebrow: 'Uit het archief', portfolio_title: 'Recente foto’s',
+      preview_photo1: "L'Étoile de Faimes, speeldag 12",
+      preview_photo2: 'RFCL Rugby Liège, scrum',
+      preview_photo3: 'Portret, reeks “Melodie”',
       gallery_eyebrow: 'Volledig portfolio', gallery_title: 'De galerij',
-      gallery_intro: 'Een selectie van sport-, portret- en evenementfoto\'s — elk bedacht als een noot in een visuele melodie. Klik op een foto om te vergroten.',
+      gallery_intro: 'Een selectie sportfoto’s, portretten en evenementen. Open een foto om deze op ware grootte te bekijken.',
       filter_all: 'Alles', filter_sport: 'Sport', filter_portrait: 'Portret', filter_event: 'Evenement',
       ap_eyebrow: 'Portret van de kunstenaar', ap_title: 'Maxime Toussaint, 15 jaar, autodidact.',
-      ap_p1: 'Fotografie kwam twee en een half jaar geleden mijn leven binnen, bijna uit nieuwsgierigheid, en heeft me sindsdien niet meer losgelaten. Ik begon met een Nikon D90, en de naam "Emotions en pixels" — geen merk, gewoon mijn fotografenidentiteit — begeleidt me al sinds mijn allereerste foto\'s. Wat mij boeit is de link tussen beeld en muziek: zoals een melodie heeft een foto een ritme, stiltes, accenten. Einaudi, Orelsan, Lushe, Wallace Cleaver — elk inspireert mij om een kader anders samen te stellen.',
-      ap_p2: 'Ik begon met sportfotografie aan het einde van mijn eerste jaar, bij L\'Étoile de Faimes. Vandaag specialiseer ik me in twee domeinen: sport, waar ik wedstrijden van L\'Étoile de Faimes en RFCL Rugby Liège heb mogen fotograferen, en portret, waar ik een echte emotie probeer vast te leggen in plaats van een pose.',
+      ap_p1: 'Ik ontdekte fotografie twee en een half jaar geleden, bijna per toeval, en begon met een Nikon D90. “Emotions en pixels” is de naam die ik voor mijn foto’s koos, geen merk. Ook muziek inspireert me; ik luister vaak naar Einaudi, Orelsan, Lushe en Wallace Cleaver.',
+      ap_p2: 'Ik begon met sportfotografie aan het einde van mijn eerste jaar bij L’Étoile de Faimes. Later fotografeerde ik af en toe wedstrijden van RFCL Rugby Liège, zonder contract. Bij portretten geef ik mensen de tijd om zich voor de camera op hun gemak te voelen.',
       ap_photo_label: 'Maxime aan het werk, langs het veld',
       ap_timeline_eyebrow: 'Traject', ap_timeline_title: 'Twee en een half jaar leren op het veld',
       tl_1_year: 'Start', tl_1_title: 'Eerste vonken',
@@ -491,18 +464,18 @@ const header = document.querySelector('.site-header');
       gear_edit: 'Bewerking', gear_edit_val: 'RAW-bewerkingssoftware',
       gear_body_desc: 'Mijn Nikon Z50 II is mijn dagelijkse metgezel: compact, snel en perfect om te wisselen tussen veld en portret. Hij vertaalt mijn intuïties in pixels.',
       gear_lens1_desc: 'De 16-50mm dekt het merendeel van mijn portretsessies en sfeerbeelden in reportage. Licht, scherp, altijd klaar.',
-      gear_lens2_desc: 'De 50-250mm laat me ver van het spel blijven terwijl ik het kader vul — onmisbaar voor sport en gecomprimeerde detailfoto\'s.',
+      gear_lens2_desc: 'Met de 50-250mm blijf ik op afstand van het spel en vul ik toch het kader. Handig bij sport en verre details.',
       gear_stab_desc: 'Statief voor geposeerde portretten en studio, monopod om de actie te volgen zonder mijn armen te vermoeien tijdens lange wedstrijden.',
       gear_filters_desc: 'ND- en polarisatiefilters: daglicht beheersen, de lucht laten opvallen of reflecties op het veld verminderen.',
-      gear_edit_desc: 'RAW-bewerking is de laatste stap van mijn "visuele melodie" — belichting, kleur en korrel afstemmen om trouw aan het moment te blijven.',
+      gear_edit_desc: 'Ik ontwikkel RAW-bestanden door belichting en kleur aan te passen, met behoud van een natuurlijke uitstraling.',
       ap_clubs_eyebrow: 'Gefotografeerde clubs',
-      ap_clubs_title: 'Geen officieel partnerschap — gewoon wedstrijden met plezier vastgelegd',
+      ap_clubs_title: 'Clubfotografie, zonder lopend partnerschap',
       ap_clubs_text: 'Dit is geen lopend partnerschap: ik had een kortlopend contract met L\'Étoile de Faimes (ongeveer twee maanden, niet verlengd), en ik heb RFCL Rugby Liège af en toe gefotografeerd, zonder contract. Ik werk momenteel niet meer met deze clubs samen.',
-      club_1: "L'Étoile de Faimes — Voetbal (vroeger contract van 2 maanden, niet verlengd)",
+      club_1: "L'Étoile de Faimes, voetbal (contract van twee maanden, niet verlengd)",
       club_2: 'RFCL Rugby Liège (gefotografeerde wedstrijden, geen contract)',
       ap_clubs_cta_text: '📸 <b>Vertegenwoordigt u een club of organisatie?</b> Ik sta open om een nieuwe sport- of evenementensamenwerking in Wallonië te bespreken.',
       gb_eyebrow: 'Getuigenissen', gb_title: 'Gastenboek',
-      gb_intro: 'Een woordje na een sessie of reportage? Laat hier een spoor achter — elk bericht wordt herlezen vóór publicatie.',
+      gb_intro: 'Een reactie na een sessie of reportage? Je kunt die hier achterlaten. Elk bericht wordt vóór publicatie nagelezen.',
        gb_form_title: 'Een getuigenis achterlaten',
       gb_email: 'E-mail (wordt niet gepubliceerd, vereist om uw getuigenis te valideren)',
        gb_service: 'Type dienst',
@@ -510,7 +483,7 @@ const header = document.querySelector('.site-header');
       gb_message_ph: 'Vertel over uw ervaring...',
       gb_submit: 'Mijn getuigenis versturen',
       gb_note: 'Berichten worden gemodereerd en handmatig gevalideerd door Maxime vóór publicatie. Een geldig e-mailadres is vereist om uw getuigenis te publiceren.',
-      gb_empty: 'Nog geen getuigenissen — wees de eerste!',
+      gb_empty: 'Nog geen getuigenissen. Je kunt de eerste zijn!',
        gb_sending: 'Getuigenis wordt verstuurd...',
        gb_success: 'Bedankt! Uw getuigenis is verstuurd en wordt nagelezen vóór publicatie.',
        gb_error: 'Het bericht kon niet worden verstuurd. Probeer opnieuw of mail rechtstreeks naar emotions.en.pixels@gmail.com.',
@@ -544,12 +517,6 @@ const header = document.querySelector('.site-header');
       contact_delay_text: 'Ik antwoord meestal binnen 48u. Voor last-minute boekingen (wedstrijd in het weekend), vermeld dit gerust in uw bericht.',
       contact_delivery_title: 'Levering van bestanden',
       contact_delivery_text: 'De bewerkte RAW-foto\'s worden geleverd via een beveiligde overdrachtslink, geschikt voor grote bestanden.',
-      thankyou_title: 'Bedankt!',
-      thankyou_message_contact: 'Uw aanvraag is verstuurd. Ik antwoord binnen 48 uur.',
-      thankyou_message_guestbook: 'Uw getuigenis is verstuurd en wordt nagelezen vóór publicatie.',
-      thankyou_back_home: 'Terug naar start',
-      thankyou_another_contact: 'Andere aanvraag',
-      thankyou_note: 'Heeft u een urgente aanvraag (wedstrijd in het weekend)? Neem dan direct contact op: <a href="mailto:emotions.en.pixels@gmail.com">emotions.en.pixels@gmail.com</a> of <a href="https://wa.me/32493389255" target="_blank" rel="noopener">WhatsApp</a>.',
       error_404_title: 'Pagina niet gevonden',
       error_404_message: 'De pagina die u zoekt bestaat niet of is verplaatst.',
       error_404_home: 'Terug naar start',
@@ -669,16 +636,6 @@ const header = document.querySelector('.site-header');
     return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
   }
 
-  function animateEquipDetail(callback) {
-    const panel = document.querySelector('.equip-detail');
-    if (!panel) { callback(); return; }
-    panel.classList.add('is-changing');
-    setTimeout(() => {
-      callback();
-      panel.classList.remove('is-changing');
-    }, 180);
-  }
-
   function playLangSwitchAnimation(switcher) {
     switcher.classList.remove('is-switching');
     void switcher.offsetWidth;
@@ -711,25 +668,25 @@ const header = document.querySelector('.site-header');
     const trigger = switcher.querySelector('button[data-lang-trigger]');
     trigger?.addEventListener('click', (e) => {
       e.stopPropagation();
-      switcher.classList.toggle('open');
+      switcher.classList.toggle('is-open');
     });
     switcher.querySelectorAll('[data-lang-choice]').forEach(opt => {
       opt.addEventListener('click', () => {
         const next = opt.getAttribute('data-lang-choice');
         if (next !== localStorage.getItem('eep-lang')) playLangSwitchAnimation(switcher);
         applyLang(next);
-        switcher.classList.remove('open');
+        switcher.classList.remove('is-open');
       });
     });
   });
   document.addEventListener('click', () => {
-    document.querySelectorAll('.lang-switch.open').forEach(s => s.classList.remove('open'));
+    document.querySelectorAll('.lang-switch.is-open').forEach(s => s.classList.remove('is-open'));
   });
 
 
 const equipmentLightbox = document.querySelector('.equipment-lightbox');
   const equipmentLightboxClose = document.querySelector('.equipment-lightbox-close');
-  const equipmentLightboxVisual = document.querySelector('.equipment-lightbox-visual .ph-icon');
+  const equipmentLightboxVisual = document.querySelector('.equipment-lightbox-visual .photo-placeholder-category');
   const equipmentLightboxTitle = document.querySelector('.equipment-lightbox-title');
   const equipmentLightboxDesc = document.querySelector('.equipment-lightbox-desc');
 
@@ -827,9 +784,8 @@ const equipmentLightbox = document.querySelector('.equipment-lightbox');
       const item = items[current];
       if (!item || !stage) return;
       const title = item.getAttribute('data-title') || '';
-      const tag = item.getAttribute('data-category') || '';
-      stage.querySelector('.ph-label').textContent = title;
-      caption.textContent = `${title} — ${tag}`;
+      stage.querySelector('.photo-placeholder-caption').textContent = '';
+      caption.textContent = title;
     }
     function closeLightbox() {
       lightbox.classList.remove('is-open');
@@ -902,7 +858,6 @@ const equipmentLightbox = document.querySelector('.equipment-lightbox');
       const email = emailField ? emailField.value.trim() : '';
       const serviceType = guestbookForm.querySelector('[name="serviceType"]').value.trim();
       const message = guestbookForm.querySelector('[name="message"]').value.trim();
-      const website = guestbookForm.querySelector('[name="website"]')?.value.trim() || '';
       const status = guestbookForm.querySelector('.form-status');
       const submit = guestbookForm.querySelector('button[type="submit"]');
       const lang = localStorage.getItem('eep-lang') || 'fr';
@@ -945,27 +900,6 @@ const equipmentLightbox = document.querySelector('.equipment-lightbox');
         });
     });
   }
-
-  // Analytics (Matomo) with IP anonymization
-  // Replace MATOMO_URL and SITE_ID with your actual Matomo instance details
-  (function() {
-    const matomoUrl = 'https://your-matomo-instance.com/'; // Replace with your Matomo URL
-    const siteId = '1'; // Replace with your Site ID
-    if (!matomoUrl || matomoUrl.includes('your-matomo-instance')) return; // Skip if not configured
-
-    window._paq = window._paq || [];
-    window._paq.push(['setDocumentTitle', document.title]);
-    window._paq.push(['setCookieDomain', 'emotionsenpixels.netlify.app']);
-    window._paq.push(['setDomains', ['emotionsenpixels.netlify.app']]);
-    window._paq.push(['trackPageView']);
-    window._paq.push(['enableLinkTracking']);
-    window._paq.push(['setDoNotTrack', true]); // Respect DNT header
-    window._paq.push(['anonymizeIp', true]); // Anonymize IP (GDPR compliant)
-
-    const d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
-    g.async = true; g.src = matomoUrl + 'matomo.js';
-    s.parentNode.insertBefore(g, s);
-  })();
 
   // Cookie consent banner
   function initCookieBanner() {

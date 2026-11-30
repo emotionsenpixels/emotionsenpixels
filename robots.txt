@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://emotionsenpixels.netlify.app/sitemap.xml

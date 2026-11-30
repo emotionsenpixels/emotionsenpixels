@@ -1,11 +1,11 @@
 #meta-dropzone { min-height: 180px; }
-#meta-dropzone.drag-over { border-style: solid; }
+#meta-dropzone.is-drag-over { border-style: solid; }
 #meta-preview { max-height: 350px; }
 #meta-copyright { margin-top: 2rem; }
 #meta-copyright .field { margin-bottom: 1rem; }
 #meta-copyright .field:last-child { margin-bottom: 0; }
 .addon-meta-group-header::after { float: right; content: " +"; color: var(--fg-faint); }
-.addon-meta-group-header.open::after { content: " −"; }
+.addon-meta-group-header.is-open::after { content: " −"; }
 #meta-remove-gps { border-color: var(--border-dark); color: var(--fg); }
 #meta-remove-gps:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-hover); }
 @media (max-width: 640px) {

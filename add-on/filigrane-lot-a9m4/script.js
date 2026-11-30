@@ -21,7 +21,6 @@
   var statusEl = document.getElementById('wm-status');
   var progressEl = document.getElementById('wm-progress');
   var progressBar = document.getElementById('wm-progress-bar');
-  var cancelRow = document.getElementById('wm-cancel-row');
   var cancelBtn = document.getElementById('wm-cancel');
 
   var previewCard = document.getElementById('wm-preview');
@@ -83,14 +82,14 @@
     // Drag & drop
     dropzone.addEventListener('dragover', function (e) {
       e.preventDefault();
-      dropzone.classList.add('drag-over');
+      dropzone.classList.add('is-drag-over');
     });
     dropzone.addEventListener('dragleave', function () {
-      dropzone.classList.remove('drag-over');
+      dropzone.classList.remove('is-drag-over');
     });
     dropzone.addEventListener('drop', function (e) {
       e.preventDefault();
-      dropzone.classList.remove('drag-over');
+      dropzone.classList.remove('is-drag-over');
       addFiles(Array.from(e.dataTransfer.files));
     });
     dropzone.addEventListener('click', function () {
@@ -137,8 +136,8 @@
     // Position 9 positions
     positionBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        positionBtns.forEach(function (b) { b.classList.remove('active'); });
-        btn.classList.add('active');
+        positionBtns.forEach(function (b) { b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
         currentPos = btn.dataset.pos;
         drawPreview();
       });
@@ -183,7 +182,7 @@
     files.forEach(function (item, idx) {
       var div = document.createElement('div');
       div.className = 'addon-file-item';
-      if (item === previewFile) div.classList.add('active');
+      if (item === previewFile) div.classList.add('is-active');
       var name = document.createElement('span');
       name.className = 'addon-file-name';
       name.textContent = item.name;
@@ -473,7 +472,7 @@
       summary.appendChild(document.createTextNode(' photo(s) traitée(s) avec succès.'));
       if (errCount) {
         var failureCount = document.createElement('span');
-        failureCount.className = 'err';
+        failureCount.className = 'is-error';
         failureCount.textContent = ' ' + errCount + ' échec(s).';
         summary.appendChild(failureCount);
       }
@@ -591,9 +590,9 @@
 
   /* Rapport de téléchargement (texte). */
   downloadReportBtn.addEventListener('click', function () {
-    var lines = ['Rapport filigrane en lot — Emotions en pixels', 'Date : ' + new Date().toISOString(), ''];
+    var lines = ['Rapport filigrane en lot | Emotions en pixels', 'Date : ' + new Date().toISOString(), ''];
     results.forEach(function (r) {
-      lines.push((r.ok ? 'OK  ' : 'ERR ') + r.name + (r.error ? ' — ' + r.error : ''));
+      lines.push((r.ok ? 'OK  ' : 'ERR ') + r.name + (r.error ? ': ' + r.error : ''));
     });
     var blob = new Blob([lines.join('\n')], { type: 'text/plain' });
     var url = URL.createObjectURL(blob);

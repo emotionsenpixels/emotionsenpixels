@@ -5,11 +5,11 @@
   padding: clamp(1.5rem, 5vw, 3rem);
   border: 1px dashed var(--border-dark);
   background: var(--surface);
-  cursor: pointer;
+  cursor: var(--cursor-link);
   text-align: center;
   transition: border-color var(--transition), background var(--transition);
 }
-.addon-dropzone:hover, .addon-dropzone.drag-over {
+.addon-dropzone:hover, .addon-dropzone.is-drag-over {
   border-color: var(--accent);
   background: var(--accent-soft);
 }
@@ -55,7 +55,7 @@
   color: var(--fg-soft);
   font-size: 1.15rem;
 }
-.addon-pos-btn:hover, .addon-pos-btn.active {
+.addon-pos-btn:hover, .addon-pos-btn.is-active {
   border-color: var(--accent);
   background: var(--accent-soft);
   color: var(--accent-hover);
@@ -67,7 +67,7 @@
 .addon-meta-group-header {
   padding: 0.9rem 0;
   color: var(--fg);
-  cursor: pointer;
+  cursor: var(--cursor-link);
   font-size: 0.9rem;
   font-weight: 600;
   user-select: none;
@@ -99,12 +99,11 @@
   color: var(--fg);
 }
 .addon-btn-cancel:hover { background: var(--surface-soft); }
-.addon-hint, .addon-note {
+.addon-hint {
   margin-top: 0.5rem;
   color: var(--fg-faint);
   font-size: 0.8rem;
 }
-.addon-note { font-style: italic; }
 .addon-status {
   margin-top: 0.75rem;
   padding: 0.65rem 0;
@@ -112,8 +111,8 @@
   color: var(--fg-soft);
   font-size: 0.86rem;
 }
-.addon-status.ok { color: var(--accent-hover); }
-.addon-status.err { color: var(--fg); }
+.addon-status.is-success { color: var(--accent-hover); }
+.addon-status.is-error { color: var(--fg); }
 .addon-hidden { display: none !important; }
 .addon-wrap {
   width: min(100% - 2 * var(--space-2x), 1040px);
@@ -143,14 +142,13 @@
   padding: 0.65rem 0;
   border-top: 1px solid var(--border-soft);
   font-size: 0.85rem;
-  cursor: pointer;
+  cursor: var(--cursor-link);
 }
 .addon-file-name { flex: 1; overflow: hidden; color: var(--fg); text-overflow: ellipsis; white-space: nowrap; }
 .addon-file-size { color: var(--fg-faint); font-size: 0.78rem; }
 .addon-file-status { color: var(--fg-faint); font-size: 0.75rem; }
-.addon-file-status.ok { color: var(--accent-hover); }
-.addon-file-status.err { color: var(--fg); }
-.addon-file-status.pending { color: var(--fg-faint); }
+.addon-file-status.is-success { color: var(--accent-hover); }
+.addon-file-status.is-error { color: var(--fg); }
 .addon-file-input { width: 100%; margin: 0.35rem 0; }
 .addon-wrap .card { margin-top: 1rem; }
 

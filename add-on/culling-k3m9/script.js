@@ -30,7 +30,7 @@
   var currentNameEl = document.getElementById('cu-current-name');
   var currentInfoEl = document.getElementById('cu-current-info');
   var counterEl = document.createElement('div');
-  counterEl.className = 'cu-counter';
+  counterEl.className = 'culling-image-counter';
   stage.appendChild(counterEl);
 
   var progressBar = document.getElementById('cu-progress-bar');
@@ -64,7 +64,7 @@
   var keyNextInput = document.getElementById('cu-key-next');
 
   var keyOverlay = document.createElement('div');
-  keyOverlay.className = 'cu-key-overlay';
+  keyOverlay.className = 'culling-key-overlay';
   stage.appendChild(keyOverlay);
 
   var fullscreenEl = document.getElementById('cu-fullscreen');
@@ -116,14 +116,14 @@
 
     dropzone.addEventListener('dragover', function (e) {
       e.preventDefault();
-      dropzone.classList.add('drag-over');
+      dropzone.classList.add('is-drag-over');
     });
     dropzone.addEventListener('dragleave', function () {
-      dropzone.classList.remove('drag-over');
+      dropzone.classList.remove('is-drag-over');
     });
     dropzone.addEventListener('drop', function (e) {
       e.preventDefault();
-      dropzone.classList.remove('drag-over');
+      dropzone.classList.remove('is-drag-over');
       addFiles(Array.from(e.dataTransfer.files || []));
     });
     dropzone.addEventListener('click', function () {
@@ -261,7 +261,7 @@
     reportSection.classList.add('addon-hidden');
     progressSection.classList.add('addon-hidden');
     statsEl.classList.add('addon-hidden');
-    currentNameEl.textContent = '—';
+    currentNameEl.textContent = 'Aucun fichier';
     currentInfoEl.textContent = '';
     counterEl.textContent = '';
     utils.hideStatus(errorEl);
@@ -273,20 +273,20 @@
     for (var i = 0; i < files.length; i++) {
       var f = files[i];
       var div = document.createElement('div');
-      div.className = 'cu-file-item';
+      div.className = 'culling-file-item';
       div.title = f.name;
       var name = document.createElement('span');
-      name.className = 'cu-file-name';
+      name.className = 'culling-file-name';
       name.textContent = f.name;
       var size = document.createElement('span');
-      size.className = 'cu-file-size';
+      size.className = 'culling-file-size';
       size.textContent = utils.formatBytes(f.size);
       var format = document.createElement('span');
-      format.className = 'cu-file-format';
+      format.className = 'culling-file-format';
       format.textContent = utils.getExtension(f.name).toUpperCase();
       var statusDot = document.createElement('span');
-      statusDot.className = 'cu-thumb-status undecided';
-      statusDot.textContent = '—';
+      statusDot.className = 'culling-thumbnail-status is-undecided';
+      statusDot.textContent = '·';
       statusDot.id = 'cu-status-' + i;
       div.appendChild(name);
       div.appendChild(size);
@@ -301,16 +301,16 @@
     var dot = document.getElementById('cu-status-' + index);
     if (!dot) return;
     var s = statusMap[index];
-    dot.className = 'cu-thumb-status';
+    dot.className = 'culling-thumbnail-status';
     if (s === 'keep') {
-      dot.classList.add('keep');
+      dot.classList.add('is-kept');
       dot.textContent = 'GARDER';
     } else if (s === 'reject') {
-      dot.classList.add('reject');
+      dot.classList.add('is-rejected');
       dot.textContent = 'SUPPRIMER';
     } else {
-      dot.classList.add('undecided');
-      dot.textContent = '—';
+      dot.classList.add('is-undecided');
+      dot.textContent = '·';
     }
   }
 
@@ -329,13 +329,13 @@
     updateStats();
 
     // Mettre à jour la sélection dans la bande de vignettes
-    var items = strip.querySelectorAll('.cu-thumb-item');
+    var items = strip.querySelectorAll('.culling-thumbnail');
     items.forEach(function (el, i) {
-      el.classList.toggle('current', i === currentIndex);
+      el.classList.toggle('is-current', i === currentIndex);
     });
 
     // Faire défiler la bande pour amener la vignette courante en vue
-    var curItem = strip.querySelector('.cu-thumb-item[data-index="' + currentIndex + '"]');
+    var curItem = strip.querySelector('.culling-thumbnail[data-index="' + currentIndex + '"]');
     if (curItem) {
       curItem.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
     }
@@ -404,30 +404,30 @@
     var fragment = document.createDocumentFragment();
     for (var i = 0; i < files.length; i++) {
       var item = document.createElement('div');
-      item.className = 'cu-thumb-item';
+      item.className = 'culling-thumbnail';
       item.setAttribute('data-index', i);
       item.style.width = '140px';
       item.style.height = '95px';
 
       var wrap = document.createElement('div');
-      wrap.className = 'cu-thumb-wrap';
+      wrap.className = 'culling-thumbnail-image-wrap';
       wrap.style.width = '140px';
       wrap.style.height = '70px';
 
       var img = document.createElement('img');
-      img.className = 'cu-thumb-img';
+      img.className = 'culling-thumbnail-image';
       img.setAttribute('data-index', i);
       img.style.display = 'none';
       wrap.appendChild(img);
 
       var placeholder = document.createElement('div');
-      placeholder.className = 'cu-thumb-placeholder';
+      placeholder.className = 'culling-thumbnail-placeholder';
       placeholder.textContent = '△';
       wrap.appendChild(placeholder);
 
       var statusDot = document.createElement('div');
-      statusDot.className = 'cu-thumb-status undecided';
-      statusDot.textContent = '—';
+      statusDot.className = 'culling-thumbnail-status is-undecided';
+      statusDot.textContent = '·';
       statusDot.id = 'cu-thumb-status-' + i;
 
       item.appendChild(wrap);
@@ -443,20 +443,20 @@
         entries.forEach(function (entry) {
           var idx = parseInt(entry.target.getAttribute('data-index'), 10);
           if (entry.isIntersecting) {
-            loadThumbnail(idx, entry.target.querySelector('.cu-thumb-img'));
-            entry.target.querySelector('.cu-thumb-placeholder').style.display = 'none';
+            loadThumbnail(idx, entry.target.querySelector('.culling-thumbnail-image'));
+            entry.target.querySelector('.culling-thumbnail-placeholder').style.display = 'none';
           } else {
             // Ne pas révoquer immédiatement pour éviter le clignotement lors du scroll rapide
           }
         });
       }, { root: strip, threshold: 0.1, rootMargin: '50px' });
 
-      var items = strip.querySelectorAll('.cu-thumb-item');
+      var items = strip.querySelectorAll('.culling-thumbnail');
       items.forEach(function (item) { observer.observe(item); });
     } else {
       // Fallback : charger les 20 premières vignettes
       for (var i = 0; i < Math.min(20, files.length); i++) {
-        var img = strip.querySelector('.cu-thumb-img[data-index="' + i + '"]');
+        var img = strip.querySelector('.culling-thumbnail-image[data-index="' + i + '"]');
         if (img) loadThumbnail(i, img);
       }
     }
@@ -466,10 +466,10 @@
     var start = Math.max(0, centerIndex - 5);
     var end = Math.min(files.length - 1, centerIndex + 5);
     for (var i = start; i <= end; i++) {
-      var item = strip.querySelector('.cu-thumb-item[data-index="' + i + '"]');
+      var item = strip.querySelector('.culling-thumbnail[data-index="' + i + '"]');
       if (!item) continue;
-      var img = item.querySelector('.cu-thumb-img');
-      var placeholder = item.querySelector('.cu-thumb-placeholder');
+      var img = item.querySelector('.culling-thumbnail-image');
+      var placeholder = item.querySelector('.culling-thumbnail-placeholder');
       if (img && !img.src && placeholder.style.display !== 'none') {
         loadThumbnail(i, img);
         placeholder.style.display = 'none';
@@ -487,7 +487,7 @@
     var file = files[index];
     var ext = utils.getExtension(file.name);
 
-    var item = strip.querySelector('.cu-thumb-item[data-index="' + index + '"]');
+    var item = strip.querySelector('.culling-thumbnail[data-index="' + index + '"]');
 
     var loadAndDraw = function (objUrl) {
       var tmpImg = new Image();
@@ -515,7 +515,7 @@
       };
       tmpImg.onerror = function () {
         imgEl.style.display = 'none';
-        if (item) item.querySelector('.cu-thumb-placeholder').textContent = '✗';
+        if (item) item.querySelector('.culling-thumbnail-placeholder').textContent = '✗';
       };
       tmpImg.src = objUrl;
     };
@@ -532,7 +532,7 @@
         loadAndDraw(objUrl);
       }).catch(function () {
         imgEl.style.display = 'none';
-        if (item) item.querySelector('.cu-thumb-placeholder').textContent = 'RAW';
+        if (item) item.querySelector('.culling-thumbnail-placeholder').textContent = 'RAW';
       });
     } else {
       var objUrl = URL.createObjectURL(file);
@@ -580,7 +580,7 @@
     // Vignette
     var thumbStatus = document.getElementById('cu-thumb-status-' + currentIndex);
     if (thumbStatus) {
-      thumbStatus.className = 'cu-thumb-status ' + type;
+      thumbStatus.className = 'culling-thumbnail-status is-' + (type === 'keep' ? 'kept' : 'rejected');
       thumbStatus.textContent = type === 'keep' ? 'GARDER' : 'SUPPRIMER';
     }
 
@@ -629,10 +629,10 @@
 
   function applyFsZoom() {
     if (fsFitMode) {
-      fsImg.classList.add('fs-fit');
+      fsImg.classList.add('is-fit-to-view');
       fsImg.style.transform = 'scale(1)';
     } else {
-      fsImg.classList.remove('fs-fit');
+      fsImg.classList.remove('is-fit-to-view');
       fsImg.style.transform = 'scale(' + fsZoomLevel + ')';
     }
   }
@@ -810,7 +810,7 @@
 
     var lines = [];
     lines.push('#!/bin/bash');
-    lines.push('# Script généré par l’outil Culling — Emotions en pixels');
+    lines.push('# Script généré par l’outil Culling | Emotions en pixels');
     lines.push('# Déplace les photos marquées « supprimer » vers le dossier de rejet.');
     lines.push('');
     lines.push('SOURCE_DIR=' + quoteShell(sourceDir));
@@ -852,7 +852,7 @@
       return;
     }
     var lines = [];
-    lines.push('Photos à supprimer — Culling (Emotions en pixels)');
+    lines.push('Photos à supprimer : Culling (Emotions en pixels)');
     lines.push('Total : ' + rejected.length);
     lines.push('');
     for (var i = 0; i < rejected.length; i++) {

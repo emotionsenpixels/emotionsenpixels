@@ -92,7 +92,7 @@
     if (type === undefined) type = 'ok';
     element.textContent = message;
     element.className = 'addon-status';
-    element.classList.add(type === 'ok' ? 'ok' : 'err');
+    element.classList.add(type === 'ok' ? 'is-success' : 'is-error');
     element.classList.add('is-visible');
   };
 
