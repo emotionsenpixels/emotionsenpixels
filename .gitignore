@@ -4,6 +4,7 @@
 /.netlify/
 /node_modules/
 /.vscode/
+/.mcp.json
 
 # Environment files and credentials
 .env

@@ -4,11 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="../../assets/js/theme.js?v=8"></script>
+<script src="/assets/js/i18n-loader.js?v=1"></script>
 <meta name="robots" content="noindex, nofollow">
 <title>Métadonnées + copyright | Emotions en pixels</title>
 <meta name="description" content="Lecteur de métadonnées EXIF/IPTC/XMP avec gestion copyright et export JPEG sans recompression.">
 <link rel="icon" type="image/svg+xml" href="../../assets/img/logo.svg">
-<link rel="stylesheet" href="../../assets/css/style.css?v=45">
+<link rel="preload" href="/assets/police/general.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/police/titre.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/style.css?v=46">
 <link rel="stylesheet" href="../shared/style.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -17,13 +20,13 @@
 
 <header class="site-header">
   <div class="wrap">
-    <a href="../../index.html" class="brand">
-      <img class="brand-logo" src="../../assets/img/logo.svg" alt="Logo Emotions en pixels">
+    <a href="/" class="brand">
+      <img class="brand-logo" src="../../assets/img/logo.svg" alt="" width="38" height="38">
       <span class="brand-text">Emotions en pixels<small>Maxime Toussaint · Photographe</small></span>
     </a>
     <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
       <button class="nav-close" aria-label="Fermer le menu">✕</button>
-      <a href="../../index.html">Accueil</a>
+      <a href="/">Accueil</a>
       <a href="../../galerie.html">Galerie</a>
       <a href="../../a-propos.html">À propos</a>
       <a href="../../blog.html">Blog</a>
@@ -38,7 +41,7 @@
 
 <main id="main">
   <div class="addon-wrap addon-tool-page">
-    <a href="../index.html" class="culling-back-link addon-back-link">← Tous les outils</a>
+    <a href="../../a-propos.html#outils-photo" class="culling-back-link addon-back-link">← Tous les outils</a>
 
     <header class="culling-hero addon-hero">
       <p class="addon-eyebrow">Outil 01 <span aria-hidden="true">/</span> Lecture et protection</p>
@@ -76,7 +79,7 @@
 
     <section id="meta-preview-wrapper" class="card metadata-preview-card addon-hidden" aria-label="Aperçu de la photo">
       <div class="metadata-preview-stage">
-        <img id="meta-preview" class="addon-preview" alt="Aperçu de la photo">
+        <img id="meta-preview" class="addon-preview" alt="Aperçu de la photo" width="800" height="600">
       </div>
       <p id="meta-caption" class="metadata-caption"></p>
     </section>
@@ -155,7 +158,7 @@
   </div>
 </footer>
 
-<script src="../../assets/js/main.js?v=2"></script>
+<script src="../../assets/js/main.js?v=5"></script>
 <script src="../vendor/exifr.min.js"></script>
 <script src="../shared/script.js"></script>
 <script src="script.js"></script>

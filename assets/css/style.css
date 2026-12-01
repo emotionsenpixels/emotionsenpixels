@@ -1,12 +1,12 @@
 @font-face {
   font-family: "General";
-  src: url("../police/general.ttf") format("truetype");
+  src: url("../police/general.woff2") format("woff2");
   font-display: swap;
 }
 
 @font-face {
   font-family: "Titre";
-  src: url("../police/titre.ttf") format("truetype");
+  src: url("../police/titre.woff2") format("woff2");
   font-display: swap;
 }
 
@@ -127,6 +127,8 @@ h4 { font-size: 1rem; }
   width: min(100% - 2 * var(--space-2x), var(--wrap));
   margin-inline: auto;
 }
+
+html.i18n-pending body { visibility: hidden; }
 
 .section {
   position: relative;
@@ -711,23 +713,6 @@ input[type="color"] { min-height: 40px; padding: 0.2rem; border: 1px solid var(-
   font-size: 0.75rem;
 }
 
-.cookie-banner {
-  position: fixed;
-  z-index: 2500;
-  right: clamp(1rem, 3vw, 2rem);
-  bottom: clamp(1rem, 3vw, 2rem);
-  width: min(470px, calc(100vw - 2rem));
-  padding: 1.4rem;
-  border: 1px solid var(--border);
-  background: var(--bg);
-}
-.cookie-banner p { font-size: 0.87rem; }
-.cookie-banner > p:first-of-type { margin-bottom: 0.4rem; color: var(--fg); font-weight: 600; }
-.cookie-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
-.cookie-actions .btn { font-size: 0.78rem; }
-.cookie-close { position: absolute; top: 0.5rem; right: 0.5rem; min-width: 36px; min-height: 36px; border: 0; background: transparent; color: var(--fg); }
-.cookie-banner.is-hidden, .is-hidden { display: none !important; }
-
 @media (max-width: 880px) {
   .site-header .wrap { grid-template-columns: minmax(0, 1fr) auto; }
   .header-actions { grid-column: 2; }
@@ -791,7 +776,6 @@ input[type="color"] { min-height: 40px; padding: 0.2rem; border: 1px solid var(-
     color: var(--fg);
     font-size: 1.2rem;
   }
-  body.nav-open .cookie-banner { display: none !important; }
   .hero { min-height: 0; }
   .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(130px, 0.45fr); }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

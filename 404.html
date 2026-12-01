@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="assets/js/theme.js?v=8"></script>
+<script src="/assets/js/i18n-loader.js?v=1"></script>
 <title>Page introuvable | Emotions en pixels</title>
 <meta name="description" content="La page demandée n'existe pas.">
 <meta property="og:title" content="Page introuvable | Emotions en pixels">
@@ -11,20 +12,22 @@
 <meta property="og:type" content="website">
 <meta name="robots" content="noindex, follow">
 <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
-<link rel="stylesheet" href="assets/css/style.css?v=45">
+<link rel="preload" href="/assets/police/general.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/police/titre.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=46">
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
 
 <header class="site-header">
   <div class="wrap">
-    <a href="index.html" class="brand">
-      <img class="brand-logo" src="assets/img/logo.svg" alt="Logo Emotions en pixels">
+    <a href="/" class="brand">
+      <img class="brand-logo" src="assets/img/logo.svg" alt="" width="38" height="38">
       <span class="brand-text">Emotions en pixels<small>Maxime Toussaint · Photographe</small></span>
     </a>
     <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
       <button class="nav-close" aria-label="Fermer le menu">✕</button>
-      <a href="index.html" data-i18n="nav_home">Accueil</a>
+      <a href="/" data-i18n="nav_home">Accueil</a>
       <a href="galerie.html" data-i18n="nav_gallery">Galerie</a>
       <a href="a-propos.html" data-i18n="nav_about">À propos</a>
       <a href="blog.html" data-i18n="nav_blog">Blog</a>
@@ -54,7 +57,7 @@
         <h1 class="error-title" data-i18n="error_404_title">Page introuvable</h1>
         <p class="error-message" data-i18n="error_404_message">La page que vous cherchez n'existe pas ou a été déplacée.</p>
         <div class="error-actions">
-          <a href="index.html" class="btn btn-primary" data-i18n="error_404_home">Retour à l'accueil</a>
+          <a href="/" class="btn btn-primary" data-i18n="error_404_home">Retour à l'accueil</a>
           <a href="contact.html" class="btn btn-ghost" data-i18n="error_404_contact">Nous contacter</a>
         </div>
         <p class="error-suggestion" data-i18n-html="error_404_suggestion"></p>
@@ -67,8 +70,8 @@
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="index.html" class="brand">
-          <img class="brand-logo" src="assets/img/logo.svg" alt="Logo Emotions en pixels">
+        <a href="/" class="brand">
+          <img class="brand-logo" src="assets/img/logo.svg" alt="" width="38" height="38">
           <span class="brand-text">Emotions en pixels</span>
         </a>
         <p data-i18n="footer_tagline">Photographie sportive et portrait en Wallonie, par Maxime Toussaint.</p>
@@ -82,7 +85,7 @@
       <div>
         <h4 data-i18n="footer_nav">Navigation</h4>
         <ul>
-           <li><a href="index.html" data-i18n="nav_home">Accueil</a></li>
+           <li><a href="/" data-i18n="nav_home">Accueil</a></li>
            <li><a href="galerie.html" data-i18n="nav_gallery">Galerie</a></li>
            <li><a href="a-propos.html" data-i18n="nav_about">À propos</a></li>
            <li><a href="blog.html" data-i18n="nav_blog">Blog</a></li>
@@ -114,6 +117,6 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=2"></script>
+<script src="assets/js/main.js?v=5"></script>
 </body>
 </html>

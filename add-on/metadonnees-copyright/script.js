@@ -1,5 +1,5 @@
 /* ==========================================================================
-   add-on/metadonnees-x7k2/script.js
+   add-on/metadonnees-copyright/script.js
    Lecteur de métadonnées EXIF/IPTC/XMP + écriture copyright.
    Tout le traitement est côté client. L’export JPEG modifie le segment APP1
    (EXIF) sans recompression de l’image.

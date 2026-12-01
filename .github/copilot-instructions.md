@@ -2,17 +2,21 @@
 
 ## Project architecture
 
-- This is a static, multi-page website deployed on Netlify. Pages are authored as HTML; there is no application framework or package manifest.
-- `node scripts/build-site.js` recreates `dist/`, the Netlify publish directory. The script copies root HTML files and an explicit allowlist of assets, then copies `add-on/` recursively. Add new root assets to the script's allowlist; add-on files are copied automatically.
-- Public pages share `assets/css/style.css`, `assets/js/theme.js` and `assets/js/main.js`. The theme script runs in the document head; the main script is loaded after page content and initializes shared navigation, translations, forms, gallery interactions, cookie consent and the service worker.
-- The site language dictionaries (French, English and Dutch) live in `assets/js/main.js`. HTML uses `data-i18n`, `data-i18n-html`, `data-i18n-placeholder` and `data-i18n-aria-label` to bind text, rich text, placeholders and accessible labels to dictionary keys.
-- Shared visual tokens, including light/dark theme colors, typography, spacing and component styles, are defined in `assets/css/style.css`; dark mode is selected through `data-theme="dark"`.
-- Contact and guestbook submissions use Netlify Forms. Keep each form's `name`, `data-netlify`, honeypot, hidden `form-name` value and the matching selectors/fields expected by `assets/js/main.js` in sync.
-- `add-on/` contains the private tool landing page and three browser-only tools. Each tool has its own HTML, CSS and classic-script IIFE. `add-on/shared/script.js` must load before a tool script and exposes `window.AddonUtils`; vendored libraries expose globals such as `exifr` and `JSZip`. Keep DOM IDs synchronized between each tool's HTML and script.
-- Add-on pages are marked `noindex`; this does not authenticate or restrict access to anyone who knows a page URL. Image processing is intended to stay in the browser.
+- This is a static multi-page site deployed on Netlify. HTML, CSS and JavaScript are maintained directly; no framework or package manifest is required for the build.
+- `node scripts/build-site.js` recreates `dist/`, the Netlify publish directory. It copies root HTML, an explicit allowlist of shared assets, optional root `photos/`, add-on shared/vendor assets and tool folders through an explicit source-to-public-slug map. Add shared assets to its allowlist and update that map when adding or renaming a tool.
+- Public pages share `assets/css/style.css`, `assets/js/theme.js`, `assets/js/i18n-loader.js` and `assets/js/main.js`. The theme script and language loader run in the document head; main behavior runs after the page content.
+- There is no cookie banner or consent state. Site preferences use browser `localStorage`; photo tools process selected images locally.
+- Language dictionaries live separately in `assets/js/i18n/fr.js`, `en.js` and `nl.js`. The loader reads `eep-lang` before first paint and fetches only the active language; later language changes load their dictionary on demand. HTML uses `data-i18n`, `data-i18n-html`, `data-i18n-placeholder` and `data-i18n-aria-label`.
+- Shared light/dark theme styles and layout tokens are in `assets/css/style.css`; `assets/js/theme.js` selects `data-theme="dark"`.
+- Fonts are subsetted WOFF2 files in `assets/police/`; keep their accompanying OFL terms. Do not add font conversion or other dependencies to the Netlify build.
+- `sw.js` at the repository root is the only service worker. It caches shared assets and caches each locale after it is requested. Keep `CACHE_NAME` and versioned cached URLs in sync when assets change.
+- Contact and guestbook forms use Netlify Forms. Keep form names, `data-netlify`, honeypots, hidden `form-name` fields and selectors in `assets/js/main.js` synchronized.
+- `add-on/` contains three browser-only tools in `metadonnees-copyright/`, `filigrane-en-lot/` and `tri-de-photos/`, each with HTML, CSS and classic-script IIFEs. Load the shared script before tool scripts; it exposes `window.AddonUtils`. Vendored libraries expose globals such as `exifr` and `JSZip`. Keep DOM IDs synchronized.
+- The build maps descriptive source folders to the existing public slugs linked from the tools section in `a-propos.html`; keep those URLs stable. Tool pages retain `noindex` metadata and the `/add-on/*` `X-Robots-Tag`. The `/add-on`, `/add-on/` and `/add-on/index.html` hub routes return 404; tool back links return to `a-propos.html#outils-photo`. `noindex` is not authentication.
+- `/assets/css/*`, `/assets/js/*` and `/assets/police/*` are noindexed. Put public photographs in root `photos/`, not under `assets/`.
 
 ## Commands
 
-- Build the deployable site from the repository root: `node scripts/build-site.js`. This removes and recreates `dist/`.
-- Check JavaScript syntax for a changed file: `node --check path/to/file.js`.
-- No automated test runner, individual test command or lint command is configured in the repository.
+- Build: `node scripts/build-site.js` (recreates `dist/`).
+- Syntax-check changed JavaScript: `node --check path/to/file.js`.
+- No automated test runner or linter is configured.

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   add-on/filigrane-lot-a9m4/script.js
+   add-on/filigrane-en-lot/script.js
    Filigrane en lot : texte ou image, 9 positions, ZIP de sortie, rapport.
    Tout le traitement est côté client (canvas + JSZip).
    ========================================================================== */

@@ -26,13 +26,47 @@ for (const file of [
   'assets/css/style.css',
   'assets/img/logo.svg',
   'assets/img/logo-dark.svg',
+  'assets/img/og-cover.png',
   'assets/js/main.js',
-  'assets/js/sw.js',
+  'assets/js/i18n-loader.js',
   'assets/js/theme.js',
-  'assets/police/general.ttf',
-  'assets/police/titre.ttf',
+  'assets/js/i18n/fr.js',
+  'assets/js/i18n/en.js',
+  'assets/js/i18n/nl.js',
+  'assets/police/general.woff2',
+  'assets/police/titre.woff2',
+  'assets/police/OFL.txt',
 ]) {
   copyFile(file);
 }
 
-fs.cpSync(path.join(root, 'add-on'), path.join(output, 'add-on'), { recursive: true });
+const photos = path.join(root, 'photos');
+if (fs.existsSync(photos)) {
+  fs.cpSync(photos, path.join(output, 'photos'), { recursive: true });
+}
+
+const addonSource = path.join(root, 'add-on');
+const addonOutput = path.join(output, 'add-on');
+fs.mkdirSync(addonOutput, { recursive: true });
+
+for (const sharedDirectory of ['shared', 'vendor']) {
+  fs.cpSync(
+    path.join(addonSource, sharedDirectory),
+    path.join(addonOutput, sharedDirectory),
+    { recursive: true }
+  );
+}
+
+const addonRoutes = [
+  ['metadonnees-copyright', 'metadonnees-x7k2'],
+  ['filigrane-en-lot', 'filigrane-lot-a9m4'],
+  ['tri-de-photos', 'culling-k3m9'],
+];
+
+for (const [sourceDirectory, publicSlug] of addonRoutes) {
+  fs.cpSync(
+    path.join(addonSource, sourceDirectory),
+    path.join(addonOutput, publicSlug),
+    { recursive: true }
+  );
+}

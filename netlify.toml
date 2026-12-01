@@ -17,6 +17,24 @@
   status = 404
   force = true
 
+[[redirects]]
+  from = "/add-on"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/add-on/"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/add-on/index.html"
+  to = "/404.html"
+  status = 404
+  force = true
+
 # Enable form detection in the Netlify site settings to process the HTML forms.
 # Configure form notification emails in the Netlify dashboard.
 
@@ -34,6 +52,20 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
+  for = "/assets/css/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/assets/js/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/assets/police/*"
+  [headers.values]
     X-Robots-Tag = "noindex"
 
 [[headers]]

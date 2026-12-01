@@ -1,5 +1,5 @@
 /* ==========================================================================
-   add-on/culling-k3m9/script.js
+   add-on/tri-de-photos/script.js
    Outil de culling (tri des photos) : parcours rapide des photos d’une séance,
    marquage garder / supprimer au clavier, export d’un script de déplacement.
    Tout le traitement est côté client. Optimisé pour plusieurs milliers de
