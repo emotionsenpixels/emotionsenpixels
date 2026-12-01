@@ -36,11 +36,6 @@
   --radius-pill: 999px;
   --radius-circle: 50%;
   --transition: 180ms ease;
-  --cursor-default: url("/assets/cursor/ALEXalesha%20Gradient%20Light%20Pointer.cur") 2 2, auto;
-  --cursor-link: url("/assets/cursor/ALEXalesha%20Gradient%20Light%20Link.cur") 13 2, pointer;
-  --cursor-text: url("/assets/cursor/ALEXalesha%20Gradient%20Light%20Text.cur") 16 16, text;
-  --cursor-unavailable: url("/assets/cursor/ALEXalesha%20Gradient%20Light%20Unavailable.cur") 16 16, not-allowed;
-  --cursor-precision: url("/assets/cursor/ALEXalesha%20Gradient%20Light%20Precision.cur") 16 16, crosshair;
   --space-2x: clamp(16px, 3vw, 28px);
   --space-3x: clamp(24px, 5vw, 48px);
   --space-4x: clamp(36px, 7vw, 72px);
@@ -72,7 +67,6 @@ html {
   scroll-behavior: smooth;
   background: var(--bg);
   font-size: 16px;
-  cursor: var(--cursor-default);
 }
 
 body {
@@ -87,7 +81,6 @@ body {
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  cursor: var(--cursor-default);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -106,9 +99,6 @@ svg { display: block; }
 a { color: inherit; text-decoration: none; }
 a:hover { color: var(--accent-hover); }
 button, input, select, textarea { font: inherit; }
-a, button, input[type="button"], input[type="submit"], input[type="reset"], input[type="file"], input[type="checkbox"], input[type="radio"], input[type="range"], select, label[for], summary { cursor: var(--cursor-link); }
-input[type="text"], input[type="email"], input[type="password"], input[type="search"], input[type="url"], input[type="tel"], input[type="number"], textarea { cursor: var(--cursor-text); }
-button:disabled, input:disabled, select:disabled, textarea:disabled { cursor: var(--cursor-unavailable); }
 ul { margin: 0; padding: 0; list-style: none; }
 p { margin: 0 0 1rem; color: var(--fg-soft); }
 strong, b { color: var(--fg); }
@@ -381,7 +371,7 @@ h4 { font-size: 1rem; }
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
-.btn:disabled { cursor: var(--cursor-unavailable); opacity: 0.55; }
+.btn:disabled { opacity: 0.55; }
 .btn-primary { border-color: var(--fg); background: var(--fg); color: var(--bg); }
 .btn-primary:hover { border-color: var(--accent-hover); background: var(--accent-hover); color: var(--bg); }
 .btn-ghost { background: transparent; }
@@ -444,7 +434,6 @@ h4 { font-size: 1rem; }
 .card h2:last-child, .card h3:last-child, .card p:last-child { margin-bottom: 0; }
 .card-title { font-size: 1.25rem; }
 .card-title--sm { margin-bottom: 0.65rem; font-size: 1.25rem; }
-.card--cta-spaced { margin-top: 1.6rem; }
 
 .photo-placeholder {
   position: relative;
@@ -501,7 +490,7 @@ h4 { font-size: 1rem; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(0.75rem, 2vw, 1.5rem);
 }
-.carousel-slide { position: relative; min-width: 0; cursor: var(--cursor-precision); }
+.carousel-slide { position: relative; min-width: 0; }
 .carousel-slide .photo-placeholder { transition: background var(--transition); }
 .carousel-slide:hover .photo-placeholder { background: var(--surface-soft); }
 .gallery-caption {
@@ -582,7 +571,6 @@ h4 { font-size: 1rem; }
   border-radius: var(--radius-md);
   background: transparent;
   color: var(--fg);
-  cursor: var(--cursor-link);
   text-align: left;
   transition: background var(--transition), border-color var(--transition), color var(--transition);
 }

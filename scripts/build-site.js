@@ -31,11 +31,6 @@ for (const file of [
   'assets/js/theme.js',
   'assets/police/general.ttf',
   'assets/police/titre.ttf',
-  'assets/cursor/ALEXalesha Gradient Light Link.cur',
-  'assets/cursor/ALEXalesha Gradient Light Pointer.cur',
-  'assets/cursor/ALEXalesha Gradient Light Precision.cur',
-  'assets/cursor/ALEXalesha Gradient Light Text.cur',
-  'assets/cursor/ALEXalesha Gradient Light Unavailable.cur'
 ]) {
   copyFile(file);
 }

@@ -36,6 +36,16 @@
     Cache-Control = "public, max-age=3600, must-revalidate"
     X-Robots-Tag = "noindex"
 
+[[headers]]
+  for = "/add-on/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/add-on"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
 # HTML pages - shorter cache for updates
 [[headers]]
   for = "/*.html"

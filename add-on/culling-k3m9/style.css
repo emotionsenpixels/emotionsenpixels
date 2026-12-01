@@ -180,7 +180,6 @@
   min-height: 42px;
   padding: 0.45rem 0.3rem;
   border-bottom: 1px solid var(--border-soft);
-  cursor: var(--cursor-link);
 }
 .culling-file-item:hover { background: var(--surface-soft); }
 .culling-file-name { font-size: 0.83rem; }
@@ -303,7 +302,6 @@
   background:
     radial-gradient(circle at 1px 1px, var(--border-soft) 1px, transparent 0) 0 0 / 18px 18px,
     var(--surface-dark);
-  cursor: var(--cursor-link);
 }
 #cu-img {
   display: block;
@@ -433,7 +431,7 @@
 
 #cu-fullscreen { position: fixed; z-index: 9999; inset: 0; background: #11151a; color: #fff; }
 #cu-fs-bg { position: absolute; inset: 0; background: rgba(10, 13, 17, 0.97); }
-#cu-fs-wrap { position: absolute; inset: 0; overflow: hidden; cursor: var(--cursor-default); }
+#cu-fs-wrap { position: absolute; inset: 0; overflow: hidden; }
 #cu-fs-img {
   position: absolute;
   inset: 0;

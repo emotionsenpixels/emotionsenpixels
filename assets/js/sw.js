@@ -1,19 +1,14 @@
 // Cache the site shell and local typography for offline page loads.
-const CACHE_NAME = 'eep-v44';
+const CACHE_NAME = 'eep-v45';
 const CRITICAL_ASSETS = [
   '/index.html',
   '/assets/img/logo.svg',
   '/assets/img/logo-dark.svg',
-  '/assets/css/style.css?v=43',
+  '/assets/css/style.css?v=45',
   '/assets/js/main.js?v=2',
   '/assets/js/theme.js?v=8',
   '/assets/police/general.ttf',
   '/assets/police/titre.ttf',
-  '/assets/cursor/ALEXalesha%20Gradient%20Light%20Pointer.cur',
-  '/assets/cursor/ALEXalesha%20Gradient%20Light%20Link.cur',
-  '/assets/cursor/ALEXalesha%20Gradient%20Light%20Text.cur',
-  '/assets/cursor/ALEXalesha%20Gradient%20Light%20Unavailable.cur',
-  '/assets/cursor/ALEXalesha%20Gradient%20Light%20Precision.cur'
 ];
 
 self.addEventListener('install', (event) => {
