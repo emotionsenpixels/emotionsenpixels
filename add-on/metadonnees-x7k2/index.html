@@ -37,81 +37,112 @@
 </header>
 
 <main id="main">
-  <div class="addon-wrap">
-    <a href="../index.html" class="btn btn-ghost" style="margin-bottom: 1.5rem;">← Retour aux outils</a>
+  <div class="addon-wrap addon-tool-page">
+    <a href="../index.html" class="culling-back-link addon-back-link">← Tous les outils</a>
 
-    <p class="addon-eyebrow">Outil 1 · Lecteur de métadonnées</p>
-    <h1 class="addon-title">Métadonnées &amp; copyright</h1>
-    <p class="addon-lead">
-      Importez une photo pour lire ses données EXIF, IPTC, XMP et GPS.
-      Modifiez le copyright, supprimez les données de localisation et exportez
-      un JPEG <strong>sans recompression</strong>. Tout se fait localement dans votre navigateur.
-    </p>
+    <header class="culling-hero addon-hero">
+      <p class="addon-eyebrow">Outil 01 <span aria-hidden="true">/</span> Lecture et protection</p>
+      <h1 class="addon-title">Les détails<br>qui comptent.</h1>
+      <p class="addon-lead">
+        Consultez les données de vos photos, gérez leur copyright et retirez les coordonnées GPS.
+        Vos fichiers restent sur votre ordinateur ; l’export JPEG conserve l’image sans recompression.
+      </p>
+      <span class="culling-private-note addon-private-note"><span aria-hidden="true">●</span> Traitement 100 % local</span>
+    </header>
 
-    <div class="field" style="margin-bottom: 1rem;">
-      <label for="meta-file">Sélectionner une photo</label>
-      <input type="file" id="meta-file" accept="image/*" class="addon-file-input">
-      <p class="form-note" id="meta-file-note">JPG, PNG, WEBP, TIFF, HEIC, RAW (NEF, aperçu intégré uniquement)</p>
-    </div>
+    <section class="card metadata-upload" aria-labelledby="meta-upload-title">
+      <div class="culling-section-heading addon-section-heading">
+        <span class="culling-step addon-step">01</span>
+        <div>
+          <h2 id="meta-upload-title">Choisissez une photo</h2>
+          <p>EXIF, IPTC, XMP et données GPS sont lus dans votre navigateur.</p>
+        </div>
+      </div>
+      <div class="culling-upload-controls addon-upload-controls">
+        <div class="field">
+          <label for="meta-file">Sélectionner une photo</label>
+          <input type="file" id="meta-file" accept="image/*" class="addon-file-input">
+          <p class="form-note" id="meta-file-note">JPG, PNG, WEBP, TIFF, HEIC, RAW (aperçu intégré si disponible)</p>
+        </div>
+        <button type="button" class="addon-dropzone" id="meta-dropzone">
+          <span class="culling-upload-icon addon-dropzone-icon" aria-hidden="true">＋</span>
+          <span class="culling-drop-title addon-drop-title">Déposez votre photo ici</span>
+          <span class="culling-drop-note addon-drop-note">ou cliquez pour parcourir vos fichiers</span>
+        </button>
+      </div>
+    </section>
 
-    <div class="addon-dropzone" id="meta-dropzone">
-      <p>Déposez une photo ici ou cliquez sur « Sélectionner une photo »</p>
-    </div>
+    <div id="meta-status" class="addon-status addon-hidden metadata-status" role="status" aria-live="polite"></div>
 
-    <div id="meta-preview-wrapper" class="addon-hidden" style="text-align: center; margin: 1.5rem 0;">
-      <img id="meta-preview" class="addon-preview" alt="Aperçu de la photo">
-      <p id="meta-caption" style="color: var(--fg-soft); font-size: 0.85rem; margin-top: 0.5rem;"></p>
-    </div>
+    <section id="meta-preview-wrapper" class="card metadata-preview-card addon-hidden" aria-label="Aperçu de la photo">
+      <div class="metadata-preview-stage">
+        <img id="meta-preview" class="addon-preview" alt="Aperçu de la photo">
+      </div>
+      <p id="meta-caption" class="metadata-caption"></p>
+    </section>
 
-    <div id="meta-status" class="addon-status addon-hidden"></div>
+    <section id="meta-metadata" class="card metadata-data addon-hidden" aria-labelledby="meta-data-title">
+      <div class="metadata-section-heading">
+        <div>
+          <p class="addon-eyebrow">02 <span aria-hidden="true">/</span> Lecture de l’image</p>
+          <h2 id="meta-data-title">Métadonnées trouvées</h2>
+        </div>
+        <span class="metadata-local-label">Données locales</span>
+      </div>
+      <div class="metadata-groups">
+        <div class="addon-meta-group">
+          <button type="button" class="addon-meta-group-header" onclick="metaToggleGroup(this)" aria-expanded="false">EXIF</button>
+          <div class="addon-meta-group-body" id="meta-group-exif"></div>
+        </div>
+        <div class="addon-meta-group">
+          <button type="button" class="addon-meta-group-header" onclick="metaToggleGroup(this)" aria-expanded="false">IPTC</button>
+          <div class="addon-meta-group-body" id="meta-group-iptc"></div>
+        </div>
+        <div class="addon-meta-group">
+          <button type="button" class="addon-meta-group-header" onclick="metaToggleGroup(this)" aria-expanded="false">XMP</button>
+          <div class="addon-meta-group-body" id="meta-group-xmp"></div>
+        </div>
+        <div class="addon-meta-group">
+          <button type="button" class="addon-meta-group-header" onclick="metaToggleGroup(this)" aria-expanded="false">GPS</button>
+          <div class="addon-meta-group-body" id="meta-group-gps"></div>
+        </div>
+      </div>
+    </section>
 
-    <div id="meta-metadata" class="addon-hidden">
-      <div class="addon-meta-group">
-        <div class="addon-meta-group-header" onclick="metaToggleGroup(this)">EXIF ▾</div>
-        <div class="addon-meta-group-body" id="meta-group-exif"></div>
+    <section id="meta-copyright" class="card metadata-copyright addon-hidden" aria-labelledby="meta-copyright-title">
+      <div class="metadata-section-heading">
+        <div>
+          <p class="addon-eyebrow">03 <span aria-hidden="true">/</span> Protection</p>
+          <h2 id="meta-copyright-title">Copyright et confidentialité</h2>
+          <p>Préparez les informations qui seront inscrites dans le fichier JPEG exporté.</p>
+        </div>
       </div>
-      <div class="addon-meta-group">
-        <div class="addon-meta-group-header" onclick="metaToggleGroup(this)">IPTC ▾</div>
-        <div class="addon-meta-group-body" id="meta-group-iptc"></div>
-      </div>
-      <div class="addon-meta-group">
-        <div class="addon-meta-group-header" onclick="metaToggleGroup(this)">XMP ▾</div>
-        <div class="addon-meta-group-body" id="meta-group-xmp"></div>
-      </div>
-      <div class="addon-meta-group">
-        <div class="addon-meta-group-header" onclick="metaToggleGroup(this)">GPS ▾</div>
-        <div class="addon-meta-group-body" id="meta-group-gps"></div>
-      </div>
-    </div>
-
-    <div id="meta-copyright" class="card addon-hidden">
-      <p class="addon-eyebrow">Copyright</p>
-      <h2 style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; color: var(--fg); margin: 0 0 1rem 0;">Écrire le copyright dans l’image</h2>
-      <div class="field">
-        <label for="meta-author">Auteur</label>
-        <input type="text" id="meta-author" placeholder="Emotions en pixels" value="Emotions en pixels">
-      </div>
-      <div class="field">
-        <label for="meta-rights">Mention de copyright</label>
-        <input type="text" id="meta-rights" placeholder="© 2026 Emotions en pixels | Tous droits réservés">
-      </div>
-      <div class="field">
-        <label for="meta-url">URL (site web)</label>
-        <input type="url" id="meta-url" placeholder="https://emotionsenpixels.netlify.app">
-      </div>
-      <div class="field">
-        <label for="meta-contact">Contact</label>
-        <input type="text" id="meta-contact" placeholder="emotions.en.pixels@gmail.com">
+      <div class="metadata-form-grid">
+        <div class="field">
+          <label for="meta-author">Auteur</label>
+          <input type="text" id="meta-author" placeholder="Emotions en pixels" value="Emotions en pixels">
+        </div>
+        <div class="field">
+          <label for="meta-rights">Mention de copyright</label>
+          <input type="text" id="meta-rights" placeholder="© 2026 Emotions en pixels | Tous droits réservés">
+        </div>
+        <div class="field">
+          <label for="meta-url">URL du site</label>
+          <input type="url" id="meta-url" placeholder="https://emotionsenpixels.netlify.app">
+        </div>
+        <div class="field">
+          <label for="meta-contact">Contact</label>
+          <input type="text" id="meta-contact" placeholder="emotions.en.pixels@gmail.com">
+        </div>
       </div>
       <p class="form-note" id="meta-localstorage-note">Ces valeurs sont mémorisées dans votre navigateur (localStorage).</p>
-
-      <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem; flex-wrap: wrap;">
+      <div class="metadata-actions">
         <button type="button" id="meta-remove-gps" class="btn btn-ghost">Supprimer les données GPS</button>
-        <button type="button" id="meta-export" class="btn btn-primary">Exporter JPEG</button>
+        <button type="button" id="meta-export" class="btn btn-primary">Exporter le JPEG</button>
       </div>
-    </div>
+    </section>
 
-    <div id="meta-error" class="addon-status addon-hidden" style="margin-top: 1rem;"></div>
+    <div id="meta-error" class="addon-status addon-hidden metadata-error" role="status" aria-live="polite"></div>
   </div>
 </main>
 

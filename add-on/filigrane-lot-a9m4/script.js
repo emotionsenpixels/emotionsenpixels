@@ -17,6 +17,8 @@
   var fileCountEl = document.getElementById('wm-file-count');
   var fileItemsEl = document.getElementById('wm-file-items');
   var clearFilesBtn = document.getElementById('wm-clear-files');
+  var metadataOptions = document.getElementById('wm-metadata-opt');
+  var exportOptions = document.getElementById('wm-export-opt');
 
   var statusEl = document.getElementById('wm-status');
   var progressEl = document.getElementById('wm-progress');
@@ -55,6 +57,11 @@
   var qualityInput = document.getElementById('wm-quality');
   var qualityVal = document.getElementById('wm-quality-val');
   var suffixInput = document.getElementById('wm-suffix');
+  var sizeValue = document.getElementById('wm-size-val');
+  var opacityValue = document.getElementById('wm-opacity-val');
+  var logoSizeValue = document.getElementById('wm-logo-size-val');
+  var logoOpacityValue = document.getElementById('wm-logo-opacity-val');
+  var rotationValue = document.getElementById('wm-rotation-val');
 
   var processBtn = document.getElementById('wm-process');
   var downloadReportBtn = document.getElementById('wm-download-report');
@@ -129,15 +136,23 @@
      logoSizeInput, logoOpacityInput, rotationInput, tileCheckbox, marginInput].forEach(function (el) {
       el.addEventListener('input', drawPreview);
     });
+    [sizeInput, opacityInput, logoSizeInput, logoOpacityInput, rotationInput].forEach(function (el) {
+      el.addEventListener('input', updateRangeLabels);
+    });
     qualityInput.addEventListener('input', function () {
       qualityVal.textContent = qualityInput.value + '%';
     });
+    updateRangeLabels();
 
     // Position 9 positions
     positionBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        positionBtns.forEach(function (b) { b.classList.remove('is-active'); });
+      positionBtns.forEach(function (b) {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-pressed', 'false');
+      });
         btn.classList.add('is-active');
+      btn.setAttribute('aria-pressed', 'true');
         currentPos = btn.dataset.pos;
         drawPreview();
       });
@@ -245,11 +260,23 @@
     if (files.length === 0) {
       fileListEl.classList.add('addon-hidden');
       previewCard.classList.add('addon-hidden');
+      metadataOptions.classList.add('addon-hidden');
+      exportOptions.classList.add('addon-hidden');
       processBtn.disabled = true;
     } else {
       fileListEl.classList.remove('addon-hidden');
+      metadataOptions.classList.remove('addon-hidden');
+      exportOptions.classList.remove('addon-hidden');
       processBtn.disabled = false;
     }
+  }
+
+  function updateRangeLabels() {
+    sizeValue.textContent = sizeInput.value + ' %';
+    opacityValue.textContent = opacityInput.value + ' %';
+    logoSizeValue.textContent = logoSizeInput.value + ' %';
+    logoOpacityValue.textContent = logoOpacityInput.value + ' %';
+    rotationValue.textContent = rotationInput.value + '°';
   }
 
   // ── Aperçu du filigrane ───────────────────────────────────────────────

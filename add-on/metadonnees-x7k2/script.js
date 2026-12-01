@@ -38,6 +38,7 @@
   var currentFile = null;
   var currentArrayBuffer = null;
   var currentExifData = null;
+  var currentPreviewUrl = null;
   var gpsRemoved = false;
 
   // ── Initialisation ────────────────────────────────────────────────────
@@ -120,17 +121,13 @@
     resetUI();
 
     utils.showStatus(statusEl, 'Lecture du fichier…', 'ok');
-
-    var metaDataURL = '';
+    currentPreviewUrl = URL.createObjectURL(file);
 
     utils.readArrayBuffer(file).then(function (buffer) {
       currentArrayBuffer = buffer;
-      return utils.readDataURL(file);
-    }).then(function (dataURL) {
-      metaDataURL = dataURL;
-      return utils.loadImage(dataURL);
+      return utils.loadImage(currentPreviewUrl);
     }).then(function (img) {
-      previewImg.src = metaDataURL;
+      previewImg.src = currentPreviewUrl;
       previewImg.alt = 'Aperçu : ' + currentFile.name;
       previewWrapper.classList.remove('addon-hidden');
       previewImg.classList.add('is-visible');
@@ -155,6 +152,10 @@
   }
 
   function resetUI() {
+    if (currentPreviewUrl) {
+      URL.revokeObjectURL(currentPreviewUrl);
+      currentPreviewUrl = null;
+    }
     previewWrapper.classList.add('addon-hidden');
     previewImg.classList.remove('is-visible');
     caption.textContent = '';
@@ -167,6 +168,8 @@
     [groupExif, groupIptc, groupXmp, groupGps].forEach(function (group) {
       group.parentElement.style.display = '';
     });
+    removeGpsBtn.disabled = false;
+    removeGpsBtn.textContent = 'Supprimer les données GPS';
     utils.hideStatus(statusEl);
     utils.hideStatus(errorEl);
   }
@@ -277,6 +280,7 @@
     var body = header.nextElementSibling;
     body.classList.toggle('is-open');
     header.classList.toggle('is-open');
+    header.setAttribute('aria-expanded', String(header.classList.contains('is-open')));
   };
 
   // ── Suppression GPS ───────────────────────────────────────────────────
@@ -310,7 +314,7 @@
       errorEl.classList.remove('addon-hidden');
     } finally {
       exportBtn.disabled = false;
-      exportBtn.textContent = 'Exporter JPEG';
+      exportBtn.textContent = 'Exporter le JPEG';
     }
   }
 
@@ -539,6 +543,10 @@
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
   }
+
+  window.addEventListener('beforeunload', function () {
+    if (currentPreviewUrl) URL.revokeObjectURL(currentPreviewUrl);
+  });
 
   // ── Démarrage ─────────────────────────────────────────────────────────
   init();

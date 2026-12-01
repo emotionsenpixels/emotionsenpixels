@@ -36,62 +36,49 @@
 </header>
 
 <main id="main">
-  <div class="addon-wrap">
-    <p class="addon-eyebrow">Outils privés</p>
-    <h1 class="addon-title">Boîte à outils du photographe</h1>
-    <p class="addon-lead">
-      Outils réservés au photographe pour gérer les métadonnées, les filigranes et le tri des photos.
-      <strong>Accès par URL directe uniquement.</strong> Aucun lien public, pas d’indexation.
-      Tout le traitement se fait <strong>localement dans votre navigateur</strong>. Aucune image n’est envoyée sur un serveur.
-    </p>
-
-    <div class="grid grid-2 grid--gap-lg" style="margin-bottom: 3rem;">
-      <article class="card">
-        <div>
-          <h3 class="card-title--sm">Lecteur de métadonnées + copyright</h3>
-          <p class="text-none" style="color: var(--fg-soft); font-size: 0.9rem;">
-            Lisez les données EXIF, IPTC, XMP et GPS de vos photos. Ajoutez ou modifiez le copyright,
-            supprimez les données GPS et exportez un JPEG sans recompression.
-          </p>
-        </div>
-        <a href="metadonnees-x7k2/index.html" class="btn btn-primary">Ouvrir l’outil</a>
-      </article>
-
-      <article class="card">
-        <div>
-          <h3 class="card-title--sm">Filigrane en lot</h3>
-          <p class="text-none" style="color: var(--fg-soft); font-size: 0.9rem;">
-            Appliquez un filigrane (texte ou image) sur des centaines de photos à la fois.
-            Aperçu en direct, grille de 9 positions, téléchargement ZIP et rapport final.
-          </p>
-        </div>
-        <a href="filigrane-lot-a9m4/index.html" class="btn btn-primary">Ouvrir l’outil</a>
-      </article>
-
-      <article class="card">
-        <div>
-          <h3 class="card-title--sm">Culling (tri des photos)</h3>
-          <p class="text-none" style="color: var(--fg-soft); font-size: 0.9rem;">
-            Parcourez des centaines (voire des milliers) de photos après une séance.
-            Marquez « garder » ou « supprimer » au clavier, puis exportez un script
-            qui déplace les rejetés dans un dossier dédié.
-          </p>
-        </div>
-        <a href="culling-k3m9/index.html" class="btn btn-primary">Ouvrir l’outil</a>
-      </article>
-    </div>
-
-    <div class="card">
-      <p class="addon-eyebrow" style="margin-top: 0;">À propos</p>
-      <p style="color: var(--fg-soft); font-size: 0.9rem;">
-        Ces outils sont <strong>cachés par conception</strong> : aucune page du site public n’y fait référence,
-        les balises <code>noindex, nofollow</code> sont présentes et <code>robots.txt</code> interdit l’accès aux robots.
-        Ils ne remplacent pas une authentification réelle : toute personne connaissant l’URL peut y accéder.
+  <div class="addon-wrap addon-hub">
+    <header class="culling-hero addon-hero">
+      <p class="addon-eyebrow">Espace privé <span aria-hidden="true">/</span> Outils photo</p>
+      <h1 class="addon-title">La boîte à outils<br>du photographe.</h1>
+      <p class="addon-lead">
+        Des outils simples pour protéger, préparer et trier vos images.
+        Ils fonctionnent dans votre navigateur : vos photos ne sont jamais envoyées sur un serveur.
       </p>
-      <p style="color: var(--fg-soft); font-size: 0.9rem; margin-top: 1rem;">
-        Pour toute question : <a href="mailto:emotions.en.pixels@gmail.com" style="color: var(--accent);">emotions.en.pixels@gmail.com</a>
+      <span class="culling-private-note addon-private-note"><span aria-hidden="true">●</span> Traitement 100 % local</span>
+    </header>
+
+    <section class="addon-tool-grid" aria-label="Outils disponibles">
+      <article class="card addon-tool-card">
+        <div class="addon-tool-number">01 <span>Protection</span></div>
+        <h2>Métadonnées &amp; copyright</h2>
+        <p>Consultez les données EXIF, IPTC, XMP et GPS. Gérez le copyright ou retirez la localisation avant l’export JPEG.</p>
+        <a href="metadonnees-x7k2/index.html" class="btn btn-primary">Lire les métadonnées <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card addon-tool-card">
+        <div class="addon-tool-number">02 <span>Signature</span></div>
+        <h2>Filigrane en lot</h2>
+        <p>Ajoutez votre texte ou logo à une série de photos, ajustez son apparence et récupérez les fichiers en ZIP.</p>
+        <a href="filigrane-lot-a9m4/index.html" class="btn btn-primary">Créer un filigrane <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card addon-tool-card">
+        <div class="addon-tool-number">03 <span>Sélection</span></div>
+        <h2>Tri rapide des photos</h2>
+        <p>Parcourez une séance, marquez les images à garder ou supprimer et préparez la liste ou le script de déplacement.</p>
+        <a href="culling-k3m9/index.html" class="btn btn-primary">Trier une séance <span aria-hidden="true">→</span></a>
+      </article>
+    </section>
+
+    <aside class="card addon-hub-note">
+      <p class="addon-eyebrow">À savoir <span aria-hidden="true">/</span> Confidentialité</p>
+      <p>
+        L’accès se fait par URL directe : ces outils ne sont pas liés depuis le site public. Les pages sont déclarées
+        <code>noindex, nofollow</code> et leur exploration est bloquée dans <code>robots.txt</code>. Cela ne remplace pas
+        une authentification : toute personne connaissant l’adresse peut y accéder.
       </p>
-    </div>
+      <a href="mailto:emotions.en.pixels@gmail.com">Une question ? Écrivez-nous <span aria-hidden="true">→</span></a>
+    </aside>
   </div>
 </main>
 

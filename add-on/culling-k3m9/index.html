@@ -38,75 +38,130 @@
 
 <main id="main">
   <div class="addon-wrap">
-    <a href="../index.html" class="btn btn-ghost" style="margin-bottom: 1.5rem;">← Retour aux outils</a>
+    <a href="../index.html" class="culling-back-link">← Tous les outils</a>
 
-    <p class="addon-eyebrow">Outil 3 · Culling (tri des photos)</p>
-    <h1 class="addon-title">Culling, tri rapide</h1>
-    <p class="addon-lead">
-      Parcourez des centaines (voire des milliers) de photos après une séance.
-      Marquez « garder » ou « supprimer » au clavier, puis exportez un script
-      qui déplace les rejetés dans un dossier dédié. Tout le traitement est
-      <strong>local dans votre navigateur</strong>. Aucune image n’est envoyée sur un serveur.
-    </p>
+    <header class="culling-hero">
+      <p class="addon-eyebrow">Outil 03 <span aria-hidden="true">/</span> Sélection photo</p>
+      <h1 class="addon-title">Le bon œil,<br>sans perdre de temps.</h1>
+      <p class="addon-lead">
+        Faites défiler votre séance, gardez vos images préférées et marquez les autres.
+        Vos photos restent sur votre ordinateur ; rien n’est envoyé en ligne.
+      </p>
+      <span class="culling-private-note"><span aria-hidden="true">●</span> Traitement 100 % local</span>
+    </header>
 
-    <div class="field" style="margin-bottom: 1rem;">
-      <label for="cu-files">Sélectionner les photos de la séance</label>
-      <input type="file" id="cu-files" accept="image/*" multiple class="addon-file-input">
-      <p class="form-note" id="cu-file-note">NEF, JPG, PNG · glissez-déposez un dossier ou sélectionnez plusieurs fichiers à la fois</p>
-    </div>
+    <section class="culling-upload card" aria-labelledby="cu-upload-title">
+      <div class="culling-section-heading">
+        <span class="culling-step">01</span>
+        <div>
+          <h2 id="cu-upload-title">Commencez par vos photos</h2>
+          <p>Ajoutez des images ou des fichiers RAW, en une ou plusieurs fois.</p>
+        </div>
+      </div>
+      <div class="culling-upload-controls">
+        <div class="field">
+          <label for="cu-files">Choisir les photos</label>
+          <input type="file" id="cu-files" accept="image/*" multiple class="addon-file-input">
+          <p class="form-note" id="cu-file-note">JPG, PNG, WEBP et RAW (NEF, CR2, ARW, DNG…)</p>
+        </div>
+        <button type="button" class="addon-dropzone" id="cu-dropzone">
+          <span class="culling-upload-icon" aria-hidden="true">＋</span>
+          <span class="culling-drop-title">Glissez-déposez vos photos ici</span>
+          <span class="culling-drop-note">ou cliquez pour parcourir vos fichiers</span>
+        </button>
+      </div>
+    </section>
 
-    <div class="addon-dropzone" id="cu-dropzone">
-      <p>Déposez vos photos ici ou cliquez sur « Sélectionner les photos de la séance »</p>
-    </div>
-
-    <div id="cu-file-list" class="addon-file-list addon-hidden">
+    <div id="cu-file-list" class="culling-file-panel card addon-hidden">
       <div class="addon-file-list-header">
-        <strong>Photos importées</strong>
-        <span id="cu-file-count">0</span>
+        <div>
+          <strong>Photos ajoutées</strong>
+          <span class="culling-subtle">Votre sélection pour cette séance</span>
+        </div>
+        <span id="cu-file-count" class="culling-count">0</span>
       </div>
-      <div id="cu-file-items"></div>
-      <button type="button" id="cu-clear-files" class="btn btn-ghost" style="margin-top: 0.75rem;">Vider la liste</button>
+      <div id="cu-file-items" class="culling-file-items"></div>
+      <button type="button" id="cu-clear-files" class="btn btn-ghost culling-clear">Vider la sélection</button>
     </div>
 
-    <div id="cu-strip-wrap" class="addon-hidden" style="margin-top: 1rem; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); overflow: hidden;">
-      <div id="cu-strip" class="culling-thumbnail-strip"></div>
-    </div>
-
-    <div id="cu-preview" class="card addon-hidden" style="margin-top: 1.5rem; position: relative;">
-      <div style="display: flex; gap: 1rem; align-items: flex-start;">
-        <div style="flex: 1; position: relative;">
-          <p class="addon-eyebrow" style="margin-top: 0;">Aperçu : <span id="cu-current-name">Aucun fichier</span></p>
-          <div id="cu-stage" style="width: 100%; max-height: 60vh; background: var(--surface-dark); border: 1px solid var(--border); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative;">
-            <img id="cu-img" style="max-width: 100%; max-height: 100%; display: block; margin: auto;">
-            <div id="cu-loading" style="position: absolute; color: var(--fg-soft); font-size: 0.9rem;">Chargement…</div>
-          </div>
-          <p id="cu-current-info" style="color: var(--fg-soft); font-size: 0.85rem; text-align: center; margin-top: 0.5rem;"></p>
+    <section id="cu-review" class="culling-review" aria-label="Zone de tri des photos">
+      <div class="culling-review-heading">
+        <div>
+          <p class="addon-eyebrow">02 <span aria-hidden="true">/</span> Votre sélection</p>
+          <h2>Parcourez et décidez</h2>
         </div>
-        <div style="flex: 0 0 280px;">
-          <p class="addon-eyebrow">Navigation clavier</p>
-          <div class="field">
-            <label>Touche « garder »</label>
-            <input type="text" id="cu-key-keep" value="1" style="width: 60px;" maxlength="1">
-            <p class="form-note">ex: 1 ou Numpad1</p>
-          </div>
-          <div class="field">
-            <label>Touche « supprimer »</label>
-            <input type="text" id="cu-key-reject" value="2" style="width: 60px;" maxlength="1">
-            <p class="form-note">ex: 2 ou Numpad2</p>
-          </div>
-          <div class="field">
-            <label>Touche « précédent »</label>
-            <input type="text" id="cu-key-prev" value="ArrowLeft" style="width: 100px;">
-          </div>
-          <div class="field">
-            <label>Touche « suivant »</label>
-            <input type="text" id="cu-key-next" value="ArrowRight" style="width: 100px;">
-          </div>
-          <p class="addon-hint" style="margin-top: 1rem;">Les flèches gauche/droite et la molette souris changent de photo.</p>
-          <p class="addon-hint" style="margin-top: 0.25rem;">Cliquez sur l'image pour l'agrandir en plein écran.</p>
+        <div id="cu-stats" class="culling-stats">
+          <strong id="cu-stats-text">0 / 0 traitées · 0 garder · 0 supprimer</strong>
         </div>
       </div>
-    </div>
+
+      <div id="cu-progress" class="addon-progress culling-progress addon-hidden" role="presentation">
+        <div class="addon-progress-bar" id="cu-progress-bar" style="width: 0%;"></div>
+      </div>
+
+      <div id="cu-strip-wrap" class="culling-strip-wrap addon-hidden">
+        <div id="cu-strip" class="culling-thumbnail-strip" aria-label="Vignettes des photos"></div>
+      </div>
+
+      <div id="cu-preview" class="card culling-preview addon-hidden">
+        <div class="culling-workspace">
+          <div class="culling-viewer">
+            <div class="culling-viewer-heading">
+              <span class="culling-viewer-label">À l’écran</span>
+              <span id="cu-current-name">Aucun fichier</span>
+            </div>
+            <div id="cu-stage">
+              <img id="cu-img" alt="Aperçu de la photo sélectionnée">
+              <div id="cu-loading">Chargement…</div>
+            </div>
+            <p id="cu-current-info"></p>
+          </div>
+
+          <aside id="cu-actions" class="culling-controls addon-hidden" aria-label="Commandes de tri">
+            <p class="culling-control-title">Votre décision</p>
+            <div class="culling-decision-buttons">
+              <button type="button" id="cu-keep" class="btn btn-primary">Garder (1)</button>
+              <button type="button" id="cu-reject" class="btn btn-ghost">Supprimer (2)</button>
+            </div>
+            <div class="culling-navigation-buttons">
+              <button type="button" id="cu-prev" class="btn btn-ghost">← Précédent</button>
+              <button type="button" id="cu-next" class="btn btn-ghost">Suivant →</button>
+            </div>
+            <button type="button" id="cu-fullscreen-btn" class="btn btn-ghost culling-fullscreen-button">⛶ Agrandir l’aperçu</button>
+
+            <div class="culling-shortcut-guide">
+              <span class="culling-shortcut"><kbd>1</kbd> Garder</span>
+              <span class="culling-shortcut"><kbd>2</kbd> Supprimer</span>
+              <span class="culling-shortcut"><kbd>←</kbd><kbd>→</kbd> Parcourir</span>
+            </div>
+            <p class="addon-hint">Cliquez sur la photo pour l’ouvrir en plein écran. La molette permet aussi de parcourir les images.</p>
+
+            <details class="culling-shortcut-settings">
+              <summary>Personnaliser les raccourcis</summary>
+              <div class="culling-key-fields">
+                <div class="field">
+                  <label for="cu-key-keep">Touche « garder »</label>
+                  <input type="text" id="cu-key-keep" value="1" maxlength="1">
+                </div>
+                <div class="field">
+                  <label for="cu-key-reject">Touche « supprimer »</label>
+                  <input type="text" id="cu-key-reject" value="2" maxlength="1">
+                </div>
+                <div class="field">
+                  <label for="cu-key-prev">Touche « précédent »</label>
+                  <input type="text" id="cu-key-prev" value="ArrowLeft">
+                </div>
+                <div class="field">
+                  <label for="cu-key-next">Touche « suivant »</label>
+                  <input type="text" id="cu-key-next" value="ArrowRight">
+                </div>
+              </div>
+              <p class="form-note">Les flèches et les touches du pavé numérique restent disponibles.</p>
+            </details>
+          </aside>
+        </div>
+      </div>
+    </section>
 
     <div id="cu-fullscreen" class="addon-hidden">
       <div id="cu-fs-bg"></div>
@@ -114,38 +169,29 @@
         <img id="cu-fs-img" src="" alt="Aperçu plein écran">
         <div id="cu-fs-info">
           <span id="cu-fs-name">Aucun fichier</span>
-          <span id="cu-fs-counter" style="margin-left: 0.5rem; opacity: 0.7;">0 / 0</span>
+          <span id="cu-fs-counter">0 / 0</span>
         </div>
         <div id="cu-fs-actions">
           <button type="button" id="cu-fs-keep" class="btn btn-primary">Garder</button>
           <button type="button" id="cu-fs-reject" class="btn btn-ghost">Supprimer</button>
           <button type="button" id="cu-fs-prev" class="btn btn-ghost">← Précédent</button>
           <button type="button" id="cu-fs-next" class="btn btn-ghost">Suivant →</button>
-          <button type="button" id="cu-fs-zoom-out" class="btn btn-ghost">🔍-</button>
+          <button type="button" id="cu-fs-zoom-out" class="btn btn-ghost" aria-label="Réduire le zoom">−</button>
           <button type="button" id="cu-fs-zoom-fit" class="btn btn-ghost">Ajuster</button>
-          <button type="button" id="cu-fs-zoom-in" class="btn btn-ghost">🔍+</button>
-          <button type="button" id="cu-fs-close" class="btn btn-ghost">Fermer (Échap)</button>
+          <button type="button" id="cu-fs-zoom-in" class="btn btn-ghost" aria-label="Augmenter le zoom">＋</button>
+          <button type="button" id="cu-fs-close" class="btn btn-ghost">Fermer <span>(Échap)</span></button>
         </div>
       </div>
     </div>
 
-    <div id="cu-progress" class="addon-progress addon-hidden">
-      <div class="addon-progress-bar" id="cu-progress-bar" style="width: 0%;"></div>
-    </div>
-    <div id="cu-stats" style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--fg-soft);">
-      <strong id="cu-stats-text">0 / 0 traitées · 0 garder · 0 supprimer</strong>
-    </div>
-
-    <div id="cu-actions" class="addon-hidden" style="margin-top: 1.5rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
-      <button type="button" id="cu-keep" class="btn btn-primary" style="flex: 1 1 140px;">Garder (1)</button>
-      <button type="button" id="cu-reject" class="btn btn-ghost" style="flex: 1 1 140px;">Supprimer (2)</button>
-      <button type="button" id="cu-fullscreen-btn" class="btn btn-ghost" style="flex: 1 1 140px;">Plein écran</button>
-      <button type="button" id="cu-next" class="btn btn-ghost" style="flex: 1 1 140px;">Suivant →</button>
-      <button type="button" id="cu-prev" class="btn btn-ghost" style="flex: 1 1 140px;">← Précédent</button>
-    </div>
-
-    <div id="cu-export" class="card addon-hidden" style="margin-top: 1.5rem;">
-      <p class="addon-eyebrow">Export, déplacer les rejetés</p>
+    <div id="cu-export" class="card culling-export addon-hidden">
+      <div class="culling-section-heading">
+        <span class="culling-step">03</span>
+        <div>
+          <h2>Préparez le tri final</h2>
+          <p>Exportez la liste ou créez un script pour déplacer les photos rejetées.</p>
+        </div>
+      </div>
       <div class="field">
         <label for="cu-source-dir">Dossier source des photos</label>
         <input type="text" id="cu-source-dir" placeholder="/chemin/vers/tes/photos">
@@ -156,19 +202,19 @@
         <input type="text" id="cu-reject-dir" value="a-supprimer">
         <p class="form-note">Les photos marquées « supprimer » seront déplacées ici.</p>
       </div>
-      <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem; flex-wrap: wrap;">
+      <div class="culling-export-actions">
         <button type="button" id="cu-export-script" class="btn btn-primary">Générer le script de déplacement</button>
         <button type="button" id="cu-export-list" class="btn btn-ghost">Exporter la liste (TXT)</button>
       </div>
-      <div id="cu-export-note" class="addon-hint" style="margin-top: 1rem;"></div>
+      <div id="cu-export-note" class="addon-hint culling-export-note"></div>
     </div>
 
-    <div id="cu-report" class="card addon-hidden" style="margin-top: 1.5rem;">
-      <p class="addon-eyebrow">Rapport final</p>
+    <div id="cu-report" class="card culling-report addon-hidden">
+      <p class="addon-eyebrow">Terminé <span aria-hidden="true">/</span> Rapport final</p>
       <div id="cu-report-content"></div>
     </div>
 
-    <div id="cu-error" class="addon-status addon-hidden" style="margin-top: 1rem;"></div>
+    <div id="cu-error" class="addon-status addon-hidden culling-error" role="status" aria-live="polite"></div>
   </div>
 </main>
 
