@@ -20,7 +20,7 @@ window.EepDictionaries.en = {
       hero_title: 'From the sidelines to portraits,<br>I keep my eyes open.',
       hero_lead: 'Based in the province of Liège, I have been photographing sport and portraits for two and a half years. I am self-taught and learned by doing.',
       stat_years_val: '2.5 years', stat_years_label: 'behind the camera',
-      stat_photos_val: '80+', stat_photos_label: 'selected photos',
+      stat_photos_val: '180+', stat_photos_label: 'selected photos',
       stat_clubs_val: '2', stat_clubs_label: 'clubs photographed',
       about_title: 'I learn something on every shoot.',
       about_text: "I’m Maxime. I’m 15 and have been taking photographs for two and a half years. Self-taught, I have covered matches for L'Étoile de Faimes and RFCL Rugby Liège, as well as portrait sessions. The music of Einaudi and Orelsan is another part of my day-to-day inspiration.",

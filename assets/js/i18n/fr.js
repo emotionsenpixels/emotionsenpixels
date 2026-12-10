@@ -20,7 +20,7 @@ window.EepDictionaries.fr = {
       hero_title: 'Du terrain aux portraits,<br>je garde l’œil ouvert.',
       hero_lead: "Basé en province de Liège, je photographie le sport et le portrait depuis deux ans et demi. Je me suis formé en autodidacte, appareil en main.",
       stat_years_val: '2,5 ans', stat_years_label: 'à photographier',
-      stat_photos_val: '80+', stat_photos_label: 'photos retenues',
+      stat_photos_val: '180+', stat_photos_label: 'photos retenues',
       stat_clubs_val: '2', stat_clubs_label: 'clubs visités',
       about_title: 'J’apprends encore à chaque sortie.',
       about_text: "Je m'appelle Maxime, j'ai 15 ans et je photographie depuis deux ans et demi. Autodidacte, j'ai eu l'occasion de couvrir des matchs de L'Étoile de Faimes et du RFCL Rugby Liège, puis de réaliser des portraits. La musique d'Einaudi et d'Orelsan m'accompagne aussi dans mon travail.",

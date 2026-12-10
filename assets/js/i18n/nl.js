@@ -20,7 +20,7 @@ window.EepDictionaries.nl = {
       hero_title: 'Langs het veld en bij portretten,<br>houd ik mijn ogen open.',
       hero_lead: 'Ik woon in de provincie Luik en fotografeer al twee en een half jaar sport en portretten. Ik ben autodidact en heb het vak vooral in de praktijk geleerd.',
       stat_years_val: '2,5 jaar', stat_years_label: 'achter de camera',
-      stat_photos_val: '80+', stat_photos_label: 'geselecteerde foto’s',
+      stat_photos_val: '180+', stat_photos_label: 'geselecteerde foto’s',
       stat_clubs_val: '2', stat_clubs_label: 'gefotografeerde clubs',
       about_title: 'Bij elke shoot leer ik iets nieuws.',
       about_text: "Ik ben Maxime, 15 jaar, en fotografeer nu twee en een half jaar. Als autodidact heb ik wedstrijden van L'Étoile de Faimes en RFCL Rugby Liège gefotografeerd, en ook portretten gemaakt. De muziek van Einaudi en Orelsan is een andere bron van inspiratie.",
