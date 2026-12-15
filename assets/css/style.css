@@ -15,9 +15,9 @@
   --bg: #f7f4ec;
   --fg: #181e25;
   --fg-soft: #41474d;
-  --fg-faint: #6e7178;
+  --fg-faint: #62666d;
   --accent: #7896b5;
-  --accent-hover: #587896;
+  --accent-hover: #4b6782;
   --accent-soft: rgba(120, 150, 181, 0.12);
   --surface: var(--bg);
   --surface-dark: rgba(32, 37, 43, 0.04);
@@ -741,7 +741,7 @@ input[type="color"] { min-height: 40px; padding: 0.2rem; border: 1px solid var(-
 }
 .footer-brand .brand { margin-bottom: 1rem; }
 .footer-brand p { max-width: 340px; font-size: 0.86rem; }
-.footer-grid h4 { margin-bottom: 0.8rem; color: var(--fg); font-size: 0.86rem; font-weight: 600; }
+.footer-grid h3 { margin-bottom: 0.8rem; color: var(--fg); font-size: 0.86rem; font-weight: 600; }
 .footer-grid ul { display: grid; gap: 0.4rem; }
 .footer-grid li, .footer-grid li a { color: var(--fg-faint); font-size: 0.82rem; overflow-wrap: anywhere; }
 .footer-grid a[href^="mailto:"] { display: inline-block; font-size: min(0.82rem, calc((100vw - 2 * var(--space-2x)) / 22)); overflow-wrap: normal; white-space: nowrap; }

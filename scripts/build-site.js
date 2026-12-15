@@ -18,7 +18,7 @@ for (const name of fs.readdirSync(root)) {
   if (name.endsWith('.html')) copyFile(name);
 }
 
-for (const file of ['sitemap.xml', 'robots.txt', 'sw.js']) {
+for (const file of ['sitemap.xml', 'robots.txt', 'sw.js', 'site.webmanifest']) {
   copyFile(file);
 }
 
@@ -27,6 +27,11 @@ for (const file of [
   'assets/img/logo.svg',
   'assets/img/logo-dark.svg',
   'assets/img/og-cover.png',
+  'assets/img/apple-touch-icon.png',
+  'assets/img/pwa-icon-192.png',
+  'assets/img/pwa-icon-512.png',
+  'assets/img/pwa-icon-maskable-512.png',
+  'assets/img/pwa-maskable.svg',
   'assets/js/main.js',
   'assets/js/i18n-loader.js',
   'assets/js/theme.js',

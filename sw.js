@@ -1,14 +1,19 @@
-const CACHE_NAME = 'eep-v48';
+const CACHE_NAME = 'eep-v49';
 const CRITICAL_ASSETS = [
   '/index.html',
   '/assets/img/logo.svg',
   '/assets/img/logo-dark.svg',
+  '/assets/img/apple-touch-icon.png',
+  '/assets/img/pwa-icon-192.png',
+  '/assets/img/pwa-icon-512.png',
+  '/assets/img/pwa-icon-maskable-512.png',
   '/assets/css/style.css?v=47',
   '/assets/js/main.js?v=5',
   '/assets/js/theme.js?v=8',
   '/assets/js/i18n-loader.js?v=1',
   '/assets/police/general.woff2',
-  '/assets/police/titre.woff2'
+  '/assets/police/titre.woff2',
+  '/site.webmanifest'
 ];
 
 self.addEventListener('install', (event) => {
