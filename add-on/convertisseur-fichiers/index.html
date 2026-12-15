@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f4ec">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Format — Convertisseur de fichiers</title>
+    <meta name="description" content="Convertissez images, PDF, documents bureautiques, tableaux, textes et fichiers audio directement dans votre navigateur.">
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("format-theme");
+        document.documentElement.dataset.theme = savedTheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      } catch {
+        document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    </script>
+    <link rel="stylesheet" href="/assets/css/style.css?v=47">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/a-propos.html#outils-photo" aria-label="Retour aux outils photo">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span>format<span class="brand-dot">.</span></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="privacy"><span class="privacy-dot" aria-hidden="true"></span>Conversion privée, dans votre navigateur</span>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activer le thème sombre" title="Changer de thème">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.1A8.6 8.6 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow"><span aria-hidden="true">✳</span> LE BON FORMAT, SANS DÉTOUR</p>
+        <h1>Vos fichiers,<br><span>dans le bon format.</span></h1>
+        <p class="subtitle">Images, documents, tableaux et audio : convertissez-les en quelques secondes.<br class="desktop-break"> Gratuitement, sans envoyer vos fichiers ailleurs.</p>
+      </section>
+
+      <section class="converter" aria-labelledby="converter-title">
+        <h2 id="converter-title" class="sr-only">Convertir un fichier</h2>
+        <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+          <input id="file-input" type="file" hidden accept=".png,.jpg,.jpeg,.webp,.bmp,.gif,.avif,.svg,.pdf,.txt,.md,.html,.htm,.csv,.tsv,.json,.xml,.yaml,.yml,.docx,.odt,.pptx,.odp,.epub,.xlsx,.xls,.ods,.mp3,.wav,.ogg,.m4a,.aac,.flac,.webm,image/*,application/pdf,text/*,application/json,application/xml,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.oasis.opendocument.text,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,audio/*">
+          <span class="upload-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v4A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="drop-title">Déposez un fichier ici</span>
+          <span class="drop-hint">ou <span class="browse">parcourez votre appareil</span></span>
+          <span class="file-hint">Images, PDF, Office, tableaux, textes et audio · jusqu’à 50 Mo</span>
+        </label>
+
+        <div class="file-card" id="file-card" hidden>
+          <span class="file-icon" id="file-icon" aria-hidden="true">IMG</span>
+          <span class="file-info">
+            <span class="file-name" id="file-name"></span>
+            <span class="file-size" id="file-size"></span>
+          </span>
+          <button class="remove-file" id="remove-file" type="button" aria-label="Retirer le fichier">×</button>
+        </div>
+
+        <div class="convert-row">
+          <label for="format-select">Convertir en</label>
+          <div class="select-wrap">
+            <select id="format-select" disabled aria-label="Format de sortie">
+              <option value="">Choisissez un fichier d’abord</option>
+            </select>
+            <span class="select-chevron" aria-hidden="true">⌄</span>
+          </div>
+          <button class="convert-button" id="convert-button" type="button" disabled>
+            Convertir <span aria-hidden="true">→</span>
+          </button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <div class="results" id="results" aria-live="polite"></div>
+      </section>
+
+      <section class="formats" aria-label="Formats pris en charge">
+        <p>PRÊT POUR VOS FICHIERS DU QUOTIDIEN</p>
+        <div class="format-list">
+          <span>PNG</span><span>JPG</span><span>WEBP</span><span>BMP</span><span>GIF</span><span>AVIF</span><span>SVG</span><span>PDF</span>
+          <span>DOCX</span><span>ODT</span><span>PPTX</span><span>ODP</span><span>EPUB</span><span>XLSX</span><span>XLS</span><span>ODS</span>
+          <span>TXT</span><span>MD</span><span>HTML</span><span>CSV</span><span>TSV</span><span>JSON</span><span>XML</span><span>YAML</span><span>YML</span>
+          <span>MP3</span><span>WAV</span><span>OGG</span><span>M4A</span><span>AAC</span><span>FLAC</span><span>WEBM</span>
+        </div>
+        <p class="format-note">Images : PNG, JPG, WEBP, BMP, GIF, AVIF, SVG (raster intégré) · PDF vers images et texte · Office et EPUB vers texte · tableurs vers CSV, JSON, HTML, XML ou YAML · audio vers WAV</p>
+      </section>
+
+      <aside class="notice">
+        <span class="notice-icon" aria-hidden="true">i</span>
+        <p><strong>Les conversions préservent le contenu, pas toujours la mise en page.</strong> Les documents Office et EPUB sont extraits en texte ; les feuilles de calcul sont converties depuis la première feuille ; l’audio est décodé en WAV si le navigateur le permet. Certaines conversions chargent à la demande des bibliothèques depuis jsDelivr. Ce CDN reçoit alors des données techniques de connexion, notamment votre adresse IP, mais le code du convertisseur ne lui transmet pas le fichier sélectionné.</p>
+      </aside>
+    </main>
+
+    <footer>
+      <span>Le convertisseur ne téléverse pas les fichiers sélectionnés.</span>
+      <span>Simplement <span class="brand-dot">format.</span></span>
+    </footer>
+  </body>
+</html>

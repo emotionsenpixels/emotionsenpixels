@@ -61,6 +61,7 @@ const addonRoutes = [
   ['metadonnees-copyright', 'metadonnees-x7k2'],
   ['filigrane-en-lot', 'filigrane-lot-a9m4'],
   ['tri-de-photos', 'culling-k3m9'],
+  ['convertisseur-fichiers', 'convertisseur-fichiers-p6t4'],
 ];
 
 for (const [sourceDirectory, publicSlug] of addonRoutes) {

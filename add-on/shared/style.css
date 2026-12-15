@@ -157,7 +157,9 @@
   align-items: center;
   color: var(--fg-soft);
   font-size: 0.9rem;
+  transition: color var(--transition);
 }
+.addon-back-link:hover { color: var(--accent-hover); }
 .addon-hero {
   max-width: 800px;
   padding-block: clamp(2.5rem, 7vw, 5.5rem) 2.25rem;

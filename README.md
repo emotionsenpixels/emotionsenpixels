@@ -1,14 +1,14 @@
 
 # Emotions en pixels
 
-Static French/English/Dutch photography portfolio for Maxime Toussaint. It includes a small set of browser-only photo tools.
+Static French/English/Dutch photography portfolio for Maxime Toussaint, with browser-only photo and file tools.
 
 ## Structure
 
 - Root HTML files are the public pages.
 - `assets/css/` and `assets/js/` contain shared styles and behavior.
 - `assets/js/i18n/{fr,en,nl}.js` contain per-language dictionaries, loaded on demand.
-- `add-on/` contains the three local-processing photo tools in descriptive source folders: `metadonnees-copyright/`, `filigrane-en-lot/` and `tri-de-photos/`.
+- `add-on/` contains browser-only tools in descriptive source folders: `metadonnees-copyright/`, `filigrane-en-lot/`, `tri-de-photos/` and `convertisseur-fichiers/`.
 - `sw.js` is the single service worker at the site root.
 - `scripts/build-site.js` assembles the deployable `dist/` directory.
 
@@ -18,7 +18,7 @@ Run `node scripts/build-site.js` from the repository root. Netlify runs the same
 
 ## Photo tools
 
-The three tools are linked from the tools section on `a-propos.html`. The build maps their descriptive source folders to the existing public slugs; keep those URLs stable and retain `noindex` metadata and the `/add-on/*` response header. The add-on hub URL and its directory index are intentionally served as 404s; tool back links return to the About page.
+The four tools are linked from the tools section on `a-propos.html`. The build maps their descriptive source folders to stable public slugs; keep those URLs stable and retain `noindex` metadata and the `/add-on/*` response header. The add-on hub URL and its directory index are intentionally served as 404s; tool back links return to the About page.
 
 ## Cache updates
 

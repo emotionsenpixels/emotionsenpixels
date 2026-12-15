@@ -28,7 +28,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
 <link rel="preload" href="/assets/police/general.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/police/titre.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=46">
+<link rel="stylesheet" href="assets/css/style.css?v=47">
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
@@ -187,24 +187,46 @@
           <p class="photo-tools-intro" data-i18n="ap_tools_intro">J’ai créé quelques outils pratiques pour lire les métadonnées, signer une série de photos ou faire un premier tri après une séance. Ils fonctionnent dans votre navigateur : vos images ne sont pas envoyées sur un serveur.</p>
         </div>
       </div>
-      <div class="grid grid-3 photo-tools-grid">
-        <article class="card photo-tool-card reveal">
-          <p class="eyebrow" data-i18n="ap_tool_meta_eyebrow">01 · Informations</p>
-          <h3 data-i18n="ap_tool_meta_title">Métadonnées &amp; copyright</h3>
-          <p data-i18n="ap_tool_meta_text">Consultez les données EXIF, IPTC, XMP et GPS d’une photo, préparez les informations de copyright et exportez un JPEG sans recompression.</p>
-          <a href="add-on/metadonnees-x7k2/index.html" class="btn btn-ghost" data-i18n="ap_tool_meta_link">Lire les métadonnées</a>
+      <div class="photo-tools-list">
+        <article class="photo-tool-item">
+          <div>
+            <h3 data-i18n="ap_tool_meta_title">Métadonnées &amp; copyright</h3>
+            <p data-i18n="ap_tool_meta_text">Consultez les données EXIF, IPTC, XMP et GPS d’une photo, préparez les informations de copyright et exportez un JPEG sans recompression.</p>
+          </div>
+          <a class="photo-tool-link" href="/add-on/metadonnees-x7k2/index.html">
+            <span data-i18n="ap_tool_meta_link">Lire les métadonnées</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
         </article>
-        <article class="card photo-tool-card reveal">
-          <p class="eyebrow" data-i18n="ap_tool_watermark_eyebrow">02 · Signature</p>
-          <h3 data-i18n="ap_tool_watermark_title">Filigrane en lot</h3>
-          <p data-i18n="ap_tool_watermark_text">Ajoutez un texte ou un logo à plusieurs images, ajustez son apparence avec l’aperçu en direct et téléchargez les résultats en ZIP.</p>
-          <a href="add-on/filigrane-lot-a9m4/index.html" class="btn btn-ghost" data-i18n="ap_tool_watermark_link">Créer un filigrane</a>
+        <article class="photo-tool-item">
+          <div>
+            <h3 data-i18n="ap_tool_watermark_title">Filigrane en lot</h3>
+            <p data-i18n="ap_tool_watermark_text">Ajoutez un texte ou un logo à plusieurs images, ajustez son apparence avec l’aperçu en direct et téléchargez les résultats en ZIP.</p>
+          </div>
+          <a class="photo-tool-link" href="/add-on/filigrane-lot-a9m4/index.html">
+            <span data-i18n="ap_tool_watermark_link">Créer un filigrane</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
         </article>
-        <article class="card photo-tool-card reveal">
-          <p class="eyebrow" data-i18n="ap_tool_culling_eyebrow">03 · Sélection</p>
-          <h3 data-i18n="ap_tool_culling_title">Tri rapide des photos</h3>
-          <p data-i18n="ap_tool_culling_text">Parcourez une séance, marquez les images à garder ou à écarter, puis exportez une liste ou un script de déplacement à vérifier avant utilisation.</p>
-          <a href="add-on/culling-k3m9/index.html" class="btn btn-ghost" data-i18n="ap_tool_culling_link">Trier une séance</a>
+        <article class="photo-tool-item">
+          <div>
+            <h3 data-i18n="ap_tool_culling_title">Tri rapide des photos</h3>
+            <p data-i18n="ap_tool_culling_text">Parcourez une séance, marquez les images à garder ou à écarter, puis exportez une liste ou un script de déplacement à vérifier avant utilisation.</p>
+          </div>
+          <a class="photo-tool-link" href="/add-on/culling-k3m9/index.html">
+            <span data-i18n="ap_tool_culling_link">Trier une séance</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </article>
+        <article class="photo-tool-item">
+          <div>
+            <h3 data-i18n="ap_tool_converter_title">Convertisseur de fichiers</h3>
+            <p data-i18n="ap_tool_converter_text">Convertissez des images, documents, tableaux, textes et fichiers audio directement dans votre navigateur.</p>
+          </div>
+          <a class="photo-tool-link" href="/add-on/convertisseur-fichiers-p6t4/index.html">
+            <span data-i18n="ap_tool_converter_link">Ouvrir le convertisseur</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
         </article>
       </div>
       <p class="photo-tools-note reveal" data-i18n="ap_tools_privacy">Les photos restent sur votre appareil. Certains réglages saisis sont mémorisés dans le stockage local de votre navigateur. Consultez la politique de confidentialité pour en savoir plus.</p>
