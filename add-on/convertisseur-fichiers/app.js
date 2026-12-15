@@ -45,6 +45,7 @@ const results = document.querySelector("#results");
 
 let selectedFile = null;
 let resultUrls = [];
+let isChangingTheme = false;
 
 function updateTheme(theme) {
   document.documentElement.dataset.theme = theme;
@@ -54,13 +55,26 @@ function updateTheme(theme) {
 }
 
 themeToggle.addEventListener("click", () => {
+  if (isChangingTheme) return;
   const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  updateTheme(theme);
-  try {
-    localStorage.setItem("format-theme", theme);
-  } catch (error) {
-    setStatus(`Thème modifié, mais la préférence n’a pas pu être mémorisée : ${error.message}`, "error");
-  }
+  const applyTheme = () => {
+    updateTheme(theme);
+    try {
+      localStorage.setItem("format-theme", theme);
+    } catch (error) {
+      setStatus(`Thème modifié, mais la préférence n’a pas pu être mémorisée : ${error.message}`, "error");
+    }
+  };
+
+  isChangingTheme = true;
+  themeToggle.disabled = true;
+  const transition = window.EepThemeTransition.run(themeToggle, applyTheme);
+  const unlockThemeToggle = () => {
+    themeToggle.disabled = false;
+    isChangingTheme = false;
+  };
+  if (transition) transition.finished.then(unlockThemeToggle, unlockThemeToggle);
+  else unlockThemeToggle();
 });
 updateTheme(document.documentElement.dataset.theme || "light");
 

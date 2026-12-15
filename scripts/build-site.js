@@ -33,6 +33,7 @@ for (const file of [
   'assets/img/pwa-icon-maskable-512.png',
   'assets/img/pwa-maskable.svg',
   'assets/js/main.js',
+  'assets/js/theme-transition.js',
   'assets/js/i18n-loader.js',
   'assets/js/theme.js',
   'assets/js/i18n/fr.js',
