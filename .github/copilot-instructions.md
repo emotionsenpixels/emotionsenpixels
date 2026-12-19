@@ -11,7 +11,7 @@
 - Fonts are subsetted WOFF2 files in `assets/police/`; keep their accompanying OFL terms. Do not add font conversion or other dependencies to the Netlify build.
 - `sw.js` at the repository root is the only service worker. It caches shared assets and caches each locale after it is requested. Keep `CACHE_NAME` and versioned cached URLs in sync when assets change.
 - Contact and guestbook forms use Netlify Forms. Keep form names, `data-netlify`, honeypots, hidden `form-name` fields and selectors in `assets/js/main.js` synchronized.
-- `add-on/` contains three browser-only tools in `metadonnees-copyright/`, `filigrane-en-lot/` and `tri-de-photos/`, each with HTML, CSS and classic-script IIFEs. Load the shared script before tool scripts; it exposes `window.AddonUtils`. Vendored libraries expose globals such as `exifr` and `JSZip`. Keep DOM IDs synchronized.
+- `add-on/` contains four browser-only tools in `metadonnees-copyright/`, `filigrane-en-lot/`, `tri-de-photos/` and `convertisseur-fichiers/`, each with HTML, CSS and classic-script IIFEs. Load the shared script before tool scripts; it exposes `window.AddonUtils`. Vendored libraries expose globals such as `exifr` and `JSZip`. Keep DOM IDs synchronized.
 - The build maps descriptive source folders to the existing public slugs linked from the tools section in `a-propos.html`; keep those URLs stable. Tool pages retain `noindex` metadata and the `/add-on/*` `X-Robots-Tag`. The `/add-on`, `/add-on/` and `/add-on/index.html` hub routes return 404; tool back links return to `a-propos.html#outils-photo`. `noindex` is not authentication.
 - `/assets/css/*`, `/assets/js/*` and `/assets/police/*` are noindexed. Put public photographs in root `photos/`, not under `assets/`.
 
